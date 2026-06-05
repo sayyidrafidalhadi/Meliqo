@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { ListMusic, Star, Trash2 } from 'lucide-react';
-import { DataTable, Button, ConfirmDialog, StatusBadge, EmptyState } from '@/components/ui';
-import { usePlaylists, usePlaylists as usePlaylistsData } from '@/hooks';
+import { DataTable, Button, ConfirmDialog, StatusBadge, EmptyState, PageHeader } from '@/components/ui';
+import { usePlaylists } from '@/hooks';
 import { formatDate } from '@/lib/utils';
 import type { Playlist } from '@/types';
 
@@ -12,28 +12,26 @@ export function PlaylistsPage() {
   const columns = [
     {
       key: 'title',
-      header: 'Title',
+      header: 'Playlist',
       sortable: true,
       render: (p: Playlist) => (
-        <div className="flex items-center gap-3">
-          <div className="w-9 h-9 rounded-lg bg-surface-hover flex items-center justify-center overflow-hidden">
+        <div className="flex items-center gap-3 min-w-0">
+          <div className="w-9 h-9 rounded-md bg-white/[0.04] flex items-center justify-center overflow-hidden shrink-0">
             {p.cover_url ? (
               <img src={p.cover_url} alt="" className="w-full h-full object-cover" />
             ) : (
-              <ListMusic size={14} className="text-text-secondary" />
+              <ListMusic size={13} className="text-text-muted" />
             )}
           </div>
-          <div>
-            <p className="text-white font-medium">{p.title}</p>
-            <p className="text-xs text-text-secondary">{p.user?.display_name}</p>
+          <div className="min-w-0">
+            <p className="text-white font-medium truncate flex items-center gap-1.5">
+              {p.title}
+              {p.is_featured && <Star size={11} className="text-amber-400 fill-amber-400" />}
+            </p>
+            <p className="text-xs text-text-secondary truncate">{p.user?.display_name || p.user?.email}</p>
           </div>
         </div>
       ),
-    },
-    {
-      key: 'is_featured',
-      header: 'Featured',
-      render: (p: Playlist) => p.is_featured ? <Star size={14} className="text-yellow-400" /> : null,
     },
     {
       key: 'is_public',
@@ -48,37 +46,42 @@ export function PlaylistsPage() {
     {
       key: 'track_count',
       header: 'Tracks',
-      render: (p: Playlist) => <span className="text-text-secondary">{p.track_count}</span>,
+      render: (p: Playlist) => (
+        <span className="text-text-secondary tabular-nums">{p.track_count}</span>
+      ),
     },
     {
       key: 'created_at',
       header: 'Created',
-      render: (p: Playlist) => <span className="text-text-secondary">{formatDate(p.created_at)}</span>,
+      render: (p: Playlist) => (
+        <span className="text-text-muted text-xs">{formatDate(p.created_at)}</span>
+      ),
     },
     {
       key: 'actions',
       header: '',
-      className: 'w-20',
+      className: 'w-16',
       render: (p: Playlist) => (
-        <button onClick={(e) => { e.stopPropagation(); setDeleteConfirm(p.id); }}
-          className="p-1.5 rounded-lg hover:bg-red-500/10 text-text-secondary hover:text-red-400">
-          <Trash2 size={14} />
-        </button>
+        <div className="flex items-center justify-end">
+          <button onClick={(e) => { e.stopPropagation(); setDeleteConfirm(p.id); }}
+            className="p-1.5 rounded-md hover:bg-red-500/10 text-text-secondary hover:text-red-400 transition-colors">
+            <Trash2 size={13} />
+          </button>
+        </div>
       ),
     },
   ];
 
   return (
-    <div className="space-y-6 animate-fade-in">
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-2xl font-bold text-white">Playlists</h1>
-          <p className="text-text-secondary text-sm mt-1">Manage featured and moderated playlists</p>
-        </div>
-      </div>
+    <div className="space-y-6">
+      <PageHeader
+        title="Playlists"
+        description="Manage featured and moderated playlists"
+        icon={ListMusic}
+      />
 
       {playlists?.length === 0 && !isLoading ? (
-        <EmptyState icon={ListMusic} title="No playlists yet" />
+        <EmptyState icon={ListMusic} title="No playlists yet" description="User-created playlists will appear here" />
       ) : (
         <DataTable
           columns={columns}

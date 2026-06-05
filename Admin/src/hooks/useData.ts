@@ -191,6 +191,18 @@ export function usePodcasts() {
   });
 }
 
+export function useCreatePodcast() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: db.createPodcast,
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: QUERY_KEYS.podcasts });
+      toast.success('Podcast created successfully');
+    },
+    onError: (error: Error) => toast.error(error.message),
+  });
+}
+
 export function useEpisodes(podcastId: string) {
   return useQuery({
     queryKey: QUERY_KEYS.episodes(podcastId),

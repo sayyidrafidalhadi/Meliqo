@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { Users, Shield, Ban, CheckCircle } from 'lucide-react';
-import { DataTable, Button, Modal, StatusBadge, EmptyState, ConfirmDialog } from '@/components/ui';
+import { Users, Shield, Ban, CheckCircle2 } from 'lucide-react';
+import { DataTable, Button, Modal, StatusBadge, EmptyState, ConfirmDialog, PageHeader } from '@/components/ui';
 import { useUsers } from '@/hooks';
 import { formatDate } from '@/lib/utils';
 import type { Profile, UserRole } from '@/types';
@@ -30,13 +30,13 @@ export function UsersPage() {
       header: 'User',
       sortable: true,
       render: (u: Profile) => (
-        <div className="flex items-center gap-3">
-          <div className="w-9 h-9 rounded-full bg-emerald/20 flex items-center justify-center text-emerald text-sm font-semibold">
+        <div className="flex items-center gap-3 min-w-0">
+          <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-emerald/30 to-emerald/10 border border-emerald/20 flex items-center justify-center text-emerald text-xs font-semibold shrink-0">
             {u.display_name?.charAt(0)?.toUpperCase() || 'U'}
           </div>
-          <div>
-            <p className="text-white font-medium">{u.display_name || 'Unnamed'}</p>
-            <p className="text-xs text-text-secondary">{u.email}</p>
+          <div className="min-w-0">
+            <p className="text-white font-medium truncate">{u.display_name || 'Unnamed'}</p>
+            <p className="text-xs text-text-secondary truncate">{u.email}</p>
           </div>
         </div>
       ),
@@ -50,7 +50,7 @@ export function UsersPage() {
       key: 'is_verified_creator',
       header: 'Creator',
       render: (u: Profile) => (
-        u.is_verified_creator ? <CheckCircle size={16} className="text-emerald" /> : null
+        u.is_verified_creator ? <CheckCircle2 size={14} className="text-emerald" /> : <span className="text-text-muted">—</span>
       ),
     },
     {
@@ -63,27 +63,29 @@ export function UsersPage() {
     {
       key: 'created_at',
       header: 'Joined',
-      render: (u: Profile) => <span className="text-text-secondary">{formatDate(u.created_at)}</span>,
+      sortable: true,
+      render: (u: Profile) => (
+        <span className="text-text-muted text-xs">{formatDate(u.created_at)}</span>
+      ),
     },
     {
       key: 'actions',
       header: '',
-      className: 'w-20',
+      className: 'w-16',
       render: (u: Profile) => (
-        <button onClick={(e) => { e.stopPropagation(); setSelectedUser(u); }}
-          className="p-1.5 rounded-lg hover:bg-surface-hover text-text-secondary hover:text-white">
-          <Shield size={14} />
-        </button>
+        <div className="flex items-center justify-end">
+          <button onClick={(e) => { e.stopPropagation(); setSelectedUser(u); }}
+            className="p-1.5 rounded-md hover:bg-white/5 text-text-secondary hover:text-white transition-colors">
+            <Shield size={13} />
+          </button>
+        </div>
       ),
     },
   ];
 
   return (
-    <div className="space-y-6 animate-fade-in">
-      <div>
-        <h1 className="text-2xl font-bold text-white">Users</h1>
-        <p className="text-text-secondary text-sm mt-1">Manage users, roles, and permissions</p>
-      </div>
+    <div className="space-y-6">
+      <PageHeader title="Users" description="Manage users, roles, and permissions" icon={Users} />
 
       {users?.length === 0 && !isLoading ? (
         <EmptyState icon={Users} title="No users found" />
@@ -100,27 +102,27 @@ export function UsersPage() {
       <Modal isOpen={!!selectedUser} onClose={() => setSelectedUser(null)} title="Manage User" size="md">
         {selectedUser && (
           <div className="space-y-6">
-            <div className="flex items-center gap-4">
-              <div className="w-14 h-14 rounded-full bg-emerald/20 flex items-center justify-center text-emerald text-xl font-semibold">
+            <div className="flex items-center gap-3 pb-4 border-b border-border">
+              <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-emerald/30 to-emerald/10 border border-emerald/20 flex items-center justify-center text-emerald text-lg font-semibold">
                 {selectedUser.display_name?.charAt(0)?.toUpperCase() || 'U'}
               </div>
-              <div>
-                <p className="text-lg font-semibold text-white">{selectedUser.display_name || 'Unnamed'}</p>
-                <p className="text-sm text-text-secondary">{selectedUser.email}</p>
+              <div className="min-w-0">
+                <p className="text-base font-medium text-white truncate">{selectedUser.display_name || 'Unnamed'}</p>
+                <p className="text-sm text-text-secondary truncate">{selectedUser.email}</p>
               </div>
             </div>
 
             <div>
-              <p className="text-sm font-medium text-text-secondary mb-2">Role</p>
-              <div className="flex flex-wrap gap-2">
+              <p className="text-[11px] font-semibold text-text-muted uppercase tracking-wider mb-2.5">Assign Role</p>
+              <div className="flex flex-wrap gap-1.5">
                 {roleOptions.map((role) => (
                   <button
                     key={role}
                     onClick={() => handleRoleUpdate(selectedUser.id, role)}
-                    className={`px-3 py-1.5 rounded-lg text-sm font-medium transition-all border ${
+                    className={`px-3 py-1.5 rounded-md text-xs font-medium transition-all border capitalize ${
                       selectedUser.role === role
-                        ? 'bg-emerald/10 text-emerald border-emerald/30'
-                        : 'bg-surface text-text-secondary border-border hover:border-emerald/30 hover:text-white'
+                        ? 'bg-emerald/10 text-emerald-light border-emerald/30'
+                        : 'bg-white/[0.02] text-text-secondary border-border hover:border-border-light hover:text-white'
                     }`}
                   >
                     {role}
@@ -129,13 +131,13 @@ export function UsersPage() {
               </div>
             </div>
 
-            <div className="flex gap-3">
+            <div className="flex gap-2 pt-3 border-t border-border">
               <Button
                 variant={selectedUser.is_banned ? 'secondary' : 'danger'}
                 onClick={() => { setBanConfirm(selectedUser.id); setSelectedUser(null); }}
                 className="flex-1"
               >
-                {selectedUser.is_banned ? <CheckCircle size={14} /> : <Ban size={14} />}
+                {selectedUser.is_banned ? <CheckCircle2 size={13} /> : <Ban size={13} />}
                 {selectedUser.is_banned ? 'Unban User' : 'Ban User'}
               </Button>
             </div>
@@ -152,7 +154,7 @@ export function UsersPage() {
             await handleBanToggle(banConfirm, !user?.is_banned);
           }
         }}
-        title="Toggle User Ban"
+        title="Confirm Ban Action"
         message="Are you sure you want to change this user's ban status?"
         confirmLabel="Confirm"
       />

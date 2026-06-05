@@ -1,6 +1,6 @@
 import { useState, useMemo } from 'react';
 import { motion } from 'framer-motion';
-import { Search, ChevronLeft, ChevronRight } from 'lucide-react';
+import { Search, ChevronLeft, ChevronRight, ArrowUpDown } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 interface Column<T> {
@@ -74,10 +74,10 @@ export function DataTable<T extends object>({
 
   if (isLoading) {
     return (
-      <div className="glass rounded-xl p-6">
-        <div className="space-y-4">
-          {Array.from({ length: 5 }).map((_, i) => (
-            <div key={i} className="h-12 bg-surface-hover rounded-lg animate-pulse" />
+      <div className="glass rounded-xl overflow-hidden">
+        <div className="p-5 space-y-3">
+          {Array.from({ length: 6 }).map((_, i) => (
+            <div key={i} className="h-10 rounded-lg animate-shimmer" />
           ))}
         </div>
       </div>
@@ -87,15 +87,15 @@ export function DataTable<T extends object>({
   return (
     <div className="glass rounded-xl overflow-hidden">
       {searchable && searchKeys && searchKeys.length > 0 && (
-        <div className="p-4 border-b border-border">
-          <div className="relative">
-            <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-text-secondary" />
+        <div className="px-5 py-4 border-b border-border">
+          <div className="relative max-w-sm">
+            <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-text-muted" />
             <input
               type="text"
-              placeholder="Search..."
+              placeholder="Search…"
               value={search}
               onChange={(e) => { setSearch(e.target.value); setPage(0); }}
-              className="w-full pl-10 pr-4 py-2 bg-surface border border-border rounded-lg text-sm text-white placeholder-text-muted focus:outline-none focus:border-emerald/50 transition-colors"
+              className="w-full pl-9 pr-3 py-2 bg-black/30 border border-border rounded-lg text-sm text-white placeholder-text-muted focus:outline-none focus:border-emerald/40 focus:bg-black/40 transition-all"
             />
           </div>
         </div>
@@ -109,38 +109,44 @@ export function DataTable<T extends object>({
                 <th
                   key={col.key}
                   className={cn(
-                    'px-4 py-3 text-left text-xs font-medium text-text-secondary uppercase tracking-wider',
-                    col.sortable && 'cursor-pointer hover:text-white transition-colors',
+                    'px-5 py-3 text-left text-[11px] font-semibold text-text-muted uppercase tracking-wider',
+                    col.sortable && 'cursor-pointer hover:text-white transition-colors select-none',
                     col.className
                   )}
                   onClick={() => col.sortable && handleSort(col.key)}
                 >
-                  <div className="flex items-center gap-1">
+                  <div className="flex items-center gap-1.5">
                     {col.header}
-                    {col.sortable && sortKey === col.key && (
-                      <span className="text-emerald">{sortDir === 'asc' ? '↑' : '↓'}</span>
+                    {col.sortable && (
+                      <ArrowUpDown
+                        size={11}
+                        className={cn(
+                          'transition-colors',
+                          sortKey === col.key ? 'text-emerald' : 'opacity-40'
+                        )}
+                      />
                     )}
                   </div>
                 </th>
               ))}
             </tr>
           </thead>
-          <tbody className="divide-y divide-border/50">
+          <tbody className="divide-y divide-border/40">
             {paged.map((item, i) => (
               <motion.tr
                 key={keyExtractor(item)}
-                initial={{ opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: i * 0.03 }}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ delay: Math.min(i * 0.015, 0.2) }}
                 className={cn(
-                  'transition-colors',
+                  'transition-colors group',
                   onRowClick && 'cursor-pointer',
-                  'hover:bg-white/[0.02]'
+                  'hover:bg-white/[0.025]'
                 )}
                 onClick={() => onRowClick?.(item)}
               >
                 {columns.map((col) => (
-                  <td key={col.key} className={cn('px-4 py-3 text-sm', col.className)}>
+                  <td key={col.key} className={cn('px-5 py-3.5 text-sm', col.className)}>
                     {col.render ? col.render(item) : String((item as Record<string, unknown>)[col.key] ?? '')}
                   </td>
                 ))}
@@ -148,7 +154,7 @@ export function DataTable<T extends object>({
             ))}
             {paged.length === 0 && (
               <tr>
-                <td colSpan={columns.length} className="px-4 py-12 text-center text-text-secondary">
+                <td colSpan={columns.length} className="px-5 py-16 text-center text-text-secondary text-sm">
                   No results found
                 </td>
               </tr>
@@ -158,27 +164,27 @@ export function DataTable<T extends object>({
       </div>
 
       {totalPages > 1 && (
-        <div className="flex items-center justify-between px-4 py-3 border-t border-border">
-          <p className="text-sm text-text-secondary">
-            Showing {page * pageSize + 1}-{Math.min((page + 1) * pageSize, sorted.length)} of {sorted.length}
+        <div className="flex items-center justify-between px-5 py-3 border-t border-border">
+          <p className="text-xs text-text-muted">
+            {page * pageSize + 1}–{Math.min((page + 1) * pageSize, sorted.length)} of {sorted.length}
           </p>
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1">
             <button
               onClick={() => setPage((p) => Math.max(0, p - 1))}
               disabled={page === 0}
-              className="p-1.5 rounded-lg hover:bg-surface-hover disabled:opacity-30 text-text-secondary transition-colors"
+              className="p-1.5 rounded-md hover:bg-white/5 disabled:opacity-30 text-text-secondary transition-colors"
             >
-              <ChevronLeft size={16} />
+              <ChevronLeft size={14} />
             </button>
             {Array.from({ length: totalPages }).map((_, i) => (
               <button
                 key={i}
                 onClick={() => setPage(i)}
                 className={cn(
-                  'w-8 h-8 rounded-lg text-xs font-medium transition-colors',
+                  'min-w-7 h-7 px-2 rounded-md text-xs font-medium transition-colors',
                   page === i
-                    ? 'bg-emerald text-white'
-                    : 'text-text-secondary hover:bg-surface-hover'
+                    ? 'bg-white/10 text-white'
+                    : 'text-text-secondary hover:bg-white/5'
                 )}
               >
                 {i + 1}
@@ -187,9 +193,9 @@ export function DataTable<T extends object>({
             <button
               onClick={() => setPage((p) => Math.min(totalPages - 1, p + 1))}
               disabled={page === totalPages - 1}
-              className="p-1.5 rounded-lg hover:bg-surface-hover disabled:opacity-30 text-text-secondary transition-colors"
+              className="p-1.5 rounded-md hover:bg-white/5 disabled:opacity-30 text-text-secondary transition-colors"
             >
-              <ChevronRight size={16} />
+              <ChevronRight size={14} />
             </button>
           </div>
         </div>

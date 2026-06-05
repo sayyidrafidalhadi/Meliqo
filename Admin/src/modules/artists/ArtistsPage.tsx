@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Mic2, Plus, Pencil, Trash2 } from 'lucide-react';
-import { DataTable, Button, Modal, ConfirmDialog, EmptyState, StatusBadge } from '@/components/ui';
+import { DataTable, Button, Modal, ConfirmDialog, StatusBadge, EmptyState, PageHeader } from '@/components/ui';
 import { useArtists, useCreateArtist, useUpdateArtist, useDeleteArtist } from '@/hooks';
 import { formatNumber, formatDate } from '@/lib/utils';
 import type { Artist } from '@/types';
@@ -17,20 +17,20 @@ export function ArtistsPage() {
   const columns = [
     {
       key: 'name',
-      header: 'Name',
+      header: 'Artist',
       sortable: true,
       render: (artist: Artist) => (
-        <div className="flex items-center gap-3">
-          <div className="w-9 h-9 rounded-full bg-surface-hover flex items-center justify-center overflow-hidden">
+        <div className="flex items-center gap-3 min-w-0">
+          <div className="w-9 h-9 rounded-full bg-white/[0.04] flex items-center justify-center overflow-hidden shrink-0">
             {artist.image_url ? (
               <img src={artist.image_url} alt="" className="w-full h-full object-cover" />
             ) : (
-              <Mic2 size={14} className="text-text-secondary" />
+              <Mic2 size={13} className="text-text-muted" />
             )}
           </div>
-          <div>
-            <p className="text-white font-medium">{artist.name}</p>
-            <p className="text-xs text-text-secondary">{artist.slug}</p>
+          <div className="min-w-0">
+            <p className="text-white font-medium truncate">{artist.name}</p>
+            <p className="text-xs text-text-secondary truncate">{artist.slug}</p>
           </div>
         </div>
       ),
@@ -47,7 +47,7 @@ export function ArtistsPage() {
       header: 'Listeners',
       sortable: true,
       render: (artist: Artist) => (
-        <span className="text-text-secondary">{formatNumber(artist.monthly_listeners)}</span>
+        <span className="text-text-secondary tabular-nums">{formatNumber(artist.monthly_listeners)}</span>
       ),
     },
     {
@@ -55,7 +55,7 @@ export function ArtistsPage() {
       header: 'Created',
       sortable: true,
       render: (artist: Artist) => (
-        <span className="text-text-secondary">{formatDate(artist.created_at)}</span>
+        <span className="text-text-muted text-xs">{formatDate(artist.created_at)}</span>
       ),
     },
     {
@@ -63,18 +63,14 @@ export function ArtistsPage() {
       header: '',
       className: 'w-20',
       render: (artist: Artist) => (
-        <div className="flex items-center gap-2">
-          <button
-            onClick={(e) => { e.stopPropagation(); setEditingArtist(artist); setModalOpen(true); }}
-            className="p-1.5 rounded-lg hover:bg-surface-hover text-text-secondary hover:text-white"
-          >
-            <Pencil size={14} />
+        <div className="flex items-center gap-1 justify-end">
+          <button onClick={(e) => { e.stopPropagation(); setEditingArtist(artist); setModalOpen(true); }}
+            className="p-1.5 rounded-md hover:bg-white/5 text-text-secondary hover:text-white transition-colors">
+            <Pencil size={13} />
           </button>
-          <button
-            onClick={(e) => { e.stopPropagation(); setDeleteConfirm(artist.id); }}
-            className="p-1.5 rounded-lg hover:bg-red-500/10 text-text-secondary hover:text-red-400"
-          >
-            <Trash2 size={14} />
+          <button onClick={(e) => { e.stopPropagation(); setDeleteConfirm(artist.id); }}
+            className="p-1.5 rounded-md hover:bg-red-500/10 text-text-secondary hover:text-red-400 transition-colors">
+            <Trash2 size={13} />
           </button>
         </div>
       ),
@@ -82,16 +78,17 @@ export function ArtistsPage() {
   ];
 
   return (
-    <div className="space-y-6 animate-fade-in">
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-2xl font-bold text-white">Artists</h1>
-          <p className="text-text-secondary text-sm mt-1">Manage artists and creators</p>
-        </div>
-        <Button onClick={() => { setEditingArtist(null); setModalOpen(true); }}>
-          <Plus size={16} /> Add Artist
-        </Button>
-      </div>
+    <div className="space-y-6">
+      <PageHeader
+        title="Artists"
+        description="Manage artists and creators"
+        icon={Mic2}
+        action={
+          <Button onClick={() => { setEditingArtist(null); setModalOpen(true); }}>
+            <Plus size={14} /> Add Artist
+          </Button>
+        }
+      />
 
       {artists?.length === 0 && !isLoading ? (
         <EmptyState icon={Mic2} title="No artists yet" description="Start by adding your first artist" />
@@ -136,12 +133,8 @@ export function ArtistsPage() {
   );
 }
 
-function ArtistFormModal({
-  isOpen, onClose, artist, onSave,
-}: {
-  isOpen: boolean;
-  onClose: () => void;
-  artist: Artist | null;
+function ArtistFormModal({ isOpen, onClose, artist, onSave }: {
+  isOpen: boolean; onClose: () => void; artist: Artist | null;
   onSave: (data: Partial<Artist>) => Promise<void>;
 }) {
   const [form, setForm] = useState<Partial<Artist>>(
@@ -152,63 +145,44 @@ function ArtistFormModal({
   return (
     <Modal isOpen={isOpen} onClose={onClose} title={artist ? 'Edit Artist' : 'Add Artist'} size="md">
       <form onSubmit={async (e) => {
-        e.preventDefault();
-        setSaving(true);
-        await onSave(form);
-        setSaving(false);
+        e.preventDefault(); setSaving(true);
+        await onSave(form); setSaving(false);
       }} className="space-y-4">
         <div>
-          <label className="block text-sm font-medium text-text-secondary mb-1">Name</label>
-          <input
-            type="text" required
-            value={form.name || ''}
+          <label className="block text-xs font-medium text-text-secondary mb-1.5 uppercase tracking-wider">Name</label>
+          <input type="text" required value={form.name || ''}
             onChange={(e) => setForm({ ...form, name: e.target.value })}
-            className="w-full px-4 py-2 bg-surface border border-border rounded-xl text-white focus:outline-none focus:border-emerald/50"
-          />
+            className="w-full px-3.5 py-2 bg-black/30 border border-border rounded-lg text-sm text-white focus:outline-none focus:border-emerald/40" />
         </div>
         <div>
-          <label className="block text-sm font-medium text-text-secondary mb-1">Bio</label>
-          <textarea
-            rows={3}
-            value={form.bio || ''}
+          <label className="block text-xs font-medium text-text-secondary mb-1.5 uppercase tracking-wider">Bio</label>
+          <textarea rows={3} value={form.bio || ''}
             onChange={(e) => setForm({ ...form, bio: e.target.value })}
-            className="w-full px-4 py-2 bg-surface border border-border rounded-xl text-white focus:outline-none focus:border-emerald/50 resize-none"
-          />
+            className="w-full px-3.5 py-2 bg-black/30 border border-border rounded-lg text-sm text-white focus:outline-none focus:border-emerald/40 resize-none" />
         </div>
         <div className="grid grid-cols-2 gap-4">
           <div>
-            <label className="block text-sm font-medium text-text-secondary mb-1">Image URL</label>
-            <input
-              type="text"
-              value={form.image_url || ''}
+            <label className="block text-xs font-medium text-text-secondary mb-1.5 uppercase tracking-wider">Image URL</label>
+            <input type="text" value={form.image_url || ''}
               onChange={(e) => setForm({ ...form, image_url: e.target.value })}
-              className="w-full px-4 py-2 bg-surface border border-border rounded-xl text-white focus:outline-none focus:border-emerald/50"
-            />
+              className="w-full px-3.5 py-2 bg-black/30 border border-border rounded-lg text-sm text-white focus:outline-none focus:border-emerald/40" />
           </div>
           <div>
-            <label className="block text-sm font-medium text-text-secondary mb-1">Cover URL</label>
-            <input
-              type="text"
-              value={form.cover_url || ''}
+            <label className="block text-xs font-medium text-text-secondary mb-1.5 uppercase tracking-wider">Cover URL</label>
+            <input type="text" value={form.cover_url || ''}
               onChange={(e) => setForm({ ...form, cover_url: e.target.value })}
-              className="w-full px-4 py-2 bg-surface border border-border rounded-xl text-white focus:outline-none focus:border-emerald/50"
-            />
+              className="w-full px-3.5 py-2 bg-black/30 border border-border rounded-lg text-sm text-white focus:outline-none focus:border-emerald/40" />
           </div>
         </div>
-        <label className="flex items-center gap-2 cursor-pointer">
-          <input
-            type="checkbox"
-            checked={form.is_verified ?? false}
+        <label className="flex items-center gap-2.5 cursor-pointer group py-1">
+          <input type="checkbox" checked={form.is_verified ?? false}
             onChange={(e) => setForm({ ...form, is_verified: e.target.checked })}
-            className="rounded border-border bg-surface"
-          />
-          <span className="text-sm text-white">Verified artist</span>
+            className="w-4 h-4 rounded border-border bg-black/30 text-emerald focus:ring-emerald/40" />
+          <span className="text-sm text-text-secondary group-hover:text-white transition-colors">Verified artist</span>
         </label>
-        <div className="flex justify-end gap-3 pt-4">
+        <div className="flex justify-end gap-2 pt-3 border-t border-border">
           <Button variant="secondary" type="button" onClick={onClose}>Cancel</Button>
-          <Button type="submit" isLoading={saving}>
-            {artist ? 'Update Artist' : 'Create Artist'}
-          </Button>
+          <Button type="submit" isLoading={saving}>{artist ? 'Save Changes' : 'Create Artist'}</Button>
         </div>
       </form>
     </Modal>

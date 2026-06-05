@@ -1,8 +1,6 @@
 import { motion } from 'framer-motion';
-import {
-  BarChart3, TrendingUp, Users, Music, Headphones,
-} from 'lucide-react';
-import { StatCard, Skeleton } from '@/components/ui';
+import { Users, Music, TrendingUp, Headphones, BarChart3 } from 'lucide-react';
+import { StatCard, PageHeader } from '@/components/ui';
 import { useDashboardStats } from '@/hooks';
 import { formatNumber } from '@/lib/utils';
 
@@ -10,48 +8,46 @@ export function AnalyticsPage() {
   const { data: stats, isLoading } = useDashboardStats();
 
   return (
-    <div className="space-y-6 animate-fade-in">
-      <div>
-        <h1 className="text-2xl font-bold text-white">Analytics</h1>
-        <p className="text-text-secondary text-sm mt-1">Detailed platform metrics and insights</p>
-      </div>
+    <div className="space-y-6">
+      <PageHeader title="Analytics" description="Detailed platform metrics and insights" icon={BarChart3} />
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <StatCard
-          title="Total Users"
-          value={isLoading ? '...' : formatNumber(stats?.total_users ?? 0)}
-          icon={Users}
-        />
-        <StatCard
-          title="Active Listeners"
-          value={isLoading ? '...' : formatNumber(stats?.active_listeners ?? 0)}
-          icon={Headphones}
-        />
-        <StatCard
-          title="Streams Today"
-          value={isLoading ? '...' : formatNumber(stats?.streams_today ?? 0)}
-          icon={TrendingUp}
-        />
-        <StatCard
-          title="Total Tracks"
-          value={isLoading ? '...' : formatNumber(stats?.total_tracks ?? 0)}
-          icon={Music}
-        />
+        {[
+          { label: 'Total Users', value: stats?.total_users, icon: Users },
+          { label: 'Active Listeners', value: stats?.active_listeners, icon: Headphones },
+          { label: 'Streams Today', value: stats?.streams_today, icon: TrendingUp },
+          { label: 'Total Tracks', value: stats?.total_tracks, icon: Music },
+        ].map((cfg, i) => (
+          <motion.div
+            key={cfg.label}
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: i * 0.04 }}
+          >
+            <StatCard
+              title={cfg.label}
+              value={isLoading ? '—' : formatNumber(cfg.value ?? 0)}
+              icon={cfg.icon}
+            />
+          </motion.div>
+        ))}
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div className="glass rounded-xl p-5">
-          <h2 className="text-lg font-semibold text-white mb-4">Stream Metrics</h2>
-          <div className="h-64 flex items-center justify-center text-text-secondary">
-            <p>Stream metrics chart will render here with Recharts</p>
-          </div>
-        </div>
-        <div className="glass rounded-xl p-5">
-          <h2 className="text-lg font-semibold text-white mb-4">User Retention</h2>
-          <div className="h-64 flex items-center justify-center text-text-secondary">
-            <p>Retention metrics chart will render here with Recharts</p>
-          </div>
-        </div>
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        {['Stream Metrics', 'User Retention'].map((title, i) => (
+          <motion.div
+            key={title}
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.3 + i * 0.05 }}
+            className="glass rounded-xl p-5"
+          >
+            <h2 className="text-sm font-semibold text-white mb-4">{title}</h2>
+            <div className="h-64 flex items-center justify-center text-text-muted text-sm">
+              Chart will render with Recharts
+            </div>
+          </motion.div>
+        ))}
       </div>
     </div>
   );

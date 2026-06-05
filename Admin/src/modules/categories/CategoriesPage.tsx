@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Tags, Plus, Pencil, Trash2 } from 'lucide-react';
-import { DataTable, Button, Modal, ConfirmDialog, EmptyState } from '@/components/ui';
+import { DataTable, Button, Modal, ConfirmDialog, EmptyState, PageHeader } from '@/components/ui';
 import { useCategories } from '@/hooks';
 import { formatDate } from '@/lib/utils';
 import type { Category } from '@/types';
@@ -35,8 +35,8 @@ export function CategoriesPage() {
       sortable: true,
       render: (c: Category) => (
         <div className="flex items-center gap-3">
-          <div className="w-9 h-9 rounded-lg bg-surface-hover flex items-center justify-center">
-            <Tags size={14} className="text-text-secondary" />
+          <div className="w-8 h-8 rounded-md bg-white/[0.04] flex items-center justify-center shrink-0">
+            <Tags size={13} className="text-text-muted" />
           </div>
           <p className="text-white font-medium">{c.name}</p>
         </div>
@@ -45,33 +45,37 @@ export function CategoriesPage() {
     {
       key: 'slug',
       header: 'Slug',
-      render: (c: Category) => <span className="text-text-secondary">{c.slug}</span>,
+      render: (c: Category) => (
+        <code className="text-xs text-text-secondary font-mono bg-black/30 px-2 py-0.5 rounded">{c.slug}</code>
+      ),
     },
     {
       key: 'description',
       header: 'Description',
       render: (c: Category) => (
-        <span className="text-text-secondary text-sm">{c.description || '-'}</span>
+        <span className="text-text-secondary text-sm line-clamp-1">{c.description || '—'}</span>
       ),
     },
     {
       key: 'created_at',
       header: 'Created',
-      render: (c: Category) => <span className="text-text-secondary">{formatDate(c.created_at)}</span>,
+      render: (c: Category) => (
+        <span className="text-text-muted text-xs">{formatDate(c.created_at)}</span>
+      ),
     },
     {
       key: 'actions',
       header: '',
       className: 'w-20',
       render: (c: Category) => (
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1 justify-end">
           <button onClick={(e) => { e.stopPropagation(); setEditingCategory(c); setModalOpen(true); }}
-            className="p-1.5 rounded-lg hover:bg-surface-hover text-text-secondary hover:text-white">
-            <Pencil size={14} />
+            className="p-1.5 rounded-md hover:bg-white/5 text-text-secondary hover:text-white transition-colors">
+            <Pencil size={13} />
           </button>
           <button onClick={(e) => { e.stopPropagation(); setDeleteConfirm(c.id); }}
-            className="p-1.5 rounded-lg hover:bg-red-500/10 text-text-secondary hover:text-red-400">
-            <Trash2 size={14} />
+            className="p-1.5 rounded-md hover:bg-red-500/10 text-text-secondary hover:text-red-400 transition-colors">
+            <Trash2 size={13} />
           </button>
         </div>
       ),
@@ -79,16 +83,17 @@ export function CategoriesPage() {
   ];
 
   return (
-    <div className="space-y-6 animate-fade-in">
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-2xl font-bold text-white">Categories</h1>
-          <p className="text-text-secondary text-sm mt-1">Manage content categories</p>
-        </div>
-        <Button onClick={() => { setEditingCategory(null); setModalOpen(true); }}>
-          <Plus size={16} /> Add Category
-        </Button>
-      </div>
+    <div className="space-y-6">
+      <PageHeader
+        title="Categories"
+        description="Manage content categories"
+        icon={Tags}
+        action={
+          <Button onClick={() => { setEditingCategory(null); setModalOpen(true); }}>
+            <Plus size={14} /> Add Category
+          </Button>
+        }
+      />
 
       {categories?.length === 0 && !isLoading ? (
         <EmptyState icon={Tags} title="No categories yet" description="Create categories to organize content" />
@@ -136,27 +141,27 @@ function CategoryForm({ category, onSave, onClose }: {
       setSaving(false);
     }} className="space-y-4">
       <div>
-        <label className="block text-sm font-medium text-text-secondary mb-1">Name</label>
+        <label className="block text-xs font-medium text-text-secondary mb-1.5 uppercase tracking-wider">Name</label>
         <input type="text" required value={form.name || ''}
           onChange={(e) => setForm({ ...form, name: e.target.value })}
-          className="w-full px-4 py-2 bg-surface border border-border rounded-xl text-white focus:outline-none focus:border-emerald/50" />
+          className="w-full px-3.5 py-2 bg-black/30 border border-border rounded-lg text-sm text-white focus:outline-none focus:border-emerald/40" />
       </div>
       <div>
-        <label className="block text-sm font-medium text-text-secondary mb-1">Slug</label>
+        <label className="block text-xs font-medium text-text-secondary mb-1.5 uppercase tracking-wider">Slug</label>
         <input type="text" required value={form.slug || ''}
           onChange={(e) => setForm({ ...form, slug: e.target.value })}
-          className="w-full px-4 py-2 bg-surface border border-border rounded-xl text-white focus:outline-none focus:border-emerald/50"
-          placeholder="Auto-generated from name" />
+          className="w-full px-3.5 py-2 bg-black/30 border border-border rounded-lg text-sm text-white focus:outline-none focus:border-emerald/40 font-mono"
+          placeholder="auto-generated" />
       </div>
       <div>
-        <label className="block text-sm font-medium text-text-secondary mb-1">Description</label>
+        <label className="block text-xs font-medium text-text-secondary mb-1.5 uppercase tracking-wider">Description</label>
         <textarea rows={2} value={form.description || ''}
           onChange={(e) => setForm({ ...form, description: e.target.value })}
-          className="w-full px-4 py-2 bg-surface border border-border rounded-xl text-white focus:outline-none focus:border-emerald/50 resize-none" />
+          className="w-full px-3.5 py-2 bg-black/30 border border-border rounded-lg text-sm text-white focus:outline-none focus:border-emerald/40 resize-none" />
       </div>
-      <div className="flex justify-end gap-3 pt-4">
+      <div className="flex justify-end gap-2 pt-3 border-t border-border">
         <Button variant="secondary" type="button" onClick={onClose}>Cancel</Button>
-        <Button type="submit" isLoading={saving}>{category ? 'Update' : 'Create'}</Button>
+        <Button type="submit" isLoading={saving}>{category ? 'Save Changes' : 'Create'}</Button>
       </div>
     </form>
   );
