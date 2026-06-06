@@ -2,6 +2,7 @@ import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import Features from './components/Features';
 import AppShowcase from './components/AppShowcase';
+import BetaSignup from './components/BetaSignup';
 import Footer from './components/Footer';
 
 function App() {
@@ -12,6 +13,7 @@ function App() {
         <Hero />
         <Features />
         <AppShowcase />
+        <BetaSignup />
       </main>
       <Footer />
       

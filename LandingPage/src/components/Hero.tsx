@@ -48,10 +48,11 @@ export default function Hero() {
 
           <div className="flex flex-col sm:flex-row items-center gap-4 justify-center lg:justify-start">
             <button
-              className="w-full sm:w-auto px-8 py-4 bg-white/10 text-zinc-400 rounded-full font-bold flex items-center justify-center gap-2 cursor-not-allowed border border-white/5"
+              onClick={() => document.getElementById('download')?.scrollIntoView({ behavior: 'smooth' })}
+              className="w-full sm:w-auto px-8 py-4 bg-emerald-500 text-black rounded-full font-bold flex items-center justify-center gap-2 hover:bg-emerald-400 transition-all active:scale-95"
             >
-              <Play className="w-5 h-5 fill-current opacity-20" />
-              Coming Soon
+              <Sparkles className="w-5 h-5" />
+              Join Beta
             </button>
             <button 
               onClick={() => document.getElementById('features')?.scrollIntoView({ behavior: 'smooth' })}

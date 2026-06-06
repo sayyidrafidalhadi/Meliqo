@@ -1,14 +1,13 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, Github } from 'lucide-react';
+import { Menu, X, Github, Sparkles } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 const navLinks = [
   { name: 'Home', href: '#home' },
   { name: 'Features', href: '#features' },
   { name: 'Experience', href: '#experience' },
-  { name: 'About', href: '#about' },
-  { name: 'Download', href: '#download' },
+  { name: 'Beta', href: '#download' },
 ];
 
 export default function Navbar() {
@@ -71,9 +70,11 @@ export default function Navbar() {
             Log in
           </button>
           <button
-            className="bg-white/10 text-zinc-400 text-sm font-bold px-5 py-2.5 rounded-full cursor-not-allowed border border-white/5"
+            onClick={() => document.getElementById('download')?.scrollIntoView({ behavior: 'smooth' })}
+            className="bg-emerald-500 text-black text-sm font-bold px-5 py-2.5 rounded-full hover:bg-emerald-400 transition-all active:scale-95 flex items-center gap-2"
           >
-            Coming Soon
+            <Sparkles className="w-4 h-4" />
+            Join Beta
           </button>
         </div>
 
@@ -109,9 +110,11 @@ export default function Navbar() {
             <div className="flex flex-col gap-4">
               <button className="text-zinc-300 font-semibold text-left">Log in</button>
               <button
-                className="bg-white/10 text-zinc-400 text-center py-4 rounded-xl font-bold cursor-not-allowed border border-white/5"
+                onClick={() => { document.getElementById('download')?.scrollIntoView({ behavior: 'smooth' }); setIsMobileMenuOpen(false); }}
+                className="bg-emerald-500 text-black text-center py-4 rounded-xl font-bold flex items-center justify-center gap-2"
               >
-                Coming Soon
+                <Sparkles className="w-4 h-4" />
+                Join Beta
               </button>
             </div>
           </motion.div>
