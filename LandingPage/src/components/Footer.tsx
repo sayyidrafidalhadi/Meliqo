@@ -1,100 +1,152 @@
-import { Github, Twitter, Instagram, Mail } from 'lucide-react';
+import { motion } from 'framer-motion';
 
-const footerLinks = [
+const columns = [
   {
     title: 'Product',
     links: [
       { name: 'Features', href: '#features' },
-      { name: 'Web App (Soon)', href: '#' },
-      { name: 'Android App', href: '#download' },
-      { name: 'Experience', href: '#experience' },
+      { name: 'Pricing', href: '#pricing' },
+      { name: 'Download', href: '#download' },
+      { name: 'Changelog', href: '/changelog.html' },
+      { name: 'Roadmap', href: '/roadmap.html' },
+      { name: 'Downloads', href: '/downloads.html' },
     ],
   },
   {
     title: 'Company',
     links: [
-      { name: 'About Us', href: '#about' },
-      { name: 'Privacy Policy', href: '/privacy.html' },
-      { name: 'Terms of Service', href: '/terms.html' },
-      { name: 'FAQ', href: '#faq' },
+      { name: 'About', href: '/about.html' },
+      { name: 'Blog', href: '/blog.html' },
+      { name: 'Careers', href: '/careers.html' },
+      { name: 'Press kit', href: '/press.html' },
+      { name: 'Contact', href: 'mailto:hello@meliqo.app' },
     ],
   },
   {
-    title: 'Support',
+    title: 'Resources',
     links: [
-      { name: 'GitHub Issues', href: 'https://github.com/sayyidrafidalhadi/HalalTune/issues' },
-      { name: 'Contact', href: 'mailto:halaltune@gmail.com' },
-      { name: 'Community', href: '#' },
+      { name: 'Help center', href: '/help.html' },
+      { name: 'Community', href: '/community.html' },
+      { name: 'API docs', href: '/api.html' },
+      { name: 'Status', href: '/status.html' },
+      { name: 'Brand', href: '/brand.html' },
+    ],
+  },
+  {
+    title: 'Legal',
+    links: [
+      { name: 'Privacy Policy', href: '/privacy.html' },
+      { name: 'Terms of Service', href: '/terms.html' },
+      { name: 'Cookie Policy', href: '/cookie.html' },
+      { name: 'DMCA', href: '/dmca.html' },
+      { name: 'Licenses', href: '/licenses.html' },
     ],
   },
 ];
 
+const socials = [
+  { icon: 'mail', href: 'mailto:hello@meliqo.app', label: 'Email' },
+  { icon: 'link', href: 'https://linktr.ee/meliqo', label: 'Linktree' },
+  { icon: 'code', href: 'https://github.com/meliqo', label: 'GitHub' },
+  { icon: 'alternate_email', href: 'https://x.com/meliqo', label: 'X' },
+];
+
 export default function Footer() {
   return (
-    <footer className="bg-black pt-24 pb-12 px-6 md:px-12 border-t border-white/5">
-      <div className="max-w-7xl mx-auto">
-        <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-12 mb-16">
-          <div className="col-span-2 lg:col-span-2">
-            <a href="#home" className="flex items-center gap-3 mb-6">
-              <img 
-                src="https://res.cloudinary.com/dcidrwk1e/image/upload/q_auto/f_auto/v1779859113/file_000000009a1871fa93688d58eab7a8b7_dnwrpa.png" 
-                alt="HalalTune" 
-                className="w-10 h-10 rounded-xl" 
-              />
-              <span className="text-2xl font-bold tracking-tight text-white">
-                HalalTune
-              </span>
+    <footer className="relative border-t border-outline-variant bg-black pt-16 md:pt-20 pb-10 px-5 md:px-10 overflow-hidden">
+      <div
+        aria-hidden
+        className="absolute inset-0 opacity-10 pointer-events-none bg-center bg-cover"
+        style={{ backgroundImage: "url('/wave-pattern.png')" }}
+      />
+      <div className="relative max-w-[1200px] mx-auto">
+        <div className="grid grid-cols-2 md:grid-cols-6 gap-10 md:gap-12 mb-12 md:mb-16">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="col-span-2"
+          >
+            <a href="#hero" className="flex items-center gap-2.5 mb-4">
+              <span className="material-symbols-outlined text-white text-2xl">graphic_eq</span>
+              <span className="text-xl font-extrabold tracking-tight text-white">Meliqo</span>
             </a>
-            <p className="text-zinc-500 max-w-sm mb-8 leading-relaxed">
-              The premium Islamic audio experience. Curated nasheeds, Quran recitations, and spiritually aligned listening.
+            <p className="text-on-surface-variant text-sm leading-relaxed max-w-xs mb-6">
+              Pure sound, pure halal. The audio platform for Muslims who refuse to choose
+              between quality and values.
             </p>
-            <div className="flex gap-4">
-              {[
-                { icon: Github, href: 'https://github.com/sayyidrafidalhadi' },
-                { icon: Twitter, href: '#' },
-                { icon: Instagram, href: '#' },
-                { icon: Mail, href: 'mailto:halaltune@gmail.com' },
-              ].map((social, i) => (
-                <a
-                  key={i}
-                  href={social.href}
-                  className="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center text-zinc-400 hover:text-white hover:bg-white/5 hover:border-white/20 transition-all"
-                >
-                  <social.icon className="w-5 h-5" />
-                </a>
-              ))}
-            </div>
-          </div>
+            <form
+              onSubmit={(e) => e.preventDefault()}
+              className="flex flex-col sm:flex-row gap-2 max-w-sm"
+            >
+              <input
+                type="email"
+                placeholder="you@example.com"
+                className="flex-1 bg-transparent border border-outline-variant px-3 py-2.5 text-sm text-white placeholder:text-on-surface-variant focus:border-white focus:outline-none transition-colors"
+              />
+              <button
+                type="submit"
+                className="bg-white text-black text-xs font-bold uppercase tracking-widest px-5 py-2.5 hover-invert whitespace-nowrap"
+              >
+                Subscribe
+              </button>
+            </form>
+            <p className="text-on-surface-variant text-[10px] uppercase tracking-widest mt-3">
+              One email a month. No spam.
+            </p>
+          </motion.div>
 
-          {footerLinks.map((column, i) => (
-            <div key={i}>
-              <h4 className="text-white font-bold mb-6">{column.title}</h4>
-              <ul className="space-y-4">
-                {column.links.map((link, j) => (
-                  <li key={j}>
+          {columns.map((col, i) => (
+            <motion.div
+              key={col.title}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: 0.05 + i * 0.05 }}
+            >
+              <h4 className="text-xs uppercase tracking-widest font-bold text-white mb-4">
+                {col.title}
+              </h4>
+              <ul className="space-y-2.5">
+                {col.links.map((l) => (
+                  <li key={l.name}>
                     <a
-                      href={link.href}
-                      className="text-zinc-500 hover:text-emerald-400 transition-colors text-sm"
+                      href={l.href}
+                      className="text-sm text-on-surface-variant hover:text-white transition-colors"
                     >
-                      {link.name}
+                      {l.name}
                     </a>
                   </li>
                 ))}
               </ul>
-            </div>
+            </motion.div>
           ))}
         </div>
 
-        <div className="pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-6">
-          <p className="text-zinc-500 text-sm">
-            © {new Date().getFullYear()} HalalTune. Built for the Muslim community.
+        <motion.div
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6, delay: 0.3 }}
+          className="pt-8 border-t border-outline-variant flex flex-col md:flex-row justify-between items-center gap-4"
+        >
+          <p className="text-xs text-on-surface-variant uppercase tracking-widest">
+            © 2026 Meliqo. Crafted for the soul.
           </p>
-          <div className="flex gap-8 text-sm text-zinc-500">
-            <a href="#" className="hover:text-white transition-colors">Privacy</a>
-            <a href="#" className="hover:text-white transition-colors">Terms</a>
-            <a href="#" className="hover:text-white transition-colors">Cookies</a>
+          <div className="flex gap-2">
+            {socials.map((s) => (
+              <a
+                key={s.label}
+                href={s.href}
+                aria-label={s.label}
+                className="w-9 h-9 border border-outline-variant flex items-center justify-center text-on-surface-variant hover:text-white hover:border-white transition-all"
+              >
+                <span className="material-symbols-outlined text-lg">{s.icon}</span>
+              </a>
+            ))}
           </div>
-        </div>
+        </motion.div>
       </div>
     </footer>
   );

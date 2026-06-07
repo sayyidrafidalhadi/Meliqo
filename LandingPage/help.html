@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Meliqo help center — guides, troubleshooting, account help, billing, and developer resources. Search or browse."/>
+  <link rel="canonical" href="https://meliqo.app/help.html"/>
+  <meta name="theme-color" content="#000000"/>
+  <title>Help center — Meliqo</title>
+  <link rel="icon" type="image/png" href="/wave-pattern.png"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=block" rel="stylesheet"/>
+  <link rel="stylesheet" href="./src/index.css"/>
+</head>
+<body class="bg-black text-white">
+
+<nav class="sticky top-0 left-0 w-full z-50 nav-blur border-b border-outline-variant py-4">
+  <div class="max-w-[1200px] mx-auto px-5 md:px-10 flex items-center justify-between">
+    <a href="index.html" class="flex items-center gap-2.5 group">
+      <span class="material-symbols-outlined text-white text-2xl group-hover:rotate-12 transition-transform">graphic_eq</span>
+      <span class="text-lg font-extrabold tracking-tight text-white">Meliqo</span>
+    </a>
+    <a href="index.html" class="flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-on-surface-variant hover:text-white transition-colors border border-outline-variant px-3 py-2 hover:border-white">
+      <span class="material-symbols-outlined text-base">arrow_back</span>
+      Back to Home
+    </a>
+  </div>
+</nav>
+
+<header class="pt-16 md:pt-24 pb-12 md:pb-16 px-5 md:px-10 text-center border-b border-outline-variant">
+  <span class="inline-block uppercase tracking-[0.25em] text-[11px] font-semibold text-white/80 mb-3">Help center</span>
+  <h1 class="text-3xl md:text-5xl font-extrabold mb-4 tracking-tight" style="letter-spacing: -0.02em">How can we help?</h1>
+  <form onsubmit="event.preventDefault()" class="max-w-xl mx-auto relative">
+    <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+    <input type="search" placeholder="Search guides, errors, billing…" class="w-full bg-surface-container border border-outline-variant pl-12 pr-4 py-3.5 text-sm text-white placeholder:text-on-surface-variant focus:border-white focus:outline-none transition-colors"/>
+  </form>
+  <p class="text-on-surface-variant text-xs uppercase tracking-widest mt-5">
+    Or email <a href="mailto:help@meliqo.app" class="text-white border-b border-white">help@meliqo.app</a> — we reply within a working day.
+  </p>
+</header>
+
+<main class="max-w-[1200px] mx-auto px-5 md:px-10 py-12 md:py-20">
+
+  <section class="mb-12 md:mb-16">
+    <h2 class="text-xl md:text-2xl font-extrabold text-white mb-6 tracking-tight" style="letter-spacing: -0.02em">Browse by category</h2>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-px bg-outline-variant">
+      <a href="#" class="group bg-black p-6 hover:bg-surface-container transition-colors">
+        <span class="material-symbols-outlined text-white text-2xl mb-3 group-hover:scale-110 transition-transform">person</span>
+        <h3 class="text-base font-bold text-white mb-1">Account &amp; sign-in</h3>
+        <p class="text-sm text-on-surface-variant">12 articles · Create an account, reset password, manage devices</p>
+      </a>
+      <a href="#" class="group bg-black p-6 hover:bg-surface-container transition-colors">
+        <span class="material-symbols-outlined text-white text-2xl mb-3 group-hover:scale-110 transition-transform">credit_card</span>
+        <h3 class="text-base font-bold text-white mb-1">Billing &amp; subscription</h3>
+        <p class="text-sm text-on-surface-variant">18 articles · Plans, payment methods, refunds, invoices</p>
+      </a>
+      <a href="#" class="group bg-black p-6 hover:bg-surface-container transition-colors">
+        <span class="material-symbols-outlined text-white text-2xl mb-3 group-hover:scale-110 transition-transform">play_circle</span>
+        <h3 class="text-base font-bold text-white mb-1">Playback &amp; audio</h3>
+        <p class="text-sm text-on-surface-variant">22 articles · Quality, offline, sync, casting</p>
+      </a>
+      <a href="#" class="group bg-black p-6 hover:bg-surface-container transition-colors">
+        <span class="material-symbols-outlined text-white text-2xl mb-3 group-hover:scale-110 transition-transform">library_music</span>
+        <h3 class="text-base font-bold text-white mb-1">Library &amp; playlists</h3>
+        <p class="text-sm text-on-surface-variant">14 articles · Liked songs, downloads, custom playlists</p>
+      </a>
+      <a href="#" class="group bg-black p-6 hover:bg-surface-container transition-colors">
+        <span class="material-symbols-outlined text-white text-2xl mb-3 group-hover:scale-110 transition-transform">devices</span>
+        <h3 class="text-base font-bold text-white mb-1">Devices &amp; apps</h3>
+        <p class="text-sm text-on-surface-variant">16 articles · Install, update, troubleshoot per platform</p>
+      </a>
+      <a href="#" class="group bg-black p-6 hover:bg-surface-container transition-colors">
+        <span class="material-symbols-outlined text-white text-2xl mb-3 group-hover:scale-110 transition-transform">shield_lock</span>
+        <h3 class="text-base font-bold text-white mb-1">Privacy &amp; data</h3>
+        <p class="text-sm text-on-surface-variant">9 articles · Export, delete, download your data</p>
+      </a>
+      <a href="#" class="group bg-black p-6 hover:bg-surface-container transition-colors">
+        <span class="material-symbols-outlined text-white text-2xl mb-3 group-hover:scale-110 transition-transform">verified</span>
+        <h3 class="text-base font-bold text-white mb-1">Content &amp; curation</h3>
+        <p class="text-sm text-on-surface-variant">8 articles · Report content, halal label questions</p>
+      </a>
+      <a href="#" class="group bg-black p-6 hover:bg-surface-container transition-colors">
+        <span class="material-symbols-outlined text-white text-2xl mb-3 group-hover:scale-110 transition-transform">code</span>
+        <h3 class="text-base font-bold text-white mb-1">Developer &amp; API</h3>
+        <p class="text-sm text-on-surface-variant">11 articles · API keys, OAuth, webhooks, rate limits</p>
+      </a>
+      <a href="#" class="group bg-black p-6 hover:bg-surface-container transition-colors">
+        <span class="material-symbols-outlined text-white text-2xl mb-3 group-hover:scale-110 transition-transform">campaign</span>
+        <h3 class="text-base font-bold text-white mb-1">Submit your work</h3>
+        <p class="text-sm text-on-surface-variant">5 articles · For reciters, nasheed artists, scholars</p>
+      </a>
+    </div>
+  </section>
+
+  <section class="mb-12 md:mb-16">
+    <h2 class="text-xl md:text-2xl font-extrabold text-white mb-6 tracking-tight" style="letter-spacing: -0.02em">Most-read guides</h2>
+    <div class="border border-outline-variant divide-y divide-outline-variant">
+      <a href="#" class="group p-5 flex items-center justify-between gap-4 hover:bg-surface-container transition-colors">
+        <div>
+          <h3 class="text-sm md:text-base font-bold text-white tracking-tight group-hover:underline">How to enable lossless audio on your device</h3>
+          <p class="text-xs text-on-surface-variant mt-1">Premium · ~5 min · Updated June 2026</p>
+        </div>
+        <span class="material-symbols-outlined text-white">chevron_right</span>
+      </a>
+      <a href="#" class="group p-5 flex items-center justify-between gap-4 hover:bg-surface-container transition-colors">
+        <div>
+          <h3 class="text-sm md:text-base font-bold text-white tracking-tight group-hover:underline">How to cancel your Premium subscription</h3>
+          <p class="text-xs text-on-surface-variant mt-1">Billing · ~3 min · Updated June 2026</p>
+        </div>
+        <span class="material-symbols-outlined text-white">chevron_right</span>
+      </a>
+      <a href="#" class="group p-5 flex items-center justify-between gap-4 hover:bg-surface-container transition-colors">
+        <div>
+          <h3 class="text-sm md:text-base font-bold text-white tracking-tight group-hover:underline">Why is my track skipping or buffering?</h3>
+          <p class="text-xs text-on-surface-variant mt-1">Playback · ~4 min · Updated May 2026</p>
+        </div>
+        <span class="material-symbols-outlined text-white">chevron_right</span>
+      </a>
+      <a href="#" class="group p-5 flex items-center justify-between gap-4 hover:bg-surface-container transition-colors">
+        <div>
+          <h3 class="text-sm md:text-base font-bold text-white tracking-tight group-hover:underline">How to download a playlist for offline listening</h3>
+          <p class="text-xs text-on-surface-variant mt-1">Library · ~3 min · Updated May 2026</p>
+        </div>
+        <span class="material-symbols-outlined text-white">chevron_right</span>
+      </a>
+      <a href="#" class="group p-5 flex items-center justify-between gap-4 hover:bg-surface-container transition-colors">
+        <div>
+          <h3 class="text-sm md:text-base font-bold text-white tracking-tight group-hover:underline">How to set up CarPlay or Android Auto</h3>
+          <p class="text-xs text-on-surface-variant mt-1">Devices · ~6 min · Updated April 2026</p>
+        </div>
+        <span class="material-symbols-outlined text-white">chevron_right</span>
+      </a>
+      <a href="#" class="group p-5 flex items-center justify-between gap-4 hover:bg-surface-container transition-colors">
+        <div>
+          <h3 class="text-sm md:text-base font-bold text-white tracking-tight group-hover:underline">Reporting content that should not be on Meliqo</h3>
+          <p class="text-xs text-on-surface-variant mt-1">Content · ~3 min · Updated April 2026</p>
+        </div>
+        <span class="material-symbols-outlined text-white">chevron_right</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="grid md:grid-cols-3 gap-px bg-outline-variant">
+    <a href="community.html" class="group bg-black p-6 hover:bg-surface-container transition-colors">
+      <span class="material-symbols-outlined text-white text-2xl mb-3 group-hover:scale-110 transition-transform">forum</span>
+      <h3 class="text-base font-bold text-white mb-1">Community</h3>
+      <p class="text-sm text-on-surface-variant">Ask other listeners, share tips, and follow updates.</p>
+    </a>
+    <a href="api.html" class="group bg-black p-6 hover:bg-surface-container transition-colors">
+      <span class="material-symbols-outlined text-white text-2xl mb-3 group-hover:scale-110 transition-transform">code</span>
+      <h3 class="text-base font-bold text-white mb-1">Developer docs</h3>
+      <p class="text-sm text-on-surface-variant">API reference, OAuth, webhooks, and SDKs.</p>
+    </a>
+    <a href="status.html" class="group bg-black p-6 hover:bg-surface-container transition-colors">
+      <span class="material-symbols-outlined text-white text-2xl mb-3 group-hover:scale-110 transition-transform">monitoring</span>
+      <h3 class="text-base font-bold text-white mb-1">Service status</h3>
+      <p class="text-sm text-on-surface-variant">Live status across all regions and services.</p>
+    </a>
+  </section>
+</main>
+
+<footer class="py-10 border-t border-outline-variant text-center px-5">
+  <p class="text-on-surface-variant text-xs uppercase tracking-widest mb-4">© 2026 Meliqo. All rights reserved.</p>
+  <div class="flex flex-wrap justify-center gap-5 text-xs uppercase tracking-widest text-on-surface-variant">
+    <a href="index.html" class="hover:text-white transition-colors">Home</a>
+    <a href="community.html" class="hover:text-white transition-colors">Community</a>
+    <a href="mailto:help@meliqo.app" class="hover:text-white transition-colors">help@meliqo.app</a>
+  </div>
+</footer>
+</body>
+</html>

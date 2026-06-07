@@ -1,125 +1,177 @@
-import { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, Github, Sparkles } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
 import { cn } from '@/lib/utils';
 
-const navLinks = [
-  { name: 'Home', href: '#home' },
+const links = [
+  { name: 'Explore', href: '#hero' },
   { name: 'Features', href: '#features' },
-  { name: 'Experience', href: '#experience' },
-  { name: 'Beta', href: '#download' },
+  { name: 'Halal Music', href: '#halal' },
+  { name: 'Premium', href: '#pricing' },
+  { name: 'FAQ', href: '#faq' },
 ];
 
 export default function Navbar() {
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [open, setOpen] = useState(false);
+  const [active, setActive] = useState('#hero');
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
+    const onScroll = () => {
+      setScrolled(window.scrollY > 30);
+      const ids = links.map((l) => l.href);
+      const y = window.scrollY + window.innerHeight * 0.35;
+      for (const id of ids) {
+        const el = document.querySelector(id) as HTMLElement | null;
+        if (el && el.offsetTop <= y && el.offsetTop + el.offsetHeight > y) {
+          setActive(id);
+        }
+      }
     };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+    return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
+  useEffect(() => {
+    document.body.style.overflow = open ? 'hidden' : '';
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [open]);
+
   return (
-    <nav
-      className={cn(
-        'fixed top-0 left-0 w-full z-50 transition-all duration-300 border-b border-transparent',
-        isScrolled ? 'bg-black/60 backdrop-blur-xl border-white/5 py-3' : 'bg-transparent py-5'
-      )}
-    >
-      <div className="max-w-7xl mx-auto px-6 md:px-12 flex items-center justify-between">
-        {/* Logo */}
-        <a href="#home" className="flex items-center gap-3 group">
-          <img 
-            src="https://res.cloudinary.com/dcidrwk1e/image/upload/q_auto/f_auto/v1779859113/file_000000009a1871fa93688d58eab7a8b7_dnwrpa.png" 
-            alt="HalalTune" 
-            className="w-9 h-9 rounded-xl transition-transform group-hover:scale-110 group-hover:rotate-3" 
-          />
-          <span className="text-xl font-bold tracking-tight text-white group-hover:text-emerald-400 transition-colors">
-            HalalTune
-          </span>
-        </a>
-
-        {/* Desktop Links */}
-        <div className="hidden lg:flex items-center gap-8">
-          {navLinks.map((link) => (
-            <a
-              key={link.name}
-              href={link.href}
-              className="text-sm font-medium text-zinc-400 hover:text-white transition-colors relative group"
-            >
-              {link.name}
-              <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-emerald-500 transition-all group-hover:w-full" />
-            </a>
-          ))}
+    <>
+      <nav
+        className={cn(
+          'sticky top-0 z-50 w-full border-b transition-all duration-300',
+          scrolled
+            ? 'nav-blur border-outline-variant py-3'
+            : 'nav-blur border-transparent py-5'
+        )}
+      >
+        <div className="max-w-[1200px] mx-auto px-5 md:px-10 flex items-center justify-between">
           <a
-            href="https://github.com/sayyidrafidalhadi/HalalTune"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-zinc-400 hover:text-white transition-colors"
+            href="#hero"
+            className="flex items-center gap-2.5 group"
+            onClick={() => setOpen(false)}
           >
-            <Github className="w-5 h-5" />
+            <span className="material-symbols-outlined text-white text-2xl group-hover:rotate-12 transition-transform">
+              graphic_eq
+            </span>
+            <span className="text-lg md:text-xl font-extrabold tracking-tight text-white">
+              Meliqo
+            </span>
           </a>
-        </div>
 
-        {/* Desktop Actions */}
-        <div className="hidden lg:flex items-center gap-4">
-          <button className="text-sm font-semibold text-white px-4 py-2 hover:text-emerald-400 transition-colors">
-            Log in
-          </button>
-          <button
-            onClick={() => document.getElementById('download')?.scrollIntoView({ behavior: 'smooth' })}
-            className="bg-emerald-500 text-black text-sm font-bold px-5 py-2.5 rounded-full hover:bg-emerald-400 transition-all active:scale-95 flex items-center gap-2"
-          >
-            <Sparkles className="w-4 h-4" />
-            Join Beta
-          </button>
-        </div>
-
-        {/* Mobile Menu Toggle */}
-        <button
-          className="lg:hidden text-white p-2"
-          onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-        >
-          {isMobileMenuOpen ? <X /> : <Menu />}
-        </button>
-      </div>
-
-      {/* Mobile Menu */}
-      <AnimatePresence>
-        {isMobileMenuOpen && (
-          <motion.div
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            className="absolute top-full left-0 w-full bg-zinc-950 border-b border-white/10 p-6 flex flex-col gap-6 lg:hidden"
-          >
-            {navLinks.map((link) => (
+          <div className="hidden md:flex items-center gap-8">
+            {links.map((l) => (
               <a
-                key={link.name}
-                href={link.href}
-                className="text-lg font-medium text-zinc-300"
-                onClick={() => setIsMobileMenuOpen(false)}
+                key={l.name}
+                href={l.href}
+                className={cn(
+                  'relative text-sm font-medium tracking-wide transition-colors',
+                  active === l.href ? 'text-white' : 'text-on-surface-variant hover:text-white'
+                )}
               >
-                {link.name}
+                {l.name}
+                {active === l.href && (
+                  <motion.span
+                    layoutId="nav-underline"
+                    className="absolute -bottom-1.5 left-0 right-0 h-0.5 bg-white"
+                    transition={{ type: 'spring', stiffness: 400, damping: 30 }}
+                  />
+                )}
               </a>
             ))}
-            <div className="h-px bg-white/10 w-full" />
-            <div className="flex flex-col gap-4">
-              <button className="text-zinc-300 font-semibold text-left">Log in</button>
-              <button
-                onClick={() => { document.getElementById('download')?.scrollIntoView({ behavior: 'smooth' }); setIsMobileMenuOpen(false); }}
-                className="bg-emerald-500 text-black text-center py-4 rounded-xl font-bold flex items-center justify-center gap-2"
+          </div>
+
+          <div className="hidden md:flex items-center gap-3">
+            <a
+              href="https://app.meliqo.app/login"
+              className="text-sm font-medium text-on-surface-variant hover:text-white transition-colors px-3 py-2"
+            >
+              Log In
+            </a>
+            <a
+              href="#cta"
+              className="bg-white text-black text-sm font-bold px-5 py-2.5 active:scale-95 transition-transform hover-invert"
+            >
+              Get Started
+            </a>
+          </div>
+
+          <button
+            aria-label="Toggle menu"
+            className="md:hidden text-white p-2 -mr-2"
+            onClick={() => setOpen(true)}
+          >
+            <span className="material-symbols-outlined">menu</span>
+          </button>
+        </div>
+      </nav>
+
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            className="fixed inset-0 z-[100] bg-black flex flex-col"
+          >
+            <div className="flex items-center justify-between px-5 py-5 border-b border-outline-variant">
+              <a
+                href="#hero"
+                onClick={() => setOpen(false)}
+                className="flex items-center gap-2.5"
               >
-                <Sparkles className="w-4 h-4" />
-                Join Beta
+                <span className="material-symbols-outlined text-white text-2xl">graphic_eq</span>
+                <span className="text-xl font-extrabold tracking-tight text-white">Meliqo</span>
+              </a>
+              <button
+                aria-label="Close menu"
+                className="text-white p-2 -mr-2 hover:bg-white/10 rounded-full transition-colors"
+                onClick={() => setOpen(false)}
+              >
+                <span className="material-symbols-outlined">close</span>
               </button>
+            </div>
+
+            <div className="flex-1 flex flex-col items-center justify-center gap-6 px-6">
+              {links.map((l, i) => (
+                <motion.a
+                  key={l.name}
+                  href={l.href}
+                  onClick={() => setOpen(false)}
+                  initial={{ opacity: 0, y: 16 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.05 + i * 0.05, duration: 0.4 }}
+                  className="text-3xl font-extrabold text-white tracking-tight hover:text-on-surface-variant transition-colors"
+                >
+                  {l.name}
+                </motion.a>
+              ))}
+            </div>
+
+            <div className="px-5 pb-10 pt-6 border-t border-outline-variant flex flex-col gap-3">
+              <a
+                href="#cta"
+                onClick={() => setOpen(false)}
+                className="w-full bg-white text-black py-4 font-bold text-base text-center hover-invert"
+              >
+                Get Started Free
+              </a>
+              <a
+                href="https://app.meliqo.app/login"
+                onClick={() => setOpen(false)}
+                className="w-full border border-white/30 text-white py-4 font-bold text-base text-center"
+              >
+                Log In
+              </a>
             </div>
           </motion.div>
         )}
       </AnimatePresence>
-    </nav>
+    </>
   );
 }

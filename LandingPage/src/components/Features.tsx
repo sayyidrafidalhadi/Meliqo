@@ -1,142 +1,203 @@
 import { motion } from 'framer-motion';
-import { 
-  ShieldCheck, 
-  Zap, 
-  BookOpen, 
-  Download, 
-  Heart, 
-  Mic2, 
-  Cpu, 
-  MonitorSmartphone 
-} from 'lucide-react';
-import { cn } from '@/lib/utils';
+import type { ReactNode } from 'react';
 
-const features = [
+const cards: {
+  icon: string;
+  title: string;
+  body: string;
+  span: string;
+  detail: ReactNode;
+  invertOnHover?: boolean;
+}[] = [
   {
-    title: 'Halal-Only Audio',
-    description: 'Every track is manually reviewed to ensure 100% Shariah compliance. No musical instruments, only pure vocals.',
-    icon: ShieldCheck,
-    color: 'emerald',
+    icon: 'graphic_eq',
+    title: 'Lossless Audio Stream',
+    body: '24-bit / 192kHz studio-grade streaming that captures every breath, every resonance, every silence between notes.',
+    span: 'md:col-span-8',
+    detail: (
+      <div className="mt-6 flex items-end gap-1 h-12">
+        {Array.from({ length: 32 }).map((_, i) => (
+          <motion.div
+            key={i}
+            initial={{ height: '20%' }}
+            whileInView={{ height: `${20 + Math.abs(Math.sin(i * 0.5)) * 80}%` }}
+            viewport={{ once: false }}
+            transition={{ duration: 1.2, delay: i * 0.02, repeat: Infinity, repeatType: 'reverse', ease: 'easeInOut' }}
+            className="flex-1 bg-white/40"
+          />
+        ))}
+      </div>
+    ),
   },
   {
-    title: 'Spotify-Level Player',
-    description: 'Seamless playback, background audio, and beautiful lyrics integration for an immersive experience.',
-    icon: Zap,
-    color: 'blue',
+    icon: 'dark_mode',
+    title: 'Void Interface',
+    body: 'A true-black canvas. Every pixel is intentional, every interaction precise.',
+    span: 'md:col-span-4',
+    detail: (
+      <div className="mt-6 flex flex-col gap-2">
+        <div className="h-px w-full bg-outline-variant" />
+        <div className="h-px w-3/4 bg-outline-variant" />
+        <div className="h-px w-1/2 bg-outline-variant" />
+        <div className="mt-3 flex items-center gap-2 text-xs text-on-surface-variant font-mono">
+          <span className="w-1.5 h-1.5 rounded-full bg-white" />
+          00:00 / 04:32
+        </div>
+      </div>
+    ),
   },
   {
-    title: 'Quran Section',
-    description: 'Listen to the worlds most beautiful recitations with translation and transliteration support.',
-    icon: BookOpen,
-    color: 'amber',
+    icon: 'auto_awesome',
+    title: 'Intelligent Discovery',
+    body: 'Ethical AI learns your aesthetic without tracking your soul. It surfaces the gems you would have missed.',
+    span: 'md:col-span-5',
+    detail: (
+      <div className="mt-6 grid grid-cols-3 gap-2">
+        {['album', 'graphic_eq', 'queue_music', 'library_music', 'spatial_audio', 'multitrack_audio'].map(
+          (ic, i) => (
+            <motion.div
+              key={ic}
+              whileHover={{ scale: 1.05 }}
+              transition={{ type: 'spring', stiffness: 400, damping: 20 }}
+              className="aspect-square border border-outline-variant flex items-center justify-center"
+            >
+              <span
+                className="material-symbols-outlined text-white/60"
+                style={{ fontVariationSettings: "'FILL' 0, 'wght' 300" }}
+              >
+                {ic}
+              </span>
+            </motion.div>
+          )
+        )}
+      </div>
+    ),
   },
   {
-    title: 'Offline Listening',
-    description: 'Download your favorite nasheeds and recitations to listen anytime, anywhere, without internet.',
-    icon: Download,
-    color: 'purple',
+    icon: 'cloud_off',
+    title: 'Offline Anywhere',
+    body: 'Take your library anywhere. Zero compromise on quality or privacy.',
+    span: 'md:col-span-3',
+    detail: (
+      <div className="mt-6 space-y-2">
+        <div className="flex justify-between text-xs uppercase tracking-widest font-semibold">
+          <span className="text-on-surface-variant">Synced</span>
+          <span className="text-white">Ready</span>
+        </div>
+        <div className="h-1 bg-outline-variant overflow-hidden">
+          <motion.div
+            initial={{ width: 0 }}
+            whileInView={{ width: '100%' }}
+            viewport={{ once: true }}
+            transition={{ duration: 1.2, delay: 0.2 }}
+            className="h-full bg-white"
+          />
+        </div>
+      </div>
+    ),
   },
   {
-    title: 'Smart Recommendations',
-    description: 'AI-driven suggestions based on your listening habits and spiritual goals.',
-    icon: Heart,
-    color: 'red',
+    icon: 'verified',
+    title: 'Halal Guarantee',
+    body: 'Every track vetted against strict Islamic guidelines. No surprises, no compromises.',
+    span: 'md:col-span-4',
+    detail: null,
+    invertOnHover: true,
   },
   {
-    title: 'Podcasts & Lectures',
-    description: 'Access a curated library of Islamic podcasts and lectures from world-renowned scholars.',
-    icon: Mic2,
-    color: 'orange',
+    icon: 'devices',
+    title: 'Ecosystem Harmony',
+    body: 'iOS, Android, Web, CarPlay, AirPlay, Wear OS — pick up exactly where you left off.',
+    span: 'md:col-span-4',
+    detail: (
+      <div className="mt-6 flex flex-wrap gap-3">
+        {['smartphone', 'laptop', 'watch', 'directions_car', 'tv'].map((ic) => (
+          <span
+            key={ic}
+            className="material-symbols-outlined text-white/70 text-2xl"
+            style={{ fontVariationSettings: "'FILL' 0, 'wght' 300" }}
+          >
+            {ic}
+          </span>
+        ))}
+      </div>
+    ),
   },
   {
-    title: 'AI Halal Verification',
-    description: 'Our proprietary AI scans audio patterns to ensure no hidden musical elements are present.',
-    icon: Cpu,
-    color: 'cyan',
-  },
-  {
-    title: 'Cross-Platform',
-    description: 'Switch seamlessly between Android, Web, and soon iOS and Desktop apps.',
-    icon: MonitorSmartphone,
-    color: 'indigo',
+    icon: 'shield_lock',
+    title: 'Private by Design',
+    body: 'No surveillance ads. No data brokers. Your habits stay on your device.',
+    span: 'md:col-span-4',
+    detail: null,
   },
 ];
 
-const containerVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.1,
-    },
-  },
-};
-
-const itemVariants = {
-  hidden: { opacity: 0, y: 20 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.5,
-    },
-  },
-};
-
 export default function Features() {
   return (
-    <section id="features" className="section-padding bg-zinc-950/50">
-      <div className="max-w-7xl mx-auto">
-        <div className="text-center mb-20">
-          <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-4xl md:text-5xl font-bold font-display mb-6"
-          >
-            Built for the <span className="text-emerald-500">Pure Heart</span>
-          </motion.h2>
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.1 }}
-            className="text-zinc-400 max-w-2xl mx-auto text-lg"
-          >
-            Experience a streaming platform that respects your values and enhances your spiritual journey with cutting-edge technology.
-          </motion.p>
-        </div>
-
+    <section id="features" className="py-16 md:py-24 px-5 md:px-10 bg-black/40 backdrop-blur-sm">
+      <div className="max-w-[1200px] mx-auto">
         <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: '-100px' }}
-          className="grid md:grid-cols-2 lg:grid-cols-4 gap-6"
+          initial={{ opacity: 0, x: -16 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true, margin: '-80px' }}
+          transition={{ duration: 0.7 }}
+          className="mb-10 md:mb-14 pl-4 md:pl-5 border-l-4 border-white"
         >
-          {features.map((feature, index) => (
+          <span className="block uppercase tracking-[0.25em] text-[11px] font-semibold text-white/80 mb-2">
+            Engineered for clarity
+          </span>
+          <h2
+            className="text-2xl md:text-4xl font-extrabold text-white tracking-tight"
+            style={{ letterSpacing: '-0.02em' }}
+          >
+            Every detail, intentional.
+          </h2>
+        </motion.div>
+
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-4">
+          {cards.map((c, i) => (
             <motion.div
-              key={index}
-              variants={itemVariants}
-              className="group relative p-8 rounded-3xl glass-dark hover:bg-white/5 transition-all duration-500 overflow-hidden border-white/5 hover:border-emerald-500/20"
+              key={c.title}
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-40px' }}
+              transition={{ duration: 0.7, delay: (i % 4) * 0.08, ease: [0.16, 1, 0.3, 1] }}
+              className={`${c.span} relative p-6 md:p-7 flex flex-col border border-outline-variant bg-black/30 min-h-[220px] md:min-h-[260px] group transition-all duration-300 ${
+                c.invertOnHover
+                  ? 'hover:bg-white hover:text-black hover:border-white'
+                  : 'hover:border-white/40 hover:bg-black/50'
+              }`}
             >
-              {/* Hover Glow */}
-              <div className="absolute -top-24 -right-24 w-48 h-48 bg-emerald-500/10 blur-[60px] rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-              
-              <div className="relative z-10">
-                <div className="w-14 h-14 rounded-2xl bg-emerald-500 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-500">
-                  <feature.icon className="w-7 h-7 text-black transition-colors duration-500" />
+              <div className="flex items-start gap-4 flex-1">
+                <span
+                  className={`material-symbols-outlined text-3xl md:text-4xl flex-shrink-0 transition-colors ${
+                    c.invertOnHover ? 'text-white group-hover:text-black' : 'text-white'
+                  }`}
+                  style={{ fontVariationSettings: "'FILL' 0, 'wght' 300" }}
+                >
+                  {c.icon}
+                </span>
+                <div className="flex-1 min-w-0">
+                  <h3
+                    className={`text-lg md:text-xl font-bold mb-2 tracking-tight ${
+                      c.invertOnHover ? 'text-white group-hover:text-black' : 'text-white'
+                    }`}
+                  >
+                    {c.title}
+                  </h3>
+                  <p
+                    className={`text-sm leading-relaxed ${
+                      c.invertOnHover ? 'text-on-surface-variant group-hover:text-black/70' : 'text-on-surface-variant'
+                    }`}
+                  >
+                    {c.body}
+                  </p>
                 </div>
-                <h3 className="text-xl font-bold mb-3 text-white group-hover:text-emerald-400 transition-colors duration-500">
-                  {feature.title}
-                </h3>
-                <p className="text-zinc-400 text-sm leading-relaxed">
-                  {feature.description}
-                </p>
               </div>
+              {c.detail}
             </motion.div>
           ))}
-        </motion.div>
+        </div>
       </div>
     </section>
   );

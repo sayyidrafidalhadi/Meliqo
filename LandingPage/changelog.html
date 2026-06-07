@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Meliqo changelog — every release, every improvement, every fix. See what's new and what changed."/>
+  <link rel="canonical" href="https://meliqo.app/changelog.html"/>
+  <meta name="theme-color" content="#000000"/>
+  <title>Changelog — Meliqo</title>
+  <link rel="icon" type="image/png" href="/wave-pattern.png"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=block" rel="stylesheet"/>
+  <link rel="stylesheet" href="./src/index.css"/>
+</head>
+<body class="bg-black text-white">
+
+<nav class="sticky top-0 left-0 w-full z-50 nav-blur border-b border-outline-variant py-4">
+  <div class="max-w-[1200px] mx-auto px-5 md:px-10 flex items-center justify-between">
+    <a href="index.html" class="flex items-center gap-2.5 group">
+      <span class="material-symbols-outlined text-white text-2xl group-hover:rotate-12 transition-transform">graphic_eq</span>
+      <span class="text-lg font-extrabold tracking-tight text-white">Meliqo</span>
+    </a>
+    <a href="index.html" class="flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-on-surface-variant hover:text-white transition-colors border border-outline-variant px-3 py-2 hover:border-white">
+      <span class="material-symbols-outlined text-base">arrow_back</span>
+      Back to Home
+    </a>
+  </div>
+</nav>
+
+<header class="pt-16 md:pt-24 pb-12 md:pb-16 px-5 md:px-10 text-center border-b border-outline-variant">
+  <span class="inline-block uppercase tracking-[0.25em] text-[11px] font-semibold text-white/80 mb-3">Changelog</span>
+  <h1 class="text-3xl md:text-5xl font-extrabold mb-3 tracking-tight" style="letter-spacing: -0.02em">Every release, every fix.</h1>
+  <p class="text-on-surface-variant text-sm md:text-base max-w-xl mx-auto">A complete public record of changes to Meliqo. Subscribe to
+    <a href="#" class="text-white border-b border-white">our RSS feed</a> or follow
+    <a href="#" class="text-white border-b border-white">@meliqohq</a> for release alerts.</p>
+</header>
+
+<main class="max-w-3xl mx-auto px-5 md:px-10 py-12 md:py-20">
+
+  <div class="mb-10 flex items-center gap-3 text-xs uppercase tracking-widest">
+    <a href="#" class="text-white border-b border-white">All</a>
+    <a href="#" class="text-on-surface-variant hover:text-white">Features</a>
+    <a href="#" class="text-on-surface-variant hover:text-white">Fixes</a>
+    <a href="#" class="text-on-surface-variant hover:text-white">iOS</a>
+    <a href="#" class="text-on-surface-variant hover:text-white">Android</a>
+    <a href="#" class="text-on-surface-variant hover:text-white">Web</a>
+    <a href="#" class="text-on-surface-variant hover:text-white">Desktop</a>
+  </div>
+
+  <article class="border-l-2 border-white pl-6 md:pl-8 pb-12 relative">
+    <div class="absolute -left-[5px] top-0 w-2.5 h-2.5 rounded-full bg-white"></div>
+    <div class="flex flex-wrap items-baseline gap-3 mb-3">
+      <span class="text-[10px] uppercase tracking-widest font-bold text-white border border-white px-2 py-0.5">Latest</span>
+      <span class="text-xs text-on-surface-variant uppercase tracking-widest">v2.4.0 · June 18, 2026</span>
+    </div>
+    <h2 class="text-xl md:text-2xl font-extrabold text-white mb-4 tracking-tight">Lossless by default for Premium</h2>
+    <p class="text-sm text-on-surface-variant mb-5">The biggest audio upgrade since launch. Premium members now stream at 24-bit / 192 kHz with no opt-in required.</p>
+    <ul class="space-y-2 text-sm">
+      <li class="flex gap-2"><span class="material-symbols-outlined text-white text-base flex-shrink-0 mt-0.5" style="fontVariationSettings: 'FILL' 1">add_circle</span><span class="text-white"><strong>New:</strong> Lossless on by default for Premium — web, iOS, Android, desktop.</span></li>
+      <li class="flex gap-2"><span class="material-symbols-outlined text-white text-base flex-shrink-0 mt-0.5" style="fontVariationSettings: 'FILL' 1">add_circle</span><span class="text-white"><strong>New:</strong> AirPlay 2 multi-room handoff.</span></li>
+      <li class="flex gap-2"><span class="material-symbols-outlined text-white text-base flex-shrink-0 mt-0.5" style="fontVariationSettings: 'FILL' 1">add_circle</span><span class="text-white"><strong>New:</strong> Verse-by-verse loop in Quran player.</span></li>
+      <li class="flex gap-2"><span class="material-symbols-outlined text-on-surface-variant text-base flex-shrink-0 mt-0.5">build</span><span class="text-on-surface-variant"><strong>Improved:</strong> Recommendation cold-start reduced by 38%.</span></li>
+      <li class="flex gap-2"><span class="material-symbols-outlined text-on-surface-variant text-base flex-shrink-0 mt-0.5">bug_report</span><span class="text-on-surface-variant"><strong>Fixed:</strong> Player stutter when switching between lossy and lossless tracks.</span></li>
+    </ul>
+  </article>
+
+  <article class="border-l-2 border-outline-variant pl-6 md:pl-8 pb-12 relative">
+    <div class="absolute -left-[5px] top-0 w-2.5 h-2.5 rounded-full bg-outline-variant"></div>
+    <div class="flex flex-wrap items-baseline gap-3 mb-3">
+      <span class="text-xs text-on-surface-variant uppercase tracking-widest">v2.3.1 · May 30, 2026</span>
+    </div>
+    <h2 class="text-lg md:text-xl font-bold text-white mb-3 tracking-tight">Linux desktop beta</h2>
+    <ul class="space-y-1.5 text-sm">
+      <li class="text-on-surface-variant"><strong class="text-white">New:</strong> AppImage, deb, rpm, and Flatpak builds for Linux.</li>
+      <li class="text-on-surface-variant"><strong class="text-white">Improved:</strong> MPRIS controls for GNOME, KDE, and Cinnamon.</li>
+      <li class="text-on-surface-variant"><strong class="text-white">Fixed:</strong> Audio dropouts on PipeWire with certain DACs.</li>
+    </ul>
+  </article>
+
+  <article class="border-l-2 border-outline-variant pl-6 md:pl-8 pb-12 relative">
+    <div class="absolute -left-[5px] top-0 w-2.5 h-2.5 rounded-full bg-outline-variant"></div>
+    <div class="flex flex-wrap items-baseline gap-3 mb-3">
+      <span class="text-xs text-on-surface-variant uppercase tracking-widest">v2.3.0 · May 12, 2026</span>
+    </div>
+    <h2 class="text-lg md:text-xl font-bold text-white mb-3 tracking-tight">Smart discovery, refreshed</h2>
+    <ul class="space-y-1.5 text-sm">
+      <li class="text-on-surface-variant"><strong class="text-white">New:</strong> "For You" daily mix with 6 personalised stations.</li>
+      <li class="text-on-surface-variant"><strong class="text-white">New:</strong> Mood filters (focus, sleep, grief, gratitude).</li>
+      <li class="text-on-surface-variant"><strong class="text-white">Improved:</strong> Recommendation transparency — see why a track was suggested.</li>
+      <li class="text-on-surface-variant"><strong class="text-white">Fixed:</strong> Liked Songs sync lag on flaky networks.</li>
+    </ul>
+  </article>
+
+  <article class="border-l-2 border-outline-variant pl-6 md:pl-8 pb-12 relative">
+    <div class="absolute -left-[5px] top-0 w-2.5 h-2.5 rounded-full bg-outline-variant"></div>
+    <div class="flex flex-wrap items-baseline gap-3 mb-3">
+      <span class="text-xs text-on-surface-variant uppercase tracking-widest">v2.2.0 · April 4, 2026</span>
+    </div>
+    <h2 class="text-lg md:text-xl font-bold text-white mb-3 tracking-tight">Family plan &amp; kids mode</h2>
+    <ul class="space-y-1.5 text-sm">
+      <li class="text-on-surface-variant"><strong class="text-white">New:</strong> Family plan — up to 6 accounts, managed from one place.</li>
+      <li class="text-on-surface-variant"><strong class="text-white">New:</strong> Kids mode with curated, age-appropriate content.</li>
+      <li class="text-on-surface-variant"><strong class="text-white">Improved:</strong> Parental controls — bedtime, max volume, content filters.</li>
+    </ul>
+  </article>
+
+  <article class="border-l-2 border-outline-variant pl-6 md:pl-8 pb-12 relative">
+    <div class="absolute -left-[5px] top-0 w-2.5 h-2.5 rounded-full bg-outline-variant"></div>
+    <div class="flex flex-wrap items-baseline gap-3 mb-3">
+      <span class="text-xs text-on-surface-variant uppercase tracking-widest">v2.1.0 · February 22, 2026</span>
+    </div>
+    <h2 class="text-lg md:text-xl font-bold text-white mb-3 tracking-tight">CarPlay &amp; Android Auto</h2>
+    <ul class="space-y-1.5 text-sm">
+      <li class="text-on-surface-variant"><strong class="text-white">New:</strong> Native CarPlay and Android Auto apps with large touch targets.</li>
+      <li class="text-on-surface-variant"><strong class="text-white">New:</strong> Reciter-of-the-day surfaced on the home screen.</li>
+      <li class="text-on-surface-variant"><strong class="text-white">Improved:</strong> Voice search in Arabic, Urdu, Malayalam, Turkish.</li>
+    </ul>
+  </article>
+
+  <article class="border-l-2 border-outline-variant pl-6 md:pl-8 pb-12 relative">
+    <div class="absolute -left-[5px] top-0 w-2.5 h-2.5 rounded-full bg-outline-variant"></div>
+    <div class="flex flex-wrap items-baseline gap-3 mb-3">
+      <span class="text-xs text-on-surface-variant uppercase tracking-widest">v2.0.0 · January 10, 2026</span>
+    </div>
+    <h2 class="text-lg md:text-xl font-bold text-white mb-3 tracking-tight">Meliqo 2.0 — the new void</h2>
+    <ul class="space-y-1.5 text-sm">
+      <li class="text-on-surface-variant"><strong class="text-white">New:</strong> Complete visual redesign — true-black AMOLED interface.</li>
+      <li class="text-on-surface-variant"><strong class="text-white">New:</strong> Lossless audio tier with 24-bit / 192 kHz streaming.</li>
+      <li class="text-on-surface-variant"><strong class="text-white">New:</strong> 12 new language interfaces including Arabic RTL.</li>
+      <li class="text-on-surface-variant"><strong class="text-white">Removed:</strong> Legacy "Explore" tab in favour of vertical shelves.</li>
+    </ul>
+  </article>
+
+  <div class="pt-8 text-center">
+    <a href="#" class="inline-flex items-center gap-2 text-sm font-semibold text-white border-b border-white hover:opacity-70">
+      Load older releases
+      <span class="material-symbols-outlined text-base">expand_more</span>
+    </a>
+  </div>
+</main>
+
+<footer class="py-10 border-t border-outline-variant text-center px-5">
+  <p class="text-on-surface-variant text-xs uppercase tracking-widest mb-4">© 2026 Meliqo. All rights reserved.</p>
+  <div class="flex flex-wrap justify-center gap-5 text-xs uppercase tracking-widest text-on-surface-variant">
+    <a href="index.html" class="hover:text-white transition-colors">Home</a>
+    <a href="roadmap.html" class="hover:text-white transition-colors">Roadmap</a>
+    <a href="mailto:hello@meliqo.app" class="hover:text-white transition-colors">Contact</a>
+  </div>
+</footer>
+</body>
+</html>

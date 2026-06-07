@@ -2,6 +2,27 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import path from 'path';
 
+const pages = [
+  'index',
+  'terms',
+  'privacy',
+  'downloads',
+  'changelog',
+  'roadmap',
+  'about',
+  'blog',
+  'careers',
+  'press',
+  'help',
+  'community',
+  'api',
+  'status',
+  'brand',
+  'cookie',
+  'dmca',
+  'licenses',
+];
+
 export default defineConfig({
   plugins: [react()],
   resolve: {
@@ -11,11 +32,7 @@ export default defineConfig({
   },
   build: {
     rollupOptions: {
-      input: {
-        main: './index.html',
-        terms: './terms.html',
-        privacy: './privacy.html',
-      },
+      input: Object.fromEntries(pages.map((p) => [p, `./${p}.html`])),
     },
   },
 });
