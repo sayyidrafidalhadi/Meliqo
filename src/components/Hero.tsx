@@ -1,4 +1,5 @@
 import { motion, useScroll, useTransform } from 'framer-motion';
+import LightRays from './LightRays';
 
 export default function Hero() {
   const { scrollY } = useScroll();
@@ -15,6 +16,20 @@ export default function Hero() {
         className="absolute inset-0 z-0 opacity-[0.07] bg-center bg-cover"
         style={{ backgroundImage: "url('/wave-pattern.png')" }}
       />
+      <div aria-hidden className="absolute inset-0 z-[1] opacity-[0.15] mix-blend-screen">
+        <LightRays
+          raysOrigin="top-center"
+          raysColor="#ffffff"
+          raysSpeed={0.6}
+          lightSpread={0.4}
+          rayLength={0.8}
+          fadeDistance={0.6}
+          followMouse={true}
+          mouseInfluence={0.05}
+          noiseAmount={0.05}
+          distortion={0.02}
+        />
+      </div>
       <motion.div
         aria-hidden
         style={{ y: y1, opacity }}
