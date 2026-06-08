@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
 import type { ReactNode } from 'react';
+import BorderGlow from './BorderGlow';
 
 type Card = {
   icon: string;
@@ -105,40 +106,64 @@ export default function Features() {
         </motion.div>
 
         <div className="grid grid-cols-1 md:grid-cols-4 gap-4 md:gap-5">
-          {cards.map((c, i) => (
-            <motion.div
-              key={c.title}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-40px' }}
-              transition={{ duration: 0.35, delay: i * 0.04, ease: [0.16, 1, 0.3, 1] }}
-              className={`${c.width} ${c.height} relative p-6 md:p-8 flex flex-col border transition-all duration-300 ${
-                c.accent
-                  ? 'bg-white text-black border-white'
-                  : 'bg-black/30 border-outline-variant hover:border-white/30'
-              }`}
-            >
-              <span
-                className={`material-symbols-outlined text-3xl mb-4 ${
-                  c.accent ? 'text-black' : 'text-white'
+          {cards.map((c, i) => {
+            const card = (
+              <motion.div
+                key={c.title}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: '-40px' }}
+                transition={{ duration: 0.35, delay: i * 0.04, ease: [0.16, 1, 0.3, 1] }}
+                className={`${c.width} ${c.height} relative p-6 md:p-8 flex flex-col border transition-all duration-300 ${
+                  c.accent
+                    ? 'bg-white text-black border-white'
+                    : 'bg-black/30 border-outline-variant hover:border-white/30'
                 }`}
-                style={{ fontVariationSettings: "'FILL' 0, 'wght' 300" }}
               >
-                {c.icon}
-              </span>
-              <h3 className={`text-lg font-bold mb-2 tracking-tight ${
-                c.accent ? 'text-black' : 'text-white'
-              }`}>
-                {c.title}
-              </h3>
-              <p className={`text-sm leading-relaxed flex-1 ${
-                c.accent ? 'text-black/70' : 'text-on-surface-variant'
-              }`}>
-                {c.body}
-              </p>
-              {c.detail}
-            </motion.div>
-          ))}
+                <span
+                  className={`material-symbols-outlined text-3xl mb-4 ${
+                    c.accent ? 'text-black' : 'text-white'
+                  }`}
+                  style={{ fontVariationSettings: "'FILL' 0, 'wght' 300" }}
+                >
+                  {c.icon}
+                </span>
+                <h3 className={`text-lg font-bold mb-2 tracking-tight ${
+                  c.accent ? 'text-black' : 'text-white'
+                }`}>
+                  {c.title}
+                </h3>
+                <p className={`text-sm leading-relaxed flex-1 ${
+                  c.accent ? 'text-black/70' : 'text-on-surface-variant'
+                }`}>
+                  {c.body}
+                </p>
+                {c.detail}
+              </motion.div>
+            );
+
+            if (c.title === 'Lossless at the core' || c.title === 'Ethical discovery') {
+              return (
+                <BorderGlow
+                  key={c.title}
+                  backgroundColor="#0a0a0a"
+                  glowColor="160 60 50"
+                  glowIntensity={0.7}
+                  borderRadius={0}
+                  glowRadius={24}
+                  edgeSensitivity={28}
+                  coneSpread={22}
+                  colors={['#059669', '#10b981', '#34d399']}
+                  fillOpacity={0.1}
+                  className={`${c.width} ${c.height}`}
+                >
+                  {card}
+                </BorderGlow>
+              );
+            }
+
+            return card;
+          })}
         </div>
       </div>
     </section>

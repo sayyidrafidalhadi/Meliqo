@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion';
+import BorderGlow from './BorderGlow';
 
 const freeFeatures = [
   { label: 'Quality', value: '160 kbps standard' },
@@ -68,27 +69,39 @@ export default function Pricing() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, margin: '-60px' }}
             transition={{ duration: 0.4, delay: 0.06, ease: [0.16, 1, 0.3, 1] }}
-            className="bg-white text-black p-8 md:p-10 flex flex-col relative border border-white"
           >
-            <span className="absolute top-0 right-0 bg-black text-white px-4 py-1 text-[10px] font-bold uppercase tracking-widest">
-              Recommended
-            </span>
-            <p className="overline text-zinc-500 mb-1">Premium</p>
-            <div className="flex items-baseline gap-1 mb-2">
-              <span className="text-5xl md:text-6xl font-black text-black tracking-tighter">₹49</span>
-              <span className="text-sm font-medium text-zinc-500">/month</span>
-            </div>
-            <p className="text-sm text-zinc-600 mb-8 mt-3">
-              The full lossless experience. Unlocked, unlimited, uncompromised.
-            </p>
-            <ul className="w-full space-y-3 mb-8 flex-1">
-              {premiumFeatures.map((f) => (
-                <li key={f.label} className="flex justify-between border-b border-zinc-200 pb-3 text-sm">
-                  <span className="text-zinc-600 font-medium">{f.label}</span>
-                  <span className="text-black font-bold">{f.value}</span>
-                </li>
-              ))}
-            </ul>
+            <BorderGlow
+              backgroundColor="#ffffff"
+              glowColor="0 0 0"
+              glowIntensity={0.6}
+              borderRadius={0}
+              glowRadius={20}
+              edgeSensitivity={25}
+              coneSpread={20}
+              colors={['#059669', '#10b981', '#34d399']}
+              fillOpacity={0.15}
+              className="bg-white text-black"
+            >
+              <span className="absolute top-0 right-0 bg-black text-white px-4 py-1 text-[10px] font-bold uppercase tracking-widest z-10">
+                Recommended
+              </span>
+              <p className="overline text-zinc-500 mb-1">Premium</p>
+              <div className="flex items-baseline gap-1 mb-2">
+                <span className="text-5xl md:text-6xl font-black text-black tracking-tighter">₹49</span>
+                <span className="text-sm font-medium text-zinc-500">/month</span>
+              </div>
+              <p className="text-sm text-zinc-600 mb-8 mt-3">
+                The full lossless experience. Unlocked, unlimited, uncompromised.
+              </p>
+              <ul className="w-full space-y-3 mb-8 flex-1">
+                {premiumFeatures.map((f) => (
+                  <li key={f.label} className="flex justify-between border-b border-zinc-200 pb-3 text-sm">
+                    <span className="text-zinc-600 font-medium">{f.label}</span>
+                    <span className="text-black font-bold">{f.value}</span>
+                  </li>
+                ))}
+              </ul>
+            </BorderGlow>
           </motion.div>
         </div>
       </div>
