@@ -1,26 +1,9 @@
-# HalalTune
+# Meliqo Landing Page
 
-A monorepo for the HalalTune project, containing the Web App and Landing Page.
+AMOLED, monochrome landing page for Meliqo — Pure Sound, Pure Halal. Built with React, Vite, Tailwind CSS v4, and Framer Motion. The UI/UX is based on the Stitch-generated animated Meliqo designs (`meliqo_amoled_desktop_animated` / `meliqo_amoled_mobile_animated`).
 
-## Project Structure
+## Scripts
 
-- `LandingPage/`: Marketing landing page for the application.
-- `WebApp/`: The main client application (Premium Halal Audio streaming PWA).
-
-## Development
-
-Each subdirectory is a standalone project with its own dependencies. Navigate to a specific directory to start development:
-
-### Web App
-```bash
-cd WebApp
-npm install
-npm run dev
-```
-
-### Landing Page
-```bash
-cd LandingPage
-npm install
-npm run dev
-```
+- `npm run dev` — start the dev server
+- `npm run build` — production build
+- `npm run preview` — preview the production build
