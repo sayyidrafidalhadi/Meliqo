@@ -1,0 +1,114 @@
+name: Build Meliqo Android APK
+
+on:
+  push:
+    branches: [main, master, develop]
+    tags: ['v*']
+  pull_request:
+    branches: [main, master]
+  workflow_dispatch:
+    inputs:
+      profile:
+        description: 'EAS Build profile (development, preview, production)'
+        required: true
+        default: 'preview'
+        type: choice
+        options:
+          - development
+          - preview
+          - production
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build Android APK
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'npm'
+          cache-dependency-path: meliqo-app/package-lock.json
+
+      - name: Setup EAS
+        uses: expo/expo-github-action@v8
+        with:
+          expo-version: latest
+          eas-version: latest
+          token: ${{ secrets.EXPO_TOKEN }}
+
+      - name: Install dependencies
+        run: npm ci
+        working-directory: meliqo-app
+
+      - name: Run type check
+        run: npx tsc --noEmit
+        working-directory: meliqo-app
+        continue-on-error: true
+
+      - name: Build Android APK (Preview)
+        if: github.event_name != 'workflow_dispatch'
+        run: |
+          PROFILE="preview"
+          if [[ "${{ github.ref }}" == "refs/tags/v"* ]]; then
+            PROFILE="production"
+          elif [[ "${{ github.ref }}" == "refs/heads/develop" ]]; then
+            PROFILE="development"
+          fi
+          npx eas build --platform android --profile $PROFILE --non-interactive
+        working-directory: meliqo-app
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+
+      - name: Build Android APK (Manual)
+        if: github.event_name == 'workflow_dispatch'
+        run: |
+          npx eas build --platform android --profile ${{ github.event.inputs.profile }} --non-interactive
+        working-directory: meliqo-app
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+
+      - name: Upload APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: meliqo-android-apk
+          path: |
+            meliqo-app/*.apk
+            meliqo-app/*.aab
+          compression-level: 0
+          if-no-files-found: ignore
+
+      - name: Create Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            meliqo-app/*.apk
+            meliqo-app/*.aab
+          generate_release_notes: true
+
+  lint:
+    name: Lint & Type Check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'npm'
+          cache-dependency-path: meliqo-app/package-lock.json
+      - run: npm ci
+        working-directory: meliqo-app
+      - run: npx tsc --noEmit
+        working-directory: meliqo-app
+      - run: npx expo lint
+        working-directory: meliqo-app
+        continue-on-error: true
