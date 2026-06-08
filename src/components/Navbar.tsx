@@ -13,10 +13,10 @@ export default function Navbar() {
   const [active, setActive] = useState('#hero');
 
   useEffect(() => {
+    const anchorIds = links.map((l) => l.href).filter((h) => h.startsWith('#'));
     const onScroll = () => {
-      const ids = links.map((l) => l.href);
       const y = window.scrollY + window.innerHeight * 0.35;
-      for (const id of ids) {
+      for (const id of anchorIds) {
         const el = document.querySelector(id) as HTMLElement | null;
         if (el && el.offsetTop <= y && el.offsetTop + el.offsetHeight > y) {
           setActive(id);
