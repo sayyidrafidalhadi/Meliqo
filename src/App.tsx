@@ -19,7 +19,7 @@ function App() {
       <ScrollBackground />
       <div className="relative z-10">
         <Navbar />
-        <main>
+        <main className="pt-16">
           <Hero />
           <Stats />
           <HowItWorks />

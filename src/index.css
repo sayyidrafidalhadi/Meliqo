@@ -47,12 +47,17 @@
     0%, 100% { transform: translateY(0); }
     50% { transform: translateY(-8px); }
   }
+  @keyframes breathe {
+    0%, 100% { opacity: 0.4; }
+    50% { opacity: 0.8; }
+  }
 
   --animate-flow-up: flow-up 60s linear infinite;
   --animate-marquee: marquee 40s linear infinite;
   --animate-pulse-ring: pulse-ring 2.4s ease-out infinite;
   --animate-shimmer: shimmer 3s linear infinite;
   --animate-float: float 6s ease-in-out infinite;
+  --animate-breathe: breathe 4s ease-in-out infinite;
 }
 
 @layer base {
@@ -65,7 +70,7 @@
     background-color: #000;
     color: #fff;
     font-family: "Montserrat", ui-sans-serif, system-ui, sans-serif;
-    font-feature-settings: "ss01", "ss02";
+    font-feature-settings: "ss01", "ss02", "cv03", "cv05";
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     overflow-x: hidden;
@@ -133,6 +138,65 @@
     background-color: rgba(0, 0, 0, 0.85);
     backdrop-filter: blur(14px) saturate(140%);
     -webkit-backdrop-filter: blur(14px) saturate(140%);
+  }
+
+  .section-label {
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #8e9192;
+  }
+  .section-label::before {
+    content: "";
+    display: inline-block;
+    width: 1.5rem;
+    height: 1px;
+    background: #8e9192;
+    vertical-align: middle;
+    margin-right: 0.75rem;
+  }
+
+  .heading-xl {
+    font-size: clamp(2rem, 6vw, 4.5rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.02;
+    color: #fff;
+  }
+  .heading-lg {
+    font-size: clamp(1.5rem, 4vw, 3rem);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.08;
+    color: #fff;
+  }
+  .heading-md {
+    font-size: clamp(1.125rem, 2.5vw, 1.75rem);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    color: #fff;
+  }
+
+  .body-lg {
+    font-size: clamp(0.9375rem, 1.2vw, 1.0625rem);
+    font-weight: 400;
+    line-height: 1.7;
+    color: #8e9192;
+  }
+  .body-sm {
+    font-size: 0.8125rem;
+    font-weight: 400;
+    line-height: 1.65;
+    color: #8e9192;
+  }
+
+  .overline {
+    font-size: 0.625rem;
+    font-weight: 700;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
   }
 }
 

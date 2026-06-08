@@ -98,7 +98,7 @@ export default function AppShowcase() {
               style={{ y: y1 }}
               className="absolute -bottom-12 -right-4 md:-right-12 z-20 w-32 md:w-56 aspect-[9/19] rounded-[24px] md:rounded-[40px] border-[3px] md:border-[6px] border-zinc-900 bg-black shadow-2xl overflow-hidden"
             >
-              <img src="/assets/images/screen_home.jpg" alt="Mobile App" className="w-full h-full object-cover" />
+              <img src="/assets/images/screen_home.jpg" alt="Meliqo mobile app home screen showing curated nasheed recommendations" loading="lazy" className="w-full h-full object-cover" />
             </motion.div>
             
             {/* Floating Mobile Preview 2 */}
@@ -106,7 +106,7 @@ export default function AppShowcase() {
               style={{ y: y2 }}
               className="absolute -top-8 -left-4 md:-left-12 z-0 w-28 md:w-48 aspect-[9/19] rounded-[20px] md:rounded-[36px] border-[3px] md:border-[6px] border-zinc-900 bg-black shadow-2xl overflow-hidden opacity-40 grayscale group-hover:grayscale-0 transition-all"
             >
-              <img src="/assets/images/screen_library.jpg" alt="Mobile App" className="w-full h-full object-cover" />
+              <img src="/assets/images/screen_library.jpg" alt="Meliqo library screen showing saved playlists and favorites" loading="lazy" className="w-full h-full object-cover" />
             </motion.div>
           </div>
         </div>
@@ -146,7 +146,7 @@ export default function AppShowcase() {
               className="relative flex-none w-64 md:w-72 snap-center group"
             >
               <div className="aspect-[9/19] rounded-[32px] border-[6px] border-zinc-900 overflow-hidden shadow-2xl mb-6 bg-zinc-900">
-                <img src={ss.src} alt={ss.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                <img src={ss.src} alt={ss.title} loading="lazy" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
               </div>
               <div className="px-4">
                 <h4 className="font-bold text-white text-lg mb-1">{ss.title}</h4>

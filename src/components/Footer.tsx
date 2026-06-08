@@ -1,3 +1,4 @@
+import { useRef } from 'react';
 import { motion } from 'framer-motion';
 
 const columns = [
@@ -18,16 +19,16 @@ const columns = [
       { name: 'About', href: '/about.html' },
       { name: 'Blog', href: '/blog.html' },
       { name: 'Careers', href: '/careers.html' },
-      { name: 'Press kit', href: '/press.html' },
-      { name: 'Contact', href: 'mailto:hello@meliqo.app' },
+      { name: 'Press', href: '/press.html' },
+      { name: 'Contact', href: 'mailto:meliqo.app@gmail.com' },
     ],
   },
   {
     title: 'Resources',
     links: [
-      { name: 'Help center', href: '/help.html' },
+      { name: 'Help', href: '/help.html' },
       { name: 'Community', href: '/community.html' },
-      { name: 'API docs', href: '/api.html' },
+      { name: 'API', href: '/api.html' },
       { name: 'Status', href: '/status.html' },
       { name: 'Brand', href: '/brand.html' },
     ],
@@ -35,9 +36,9 @@ const columns = [
   {
     title: 'Legal',
     links: [
-      { name: 'Privacy Policy', href: '/privacy.html' },
-      { name: 'Terms of Service', href: '/terms.html' },
-      { name: 'Cookie Policy', href: '/cookie.html' },
+      { name: 'Privacy', href: '/privacy.html' },
+      { name: 'Terms', href: '/terms.html' },
+      { name: 'Cookies', href: '/cookie.html' },
       { name: 'DMCA', href: '/dmca.html' },
       { name: 'Licenses', href: '/licenses.html' },
     ],
@@ -45,18 +46,20 @@ const columns = [
 ];
 
 const socials = [
-  { icon: 'mail', href: 'mailto:hello@meliqo.app', label: 'Email' },
+  { icon: 'mail', href: 'mailto:meliqo.app@gmail.com', label: 'Email' },
   { icon: 'link', href: 'https://linktr.ee/meliqo', label: 'Linktree' },
   { icon: 'code', href: 'https://github.com/meliqo', label: 'GitHub' },
   { icon: 'alternate_email', href: 'https://x.com/meliqo', label: 'X' },
 ];
 
 export default function Footer() {
+  const emailRef = useRef<HTMLInputElement>(null);
+
   return (
     <footer className="relative border-t border-outline-variant bg-black pt-16 md:pt-20 pb-10 px-5 md:px-10 overflow-hidden">
       <div
         aria-hidden
-        className="absolute inset-0 opacity-10 pointer-events-none bg-center bg-cover"
+        className="absolute inset-0 opacity-[0.06] pointer-events-none bg-center bg-cover"
         style={{ backgroundImage: "url('/wave-pattern.png')" }}
       />
       <div className="relative max-w-[1200px] mx-auto">
@@ -65,29 +68,41 @@ export default function Footer() {
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
+            transition={{ duration: 0.35 }}
             className="col-span-2"
           >
-            <a href="#hero" className="flex items-center gap-2.5 mb-4">
-              <span className="material-symbols-outlined text-white text-2xl">graphic_eq</span>
-              <span className="text-xl font-extrabold tracking-tight text-white">Meliqo</span>
+            <a href="#hero" className="flex items-center mb-4">
+              <img
+                src="https://res.cloudinary.com/detke30vn/image/upload/v1780885237/20260608_074948_b94thf.png"
+                alt="Meliqo"
+                className="h-[50px] w-auto"
+              />
             </a>
-            <p className="text-on-surface-variant text-sm leading-relaxed max-w-xs mb-6">
-              Pure sound, pure halal. The audio platform for Muslims who refuse to choose
-              between quality and values.
+            <p className="text-sm text-on-surface-variant leading-relaxed max-w-xs mb-6">
+              Pure sound, pure halal. The audio platform for Muslims who refuse to choose between quality and values.
             </p>
             <form
-              onSubmit={(e) => e.preventDefault()}
+              onSubmit={(e) => {
+                e.preventDefault();
+                const email = emailRef.current?.value;
+                if (email) {
+                  window.open(
+                    `mailto:meliqo.app@gmail.com?subject=Newsletter%20subscription&body=Please%20subscribe%20me:%20${encodeURIComponent(email)}`,
+                    '_blank'
+                  );
+                }
+              }}
               className="flex flex-col sm:flex-row gap-2 max-w-sm"
             >
               <input
+                ref={emailRef}
                 type="email"
                 placeholder="you@example.com"
                 className="flex-1 bg-transparent border border-outline-variant px-3 py-2.5 text-sm text-white placeholder:text-on-surface-variant focus:border-white focus:outline-none transition-colors"
               />
               <button
                 type="submit"
-                className="bg-white text-black text-xs font-bold uppercase tracking-widest px-5 py-2.5 hover-invert whitespace-nowrap"
+                className="bg-white text-black text-xs font-bold uppercase tracking-widest px-5 py-2.5 whitespace-nowrap hover:opacity-90 transition-opacity"
               >
                 Subscribe
               </button>
@@ -103,7 +118,7 @@ export default function Footer() {
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.05 + i * 0.05 }}
+              transition={{ duration: 0.35, delay: 0.03 + i * 0.03 }}
             >
               <h4 className="text-xs uppercase tracking-widest font-bold text-white mb-4">
                 {col.title}
@@ -128,11 +143,11 @@ export default function Footer() {
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.3 }}
+          transition={{ duration: 0.35, delay: 0.15 }}
           className="pt-8 border-t border-outline-variant flex flex-col md:flex-row justify-between items-center gap-4"
         >
           <p className="text-xs text-on-surface-variant uppercase tracking-widest">
-            © 2026 Meliqo. Crafted for the soul.
+            &copy; 2026 Meliqo. Crafted for the soul.
           </p>
           <div className="flex gap-2">
             {socials.map((s) => (

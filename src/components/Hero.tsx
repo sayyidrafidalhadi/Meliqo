@@ -2,18 +2,17 @@ import { motion, useScroll, useTransform } from 'framer-motion';
 
 export default function Hero() {
   const { scrollY } = useScroll();
-  const y1 = useTransform(scrollY, [0, 800], [0, 120]);
-  const y2 = useTransform(scrollY, [0, 800], [0, 60]);
-  const opacity = useTransform(scrollY, [0, 600], [1, 0]);
+  const y1 = useTransform(scrollY, [0, 800], [0, 160]);
+  const opacity = useTransform(scrollY, [0, 500], [1, 0]);
 
   return (
     <section
       id="hero"
-      className="relative min-h-[88vh] flex flex-col justify-center items-start px-5 md:px-10 py-16 md:py-20 overflow-hidden"
+      className="relative min-h-screen flex flex-col justify-center px-5 md:px-10 overflow-hidden"
     >
       <div
         aria-hidden
-        className="absolute inset-0 z-0 opacity-20 grayscale bg-center bg-cover"
+        className="absolute inset-0 z-0 opacity-[0.07] bg-center bg-cover"
         style={{ backgroundImage: "url('/wave-pattern.png')" }}
       />
       <motion.div
@@ -25,127 +24,126 @@ export default function Hero() {
           className="absolute inset-0"
           style={{
             background:
-              'linear-gradient(180deg, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.95) 100%)',
+              'linear-gradient(180deg, rgba(0,0,0,0.15) 0%, rgba(0,0,0,0.98) 100%)',
           }}
         />
       </motion.div>
 
-      <div className="relative z-20 max-w-[760px]">
-        <motion.span
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.05 }}
-          className="inline-flex items-center gap-2 uppercase tracking-[0.25em] text-[11px] font-semibold mb-5 text-white/80"
-        >
-          <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
-          Digital Purity
-        </motion.span>
-
-        <motion.h1
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
-          className="font-extrabold text-white mb-5 leading-[1.02] text-4xl sm:text-5xl md:text-6xl lg:text-7xl"
-          style={{ letterSpacing: '-0.03em' }}
-        >
-          Pure Audio.
-          <br />
-          Deep Focus.
-        </motion.h1>
-
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.9, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
-          className="text-on-surface-variant text-base md:text-lg mb-8 max-w-[560px] leading-relaxed"
-        >
-          The next generation of sound curation. Halal music, immersive soundscapes, and
-          ultra-high fidelity audio delivered through an absolute minimalist interface.
-        </motion.p>
-
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.9, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
-          className="flex flex-col sm:flex-row gap-3 w-full sm:w-auto mb-10"
-        >
-          <a
-            href="#cta"
-            className="group bg-white text-black font-bold px-7 py-3.5 text-sm uppercase tracking-widest active:scale-95 transition-all text-center flex items-center justify-center gap-2 hover-invert"
+      <div className="relative z-20 max-w-[1200px] mx-auto w-full">
+        <div className="lg:w-3/5">
+          <motion.p
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.3, delay: 0.05 }}
+            className="section-label mb-6"
           >
-            Start Listening
-            <span className="material-symbols-outlined text-base group-hover:translate-x-1 transition-transform">
-              arrow_forward
-            </span>
-          </a>
-          <a
-            href="#pricing"
-            className="border border-white/30 text-white font-bold px-7 py-3.5 text-sm uppercase tracking-widest hover:bg-white hover:text-black transition-all text-center"
+            Digital purity
+          </motion.p>
+
+          <motion.h1
+            initial={{ opacity: 0, y: 32 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1], delay: 0.08 }}
+            className="heading-xl mb-6"
           >
-            Explore Premium
-          </a>
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.9, delay: 0.45, ease: [0.16, 1, 0.3, 1] }}
-          className="flex flex-wrap items-center gap-x-6 gap-y-3 text-xs text-on-surface-variant"
-        >
-          <div className="flex items-center gap-2">
-            <div className="flex -space-x-1">
-              {[0, 1, 2, 3].map((i) => (
-                <div
-                  key={i}
-                  className="w-6 h-6 rounded-full border-2 border-black bg-gradient-to-br from-white to-on-surface-variant"
-                  style={{ zIndex: 4 - i }}
-                />
-              ))}
-            </div>
-            <span>
-              Loved by <span className="text-white font-semibold">50,000+</span> listeners
+            Audio built for
+            <br />
+            <span className="text-on-surface-variant font-light italic tracking-tight">
+              something deeper
             </span>
-          </div>
-          <div className="flex items-center gap-1.5">
-            {[0, 1, 2, 3, 4].map((i) => (
-              <span key={i} className="material-symbols-outlined text-white text-base" style={{ fontVariationSettings: "'FILL' 1, 'wght' 600" }}>
-                star
-              </span>
-            ))}
-            <span className="ml-1">4.9 rating</span>
-          </div>
-        </motion.div>
-      </div>
+            <br />
+            than entertainment.
+          </motion.h1>
 
-      <motion.div
-        style={{ y: y2 }}
-        className="hidden lg:flex absolute right-10 bottom-10 z-20 flex-col gap-2"
-      >
-        {['Lofi Nasheeds', 'Quran Hi-Res', 'Spiritual Talks'].map((t, i) => (
+          <motion.p
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.4, delay: 0.15 }}
+            className="body-lg max-w-[520px] mb-10"
+          >
+            Every note, recitation, and silence curated for the listener who expects more
+            from their audio — ethically sourced, spiritually grounded, masterfully
+            engineered.
+          </motion.p>
+
           <motion.div
-            key={t}
-            initial={{ opacity: 0, x: 40 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ delay: 0.6 + i * 0.15, duration: 0.7 }}
-            className="glass-dark px-4 py-2.5 flex items-center gap-3 w-56"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.35, delay: 0.2 }}
+            className="flex flex-wrap gap-3 mb-12"
           >
-            <span className="material-symbols-outlined text-white text-base">
-              {i === 0 ? 'graphic_eq' : i === 1 ? 'auto_stories' : 'podcasts'}
-            </span>
-            <div className="flex-1 min-w-0">
-              <p className="text-xs font-semibold text-white truncate">{t}</p>
-              <div className="h-0.5 bg-white/10 mt-1.5 overflow-hidden">
+            <a
+              href="#cta"
+              className="bg-white text-black font-semibold px-6 py-3 text-xs uppercase tracking-widest hover:opacity-90 transition-opacity"
+            >
+              Join the waitlist
+            </a>
+            <a
+              href="#halal"
+              className="border border-white/20 text-white font-semibold px-6 py-3 text-xs uppercase tracking-widest hover:bg-white hover:text-black transition-all"
+            >
+              See the standard
+            </a>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.35, delay: 0.3 }}
+            className="flex flex-wrap items-center gap-6 text-xs text-on-surface-variant"
+          >
+            <div className="flex items-center gap-2">
+              <div className="flex -space-x-1.5">
+                {[0, 1, 2, 3].map((i) => (
+                  <div
+                    key={i}
+                    className="w-6 h-6 rounded-full border-2 border-black bg-gradient-to-br from-white to-zinc-500"
+                    style={{ zIndex: 4 - i }}
+                  />
+                ))}
+              </div>
+              <span className="font-medium">
+                <span className="text-white font-semibold">50,000+</span> listeners
+              </span>
+            </div>
+            <span className="w-px h-4 bg-outline-variant" />
+            <span className="font-medium">4.9 ★ rating</span>
+            <span className="w-px h-4 bg-outline-variant" />
+            <span className="font-medium">24-bit lossless</span>
+          </motion.div>
+        </div>
+
+        <motion.div
+          style={{ y: y1 }}
+          className="hidden lg:flex absolute right-0 top-1/4 flex-col gap-3"
+        >
+          {[
+            { label: 'Nasheed collection', pct: 68 },
+            { label: 'Quran Hi-Res', pct: 82 },
+            { label: 'Ambient focus', pct: 45 },
+          ].map((item, i) => (
+            <motion.div
+              key={item.label}
+              initial={{ opacity: 0, x: 40 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ delay: 0.35 + i * 0.06, duration: 0.35 }}
+              className="bg-black/60 backdrop-blur-sm border border-outline-variant px-4 py-3 w-52"
+            >
+              <p className="text-xs font-semibold text-white tracking-wide mb-1.5">
+                {item.label}
+              </p>
+              <div className="h-1 bg-outline-variant overflow-hidden">
                 <motion.div
                   initial={{ width: 0 }}
-                  animate={{ width: `${30 + i * 20}%` }}
-                  transition={{ delay: 1 + i * 0.2, duration: 1 }}
+                  animate={{ width: `${item.pct}%` }}
+                  transition={{ delay: 0.5 + i * 0.08, duration: 0.6, ease: 'easeOut' }}
                   className="h-full bg-white"
                 />
               </div>
-            </div>
-          </motion.div>
-        ))}
-      </motion.div>
+            </motion.div>
+          ))}
+        </motion.div>
+      </div>
     </section>
   );
 }

@@ -1,98 +1,63 @@
 import { motion } from 'framer-motion';
 
 const platforms = [
-  {
-    icon: 'phone_iphone',
-    name: 'iOS',
-    sub: 'App Store',
-    status: 'Coming soon',
-    cta: 'Join waitlist',
-  },
-  {
-    icon: 'android',
-    name: 'Android',
-    sub: 'Google Play',
-    status: 'Open beta',
-    cta: 'Download APK',
-  },
-  {
-    icon: 'language',
-    name: 'Web',
-    sub: 'meliqo.app',
-    status: 'Live now',
-    cta: 'Open web app',
-  },
-  {
-    icon: 'watch',
-    name: 'Wear OS',
-    sub: 'Coming soon',
-    status: 'In development',
-    cta: 'Get notified',
-  },
+  { icon: 'phone_iphone', name: 'iOS', sub: 'App Store', status: 'Coming soon', cta: 'Notify me' },
+  { icon: 'android', name: 'Android', sub: 'Google Play', status: 'Coming soon', cta: 'Notify me' },
+  { icon: 'language', name: 'Web', sub: 'meliqo.qorvode.co.in', status: 'Coming soon', cta: 'Notify me' },
+  { icon: 'watch', name: 'Wear OS', sub: 'Coming soon', status: 'Coming soon', cta: 'Notify me' },
+  { icon: 'computer', name: 'Linux', sub: 'Coming soon', status: 'Coming soon', cta: 'Notify me' },
+  { icon: 'terminal', name: 'CLI', sub: 'Coming soon', status: 'Coming soon', cta: 'Notify me' },
 ];
 
 export default function Download() {
   return (
-    <section className="py-16 md:py-24 px-5 md:px-10 border-t border-outline-variant bg-black/40 backdrop-blur-sm">
+    <section className="py-16 md:py-24 px-5 md:px-10">
       <div className="max-w-[1200px] mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-80px' }}
-          transition={{ duration: 0.7 }}
-          className="text-center mb-12 md:mb-16"
+          transition={{ duration: 0.4 }}
+          className="mb-12 md:mb-16"
         >
-          <span className="block uppercase tracking-[0.25em] text-[11px] font-semibold text-white/80 mb-3">
-            Pick your device
-          </span>
-          <h2
-            className="text-3xl md:text-5xl font-extrabold text-white tracking-tight mb-4"
-            style={{ letterSpacing: '-0.02em' }}
-          >
-            Available everywhere you listen.
-          </h2>
-          <p className="text-on-surface-variant text-sm md:text-base max-w-xl mx-auto">
-            Your library follows you across every device, with seamless sync and full
-            offline support on the Premium tier.
-          </p>
+          <p className="section-label mb-4">Pick your device</p>
+          <div className="md:flex md:items-end md:justify-between gap-10">
+            <h2 className="heading-lg max-w-[420px] mb-4 md:mb-0">
+              Available everywhere you listen.
+            </h2>
+            <p className="body-lg max-w-sm">
+              Your library follows you across every device with seamless sync.
+            </p>
+          </div>
         </motion.div>
 
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-px bg-outline-variant">
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-px bg-outline-variant">
           {platforms.map((p, i) => (
             <motion.a
               key={p.name}
               href="/downloads.html"
-              initial={{ opacity: 0, y: 24 }}
+              initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-40px' }}
-              transition={{ duration: 0.6, delay: i * 0.08 }}
-              whileHover={{ y: -4 }}
-              className="group bg-black p-6 md:p-8 flex flex-col items-center text-center hover:bg-surface-container transition-all"
+              viewport={{ once: true, margin: '-30px' }}
+              transition={{ duration: 0.3, delay: i * 0.03 }}
+              className="bg-black p-6 md:p-8 flex flex-col items-center text-center hover:bg-surface-container transition-all"
             >
               <span
-                className="material-symbols-outlined text-white text-4xl md:text-5xl mb-4 group-hover:scale-110 transition-transform"
-                style={{ fontVariationSettings: "'FILL' 0, 'wght' 300" }}
+                className="material-symbols-outlined text-white text-3xl md:text-4xl mb-4"
+                style={{ fontVariationSettings: "'FILL' 0, 'wght' 250" }}
               >
                 {p.icon}
               </span>
-              <h3 className="text-lg md:text-xl font-bold text-white mb-1 tracking-tight">
+              <h3 className="text-base md:text-lg font-bold text-white mb-1 tracking-tight">
                 {p.name}
               </h3>
-              <p className="text-xs text-on-surface-variant uppercase tracking-widest font-semibold mb-3">
+              <p className="text-[10px] text-on-surface-variant uppercase tracking-widest font-semibold mb-3">
                 {p.sub}
               </p>
-              <span
-                className={`text-[10px] uppercase tracking-widest font-bold mb-4 px-2 py-0.5 border ${
-                  p.status === 'Live now'
-                    ? 'border-white text-white'
-                    : p.status === 'Open beta'
-                    ? 'border-white/60 text-white/80'
-                    : 'border-outline-variant text-on-surface-variant'
-                }`}
-              >
+              <span className="text-[10px] uppercase tracking-widest font-medium mb-3 px-2 py-0.5 border border-outline-variant text-on-surface-variant">
                 {p.status}
               </span>
-              <span className="text-xs font-semibold uppercase tracking-widest text-white mt-auto group-hover:underline">
+              <span className="text-[10px] font-semibold uppercase tracking-widest text-white mt-auto">
                 {p.cta} →
               </span>
             </motion.a>

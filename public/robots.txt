@@ -1,6 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /api/
-Disallow: /admin/
 
-Sitemap: https://meliqo.app/sitemap.xml
+Sitemap: https://meliqo.qorvode.co.in/sitemap.xml

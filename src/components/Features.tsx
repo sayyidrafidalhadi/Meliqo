@@ -1,29 +1,33 @@
 import { motion } from 'framer-motion';
 import type { ReactNode } from 'react';
 
-const cards: {
+type Card = {
   icon: string;
   title: string;
   body: string;
-  span: string;
-  detail: ReactNode;
-  invertOnHover?: boolean;
-}[] = [
+  width: string;
+  height: string;
+  detail?: ReactNode;
+  accent?: boolean;
+};
+
+const cards: Card[] = [
   {
     icon: 'graphic_eq',
-    title: 'Lossless Audio Stream',
-    body: '24-bit / 192kHz studio-grade streaming that captures every breath, every resonance, every silence between notes.',
-    span: 'md:col-span-8',
+    title: 'Lossless at the core',
+    body: '24-bit / 192 kHz streaming that captures every breath, every resonance, every silence between notes. Not compressed. Not approximated. Pure.',
+    width: 'md:col-span-2 md:row-span-2',
+    height: 'min-h-[320px] md:min-h-[380px]',
     detail: (
-      <div className="mt-6 flex items-end gap-1 h-12">
-        {Array.from({ length: 32 }).map((_, i) => (
+      <div className="mt-5 flex items-end gap-0.5 h-14">
+        {Array.from({ length: 48 }).map((_, i) => (
           <motion.div
             key={i}
-            initial={{ height: '20%' }}
-            whileInView={{ height: `${20 + Math.abs(Math.sin(i * 0.5)) * 80}%` }}
+            initial={{ height: '15%' }}
+            whileInView={{ height: `${15 + Math.abs(Math.sin(i * 0.7)) * 85}%` }}
             viewport={{ once: false }}
-            transition={{ duration: 1.2, delay: i * 0.02, repeat: Infinity, repeatType: 'reverse', ease: 'easeInOut' }}
-            className="flex-1 bg-white/40"
+            transition={{ duration: 0.6, delay: i * 0.008, repeat: Infinity, repeatType: 'reverse', ease: 'easeInOut' }}
+            className="flex-1 bg-white/30"
           />
         ))}
       </div>
@@ -31,169 +35,107 @@ const cards: {
   },
   {
     icon: 'dark_mode',
-    title: 'Void Interface',
-    body: 'A true-black canvas. Every pixel is intentional, every interaction precise.',
-    span: 'md:col-span-4',
-    detail: (
-      <div className="mt-6 flex flex-col gap-2">
-        <div className="h-px w-full bg-outline-variant" />
-        <div className="h-px w-3/4 bg-outline-variant" />
-        <div className="h-px w-1/2 bg-outline-variant" />
-        <div className="mt-3 flex items-center gap-2 text-xs text-on-surface-variant font-mono">
-          <span className="w-1.5 h-1.5 rounded-full bg-white" />
-          00:00 / 04:32
-        </div>
-      </div>
-    ),
+    title: 'Void interface',
+    body: 'True-black canvas. Every pixel intentional. The interface dissolves so only the sound remains.',
+    width: 'md:col-span-1',
+    height: 'min-h-[220px]',
   },
   {
     icon: 'auto_awesome',
-    title: 'Intelligent Discovery',
-    body: 'Ethical AI learns your aesthetic without tracking your soul. It surfaces the gems you would have missed.',
-    span: 'md:col-span-5',
+    title: 'Ethical discovery',
+    body: 'AI that learns your taste without tracking your data. Surfaces gems you would have missed — ethically, privately, precisely.',
+    width: 'md:col-span-1 md:row-span-2',
+    height: 'min-h-[320px] md:min-h-[380px]',
     detail: (
-      <div className="mt-6 grid grid-cols-3 gap-2">
-        {['album', 'graphic_eq', 'queue_music', 'library_music', 'spatial_audio', 'multitrack_audio'].map(
-          (ic, i) => (
-            <motion.div
-              key={ic}
-              whileHover={{ scale: 1.05 }}
-              transition={{ type: 'spring', stiffness: 400, damping: 20 }}
-              className="aspect-square border border-outline-variant flex items-center justify-center"
-            >
-              <span
-                className="material-symbols-outlined text-white/60"
-                style={{ fontVariationSettings: "'FILL' 0, 'wght' 300" }}
-              >
-                {ic}
-              </span>
-            </motion.div>
-          )
-        )}
-      </div>
-    ),
-  },
-  {
-    icon: 'cloud_off',
-    title: 'Offline Anywhere',
-    body: 'Take your library anywhere. Zero compromise on quality or privacy.',
-    span: 'md:col-span-3',
-    detail: (
-      <div className="mt-6 space-y-2">
-        <div className="flex justify-between text-xs uppercase tracking-widest font-semibold">
-          <span className="text-on-surface-variant">Synced</span>
-          <span className="text-white">Ready</span>
-        </div>
-        <div className="h-1 bg-outline-variant overflow-hidden">
-          <motion.div
-            initial={{ width: 0 }}
-            whileInView={{ width: '100%' }}
-            viewport={{ once: true }}
-            transition={{ duration: 1.2, delay: 0.2 }}
-            className="h-full bg-white"
-          />
-        </div>
-      </div>
-    ),
-  },
-  {
-    icon: 'verified',
-    title: 'Halal Guarantee',
-    body: 'Every track vetted against strict Islamic guidelines. No surprises, no compromises.',
-    span: 'md:col-span-4',
-    detail: null,
-    invertOnHover: true,
-  },
-  {
-    icon: 'devices',
-    title: 'Ecosystem Harmony',
-    body: 'iOS, Android, Web, CarPlay, AirPlay, Wear OS — pick up exactly where you left off.',
-    span: 'md:col-span-4',
-    detail: (
-      <div className="mt-6 flex flex-wrap gap-3">
-        {['smartphone', 'laptop', 'watch', 'directions_car', 'tv'].map((ic) => (
-          <span
-            key={ic}
-            className="material-symbols-outlined text-white/70 text-2xl"
-            style={{ fontVariationSettings: "'FILL' 0, 'wght' 300" }}
-          >
-            {ic}
-          </span>
+      <div className="mt-5 grid grid-cols-3 gap-2">
+        {['album', 'graphic_eq', 'queue_music', 'library_music', 'spatial_audio', 'tune'].map((ic) => (
+          <div key={ic} className="aspect-square border border-outline-variant flex items-center justify-center bg-black/20">
+            <span className="material-symbols-outlined text-white/50 text-xl">{ic}</span>
+          </div>
         ))}
       </div>
     ),
   },
   {
+    icon: 'cloud_off',
+    title: 'Offline, yours',
+    body: 'Download anything. Keep it forever. Zero compromise on quality.',
+    width: 'md:col-span-1',
+    height: 'min-h-[220px]',
+  },
+  {
     icon: 'shield_lock',
-    title: 'Private by Design',
-    body: 'No surveillance ads. No data brokers. Your habits stay on your device.',
-    span: 'md:col-span-4',
-    detail: null,
+    title: 'Private by design',
+    body: 'No surveillance, no data brokers, no profiling. Your listening stays yours.',
+    width: 'md:col-span-1',
+    height: 'min-h-[220px]',
+    accent: true,
+  },
+  {
+    icon: 'devices',
+    title: 'Every surface, one library',
+    body: 'iOS, Android, Web, CarPlay, Wear OS — pick up where you left off, on any screen.',
+    width: 'md:col-span-2',
+    height: 'min-h-[220px]',
+    detail: (
+      <div className="mt-5 flex flex-wrap gap-3">
+        {['smartphone', 'laptop', 'watch', 'directions_car', 'tv'].map((ic) => (
+          <span key={ic} className="material-symbols-outlined text-white/60 text-2xl">{ic}</span>
+        ))}
+      </div>
+    ),
   },
 ];
 
 export default function Features() {
   return (
-    <section id="features" className="py-16 md:py-24 px-5 md:px-10 bg-black/40 backdrop-blur-sm">
+    <section id="features" className="py-16 md:py-24 px-5 md:px-10">
       <div className="max-w-[1200px] mx-auto">
         <motion.div
-          initial={{ opacity: 0, x: -16 }}
-          whileInView={{ opacity: 1, x: 0 }}
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
           viewport={{ once: true, margin: '-80px' }}
-          transition={{ duration: 0.7 }}
-          className="mb-10 md:mb-14 pl-4 md:pl-5 border-l-4 border-white"
+          transition={{ duration: 0.4 }}
+          className="mb-12 md:mb-16"
         >
-          <span className="block uppercase tracking-[0.25em] text-[11px] font-semibold text-white/80 mb-2">
-            Engineered for clarity
-          </span>
-          <h2
-            className="text-2xl md:text-4xl font-extrabold text-white tracking-tight"
-            style={{ letterSpacing: '-0.02em' }}
-          >
+          <p className="section-label mb-4">Engineered</p>
+          <h2 className="heading-lg max-w-[400px]">
             Every detail, intentional.
           </h2>
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-4 md:gap-5">
           {cards.map((c, i) => (
             <motion.div
               key={c.title}
-              initial={{ opacity: 0, y: 24 }}
+              initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-40px' }}
-              transition={{ duration: 0.7, delay: (i % 4) * 0.08, ease: [0.16, 1, 0.3, 1] }}
-              className={`${c.span} relative p-6 md:p-7 flex flex-col border border-outline-variant bg-black/30 min-h-[220px] md:min-h-[260px] group transition-all duration-300 ${
-                c.invertOnHover
-                  ? 'hover:bg-white hover:text-black hover:border-white'
-                  : 'hover:border-white/40 hover:bg-black/50'
+              transition={{ duration: 0.35, delay: i * 0.04, ease: [0.16, 1, 0.3, 1] }}
+              className={`${c.width} ${c.height} relative p-6 md:p-8 flex flex-col border transition-all duration-300 ${
+                c.accent
+                  ? 'bg-white text-black border-white'
+                  : 'bg-black/30 border-outline-variant hover:border-white/30'
               }`}
             >
-              <div className="flex items-start gap-4 flex-1">
-                <span
-                  className={`material-symbols-outlined text-3xl md:text-4xl flex-shrink-0 transition-colors ${
-                    c.invertOnHover ? 'text-white group-hover:text-black' : 'text-white'
-                  }`}
-                  style={{ fontVariationSettings: "'FILL' 0, 'wght' 300" }}
-                >
-                  {c.icon}
-                </span>
-                <div className="flex-1 min-w-0">
-                  <h3
-                    className={`text-lg md:text-xl font-bold mb-2 tracking-tight ${
-                      c.invertOnHover ? 'text-white group-hover:text-black' : 'text-white'
-                    }`}
-                  >
-                    {c.title}
-                  </h3>
-                  <p
-                    className={`text-sm leading-relaxed ${
-                      c.invertOnHover ? 'text-on-surface-variant group-hover:text-black/70' : 'text-on-surface-variant'
-                    }`}
-                  >
-                    {c.body}
-                  </p>
-                </div>
-              </div>
+              <span
+                className={`material-symbols-outlined text-3xl mb-4 ${
+                  c.accent ? 'text-black' : 'text-white'
+                }`}
+                style={{ fontVariationSettings: "'FILL' 0, 'wght' 300" }}
+              >
+                {c.icon}
+              </span>
+              <h3 className={`text-lg font-bold mb-2 tracking-tight ${
+                c.accent ? 'text-black' : 'text-white'
+              }`}>
+                {c.title}
+              </h3>
+              <p className={`text-sm leading-relaxed flex-1 ${
+                c.accent ? 'text-black/70' : 'text-on-surface-variant'
+              }`}>
+                {c.body}
+              </p>
               {c.detail}
             </motion.div>
           ))}

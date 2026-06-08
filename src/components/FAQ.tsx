@@ -1,10 +1,10 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 
 const faqs = [
   {
     q: 'Is Meliqo really free?',
-    a: 'Yes. The Free tier is free forever — full halal library access, standard quality, and personalised recommendations. Premium unlocks lossless 24-bit audio, offline downloads, and an ad-free experience. Your money funds curation, scholars, and the reciters we license.',
+    a: 'Yes. The Free tier is free forever — full halal library access, standard quality, personalised recommendations. Premium unlocks lossless 24-bit audio, offline downloads, and zero ads. Your money funds curation, scholars, and the reciters we license.',
   },
   {
     q: 'What makes a track "halal" on Meliqo?',
@@ -12,7 +12,7 @@ const faqs = [
   },
   {
     q: 'Will there be an iOS app?',
-    a: 'Yes. The web app and Android beta are live, and the iOS app is in active development. Join the waitlist to be notified the moment it ships.',
+    a: 'Yes, the iOS app is coming soon. The web app is also in development, and the Android app will definitely arrive after some time. All platforms are being built for launch.',
   },
   {
     q: 'How is my data handled?',
@@ -20,7 +20,7 @@ const faqs = [
   },
   {
     q: 'Can I download for offline listening?',
-    a: 'On the Premium tier, yes — every track, album, and playlist is downloadable in the highest available quality. Downloads are tied to your account and accessible across all your devices.',
+    a: 'Yes — every track, album, and playlist is downloadable in the highest available quality. Downloads are tied to your account and accessible across all your devices.',
   },
   {
     q: 'Do you support multiple languages?',
@@ -33,16 +33,16 @@ function FAQItem({ q, a, isOpen, onToggle }: { q: string; a: string; isOpen: boo
     <div className="border-b border-outline-variant">
       <button
         onClick={onToggle}
-        className="w-full py-5 md:py-6 flex items-start justify-between gap-4 text-left group"
+        className="w-full py-5 flex items-start justify-between gap-4 text-left group"
         aria-expanded={isOpen}
       >
-        <span className="text-base md:text-lg font-semibold text-white pr-4 group-hover:text-on-surface-variant transition-colors">
+        <span className="text-sm md:text-base font-semibold text-white pr-4 group-hover:text-on-surface-variant transition-colors">
           {q}
         </span>
         <motion.span
           animate={{ rotate: isOpen ? 45 : 0 }}
-          transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-          className="material-symbols-outlined text-white text-xl flex-shrink-0 mt-1"
+          transition={{ duration: 0.15, ease: [0.16, 1, 0.3, 1] }}
+          className="material-symbols-outlined text-white text-lg flex-shrink-0 mt-0.5"
         >
           add
         </motion.span>
@@ -53,10 +53,10 @@ function FAQItem({ q, a, isOpen, onToggle }: { q: string; a: string; isOpen: boo
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: 'auto', opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
             className="overflow-hidden"
           >
-            <p className="text-on-surface-variant text-sm md:text-base leading-relaxed pb-5 md:pb-6 pr-12 max-w-3xl">
+            <p className="text-sm text-on-surface-variant leading-relaxed pb-5 pr-12 max-w-2xl">
               {a}
             </p>
           </motion.div>
@@ -69,6 +69,24 @@ function FAQItem({ q, a, isOpen, onToggle }: { q: string; a: string; isOpen: boo
 export default function FAQ() {
   const [open, setOpen] = useState<number | null>(0);
 
+  useEffect(() => {
+    const faqSchema = {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      'mainEntity': faqs.map(f => ({
+        '@type': 'Question',
+        'name': f.q,
+        'acceptedAnswer': { '@type': 'Answer', 'text': f.a },
+      })),
+    };
+    const script = document.createElement('script');
+    script.type = 'application/ld+json';
+    script.id = 'faq-schema';
+    script.textContent = JSON.stringify(faqSchema);
+    document.head.appendChild(script);
+    return () => { const s = document.getElementById('faq-schema'); s?.remove(); };
+  }, []);
+
   return (
     <section id="faq" className="py-16 md:py-24 px-5 md:px-10 border-t border-outline-variant">
       <div className="max-w-[1200px] mx-auto">
@@ -77,27 +95,21 @@ export default function FAQ() {
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-80px' }}
-            transition={{ duration: 0.7 }}
+            transition={{ duration: 0.4 }}
             className="lg:col-span-4"
           >
-            <span className="block uppercase tracking-[0.25em] text-[11px] font-semibold text-white/80 mb-3">
-              Questions
-            </span>
-            <h2
-              className="text-3xl md:text-5xl font-extrabold text-white tracking-tight leading-[1.05] mb-5"
-              style={{ letterSpacing: '-0.02em' }}
-            >
+            <p className="section-label mb-4">Questions</p>
+            <h2 className="heading-lg leading-[1.05] mb-5">
               Everything you wanted to ask.
             </h2>
-            <p className="text-on-surface-variant text-sm md:text-base leading-relaxed mb-6">
-              Could not find what you are looking for? Our team replies to every email
-              within a working day.
+            <p className="body-sm mb-6">
+              Could not find what you are looking for? Our team replies to every email within a working day.
             </p>
             <a
-              href="mailto:hello@meliqo.app"
+              href="mailto:meliqo.app@gmail.com"
               className="inline-flex items-center gap-2 text-sm font-semibold text-white border-b border-white pb-1 hover:opacity-70 transition-opacity"
             >
-              hello@meliqo.app
+              meliqo.app@gmail.com
               <span className="material-symbols-outlined text-base">arrow_forward</span>
             </a>
           </motion.div>

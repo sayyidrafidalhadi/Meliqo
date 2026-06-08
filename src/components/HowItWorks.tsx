@@ -3,21 +3,24 @@ import { motion } from 'framer-motion';
 const steps = [
   {
     n: '01',
-    icon: 'person_add',
     title: 'Create your account',
-    body: 'Sign up in seconds with email or your favourite social account. No credit card required.',
+    body: 'Sign up in seconds with email or your favourite social account. No credit card, no commitment — just pure audio from the first tap.',
+    width: 'md:w-[30%]',
+    offset: 'md:mt-8',
   },
   {
     n: '02',
-    icon: 'tune',
-    title: 'Choose your vibe',
-    body: 'Pick the genres, scholars, and reciters that move you. Meliqo curates a stream tailored to you.',
+    title: 'Tell us what moves you',
+    body: 'Choose the genres, scholars, reciters, and soundscapes that resonate. Our engine builds a stream as unique as your spiritual practice.',
+    width: 'md:w-[38%]',
+    offset: '',
   },
   {
     n: '03',
-    icon: 'headphones',
-    title: 'Press play & focus',
-    body: 'Stream instantly in lossless quality, or download for offline. Your library syncs across every device.',
+    title: 'Press play, disappear',
+    body: 'Stream instantly in lossless quality or download for offline. Your library, your playlists, your progress — synced across every device you own.',
+    width: 'md:w-[28%]',
+    offset: 'md:mt-16',
   },
 ];
 
@@ -29,42 +32,33 @@ export default function HowItWorks() {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-80px' }}
-          transition={{ duration: 0.7 }}
-          className="text-center mb-12 md:mb-16"
+          transition={{ duration: 0.4 }}
+          className="mb-14 md:mb-20"
         >
-          <span className="block uppercase tracking-[0.25em] text-[11px] font-semibold text-white/80 mb-3">
-            How it works
-          </span>
-          <h2
-            className="text-3xl md:text-5xl font-extrabold text-white tracking-tight"
-            style={{ letterSpacing: '-0.02em' }}
-          >
-            Three steps. <span className="text-on-surface-variant">Zero noise.</span>
+          <p className="section-label mb-4">How it works</p>
+          <h2 className="heading-lg max-w-[500px]">
+            Three movements.{' '}
+            <span className="text-on-surface-variant font-light italic">One destination.</span>
           </h2>
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-px bg-outline-variant">
+        <div className="flex flex-col md:flex-row md:items-start gap-6 md:gap-0 md:justify-between">
           {steps.map((s, i) => (
             <motion.div
               key={s.n}
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 0, y: 40 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-60px' }}
-              transition={{ duration: 0.7, delay: i * 0.12 }}
-              className="group relative bg-black p-8 md:p-10 hover:bg-surface-container transition-colors"
+              transition={{ duration: 0.4, delay: i * 0.08, ease: [0.16, 1, 0.3, 1] }}
+              className={`${s.width} ${s.offset} md:px-4`}
             >
-              <div className="flex items-center justify-between mb-6">
-                <span className="text-5xl md:text-6xl font-extrabold text-outline tracking-tighter" style={{ fontVariantNumeric: 'tabular-nums' }}>
-                  {s.n}
-                </span>
-                <span className="material-symbols-outlined text-white text-3xl group-hover:scale-110 transition-transform">
-                  {s.icon}
-                </span>
-              </div>
+              <span className="block text-6xl md:text-7xl font-black text-outline tracking-tighter mb-4" style={{ fontVariantNumeric: 'tabular-nums' }}>
+                {s.n}
+              </span>
               <h3 className="text-xl md:text-2xl font-bold text-white mb-3 tracking-tight">
                 {s.title}
               </h3>
-              <p className="text-sm md:text-base text-on-surface-variant leading-relaxed">
+              <p className="body-sm">
                 {s.body}
               </p>
             </motion.div>

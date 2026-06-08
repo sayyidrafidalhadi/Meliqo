@@ -4,19 +4,19 @@ export default function CTA() {
   return (
     <section
       id="cta"
-      className="relative py-20 md:py-28 px-5 md:px-10 text-center border-t border-outline-variant overflow-hidden"
+      className="relative py-20 md:py-28 px-5 md:px-10 text-center overflow-hidden"
     >
       <div
         aria-hidden
-        className="absolute inset-0 opacity-50 pointer-events-none"
+        className="absolute inset-0 opacity-30 pointer-events-none"
         style={{
           background:
-            'radial-gradient(ellipse 60% 80% at 50% 50%, rgba(255,255,255,0.06), transparent 70%)',
+            'radial-gradient(ellipse 60% 60% at 50% 50%, rgba(255,255,255,0.05), transparent 70%)',
         }}
       />
       <div
         aria-hidden
-        className="absolute inset-0 opacity-20 pointer-events-none bg-center bg-cover"
+        className="absolute inset-0 opacity-10 pointer-events-none bg-center bg-cover"
         style={{ backgroundImage: "url('/wave-pattern.png')" }}
       />
       <div className="relative z-10 max-w-3xl mx-auto">
@@ -24,19 +24,17 @@ export default function CTA() {
           initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-60px' }}
-          transition={{ duration: 0.6 }}
-          className="inline-flex items-center gap-2 uppercase tracking-[0.25em] text-[11px] font-semibold mb-5 text-white/80"
+          transition={{ duration: 0.35 }}
+          className="section-label mb-6 inline-block"
         >
-          <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
-          Free Forever
+          Coming soon
         </motion.span>
         <motion.h2
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-60px' }}
-          transition={{ duration: 0.8 }}
-          className="text-4xl md:text-6xl font-extrabold text-white mb-5 leading-[1.02] tracking-tight"
-          style={{ letterSpacing: '-0.03em' }}
+          transition={{ duration: 0.45 }}
+          className="heading-xl mb-5"
         >
           Ready to vanish
           <br />
@@ -46,32 +44,23 @@ export default function CTA() {
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-60px' }}
-          transition={{ duration: 0.8, delay: 0.1 }}
-          className="text-on-surface-variant text-base md:text-lg mb-9 max-w-lg mx-auto"
+          transition={{ duration: 0.4, delay: 0.06 }}
+          className="body-lg mb-10 max-w-lg mx-auto"
         >
-          Join 50,000+ listeners. No credit card required. Pure sound in under a minute.
+          No credit card. No commitment. Pure sound in under a minute.
         </motion.p>
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-60px' }}
-          transition={{ duration: 0.8, delay: 0.2 }}
-          className="flex flex-col sm:flex-row justify-center items-center gap-3"
+          transition={{ duration: 0.4, delay: 0.1 }}
         >
           <a
-            href="/downloads.html"
-            className="group bg-white text-black font-bold px-8 py-4 text-sm uppercase tracking-widest active:scale-95 transition-transform flex items-center gap-2 hover-invert"
+            href="mailto:meliqo.app@gmail.com?subject=Join%20waitlist"
+            className="inline-flex items-center gap-2 bg-white text-black font-semibold px-8 py-4 text-xs uppercase tracking-widest hover:opacity-90 transition-opacity"
           >
-            Get Started Free
-            <span className="material-symbols-outlined text-base group-hover:translate-x-1 transition-transform">
-              arrow_forward
-            </span>
-          </a>
-          <a
-            href="#pricing"
-            className="text-on-surface-variant text-sm font-medium hover:text-white transition-colors"
-          >
-            See pricing →
+            Join the waitlist
+            <span className="material-symbols-outlined text-base">arrow_forward</span>
           </a>
         </motion.div>
       </div>

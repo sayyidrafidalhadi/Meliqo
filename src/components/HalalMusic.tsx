@@ -4,110 +4,107 @@ const principles = [
   {
     icon: 'mic',
     title: 'Vocals-first',
-    body: 'Production leans on the human voice. A cappella nasheeds, spoken word, and choral arrangements take the spotlight.',
-  },
-  {
-    icon: 'auto_awesome',
-    title: 'Ethically sourced',
-    body: 'Every track is reviewed by a panel of curators for lyrical content, instrumentation, and spiritual intent.',
+    body: 'The human voice leads. A cappella nasheeds, spoken word, choral arrangements. Every production centres on what the voice can do alone.',
   },
   {
     icon: 'auto_stories',
-    title: 'Quranic fidelity',
-    body: 'Recitations from world-renowned qaris in lossless quality, with verse-by-verse navigation and translations.',
+    title: 'Quranic reference',
+    body: 'Recitations from world-renowned qaris at reference quality. Verse-by-verse navigation, 40+ translation languages, full tafseer integration.',
   },
   {
     icon: 'verified_user',
-    title: 'No surprises',
-    body: 'No remixed instrumentals disguised as halal. No grey areas. We label every release and tell you exactly what it is.',
+    title: 'Every track vetted',
+    body: 'A curator panel reviews lyrics, intent, and instrumentation. Nothing slips through. If it does not pass, it does not publish — no exceptions.',
   },
   {
     icon: 'language',
-    title: 'Linguistic diversity',
-    body: 'Arabic, Urdu, Malayalam, Turkish, Bahasa, English, Swahili — and 30+ more. Spirit speaks in every tongue.',
+    title: '35+ languages',
+    body: 'Arabic, Urdu, Malayalam, Turkish, Bahasa, English, Swahili, and more. The ummah speaks in many tongues; so does our library.',
   },
   {
     icon: 'spatial_audio',
-    title: 'Immersive mix',
-    body: 'Binaural mixing brings the reciter into the room. Close your eyes and you are in the masjid.',
+    title: 'Immersive staging',
+    body: 'Binaural and spatial mixes place the reciter in the room with you. Close your eyes and you are in the masjid, on the mat, in the moment.',
+  },
+  {
+    icon: 'auto_awesome',
+    title: 'No grey areas',
+    body: 'No remixed instrumentals disguised as halal. No ambiguous labelling. Every release is tagged, categorised, and transparent.',
   },
 ];
 
 const tags = [
-  'Vocal-only',
-  'Lyrics vetted',
-  'Spiritual focus',
-  'Family-friendly',
-  'No synths',
-  'No backbeats',
-  'Live recordings',
-  'Studio mastered',
+  'Vocal-only', 'Lyrics vetted', 'Spiritual focus',
+  'Family-safe', 'No synths', 'No backbeats',
+  'Live recordings', 'Studio mastered',
 ];
 
 export default function HalalMusic() {
   return (
     <section
       id="halal"
-      className="relative py-16 md:py-24 px-5 md:px-10 border-y border-outline-variant overflow-hidden"
+      className="relative py-16 md:py-24 px-5 md:px-10 overflow-hidden"
     >
       <div
         aria-hidden
-        className="absolute inset-0 opacity-30 pointer-events-none"
+        className="absolute inset-0 opacity-20 pointer-events-none"
         style={{
           background:
-            'radial-gradient(ellipse 80% 50% at 50% 0%, rgba(255,255,255,0.04), transparent 70%)',
+            'radial-gradient(ellipse 70% 50% at 30% 0%, rgba(255,255,255,0.03), transparent 70%)',
         }}
       />
       <div className="max-w-[1200px] mx-auto relative">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-80px' }}
-          transition={{ duration: 0.7 }}
-          className="grid lg:grid-cols-12 gap-10 lg:gap-16 items-start mb-12 md:mb-16"
-        >
-          <div className="lg:col-span-5">
-            <span className="block uppercase tracking-[0.25em] text-[11px] font-semibold text-white/80 mb-3">
-              Curated experience
-            </span>
-            <h2
-              className="text-3xl md:text-5xl font-extrabold text-white tracking-tight leading-[1.05]"
-              style={{ letterSpacing: '-0.02em' }}
-            >
+        <div className="md:flex md:items-start md:justify-between gap-16 mb-12 md:mb-16">
+          <motion.div
+            initial={{ opacity: 0, x: -20 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, margin: '-80px' }}
+            transition={{ duration: 0.4 }}
+            className="md:w-2/5 mb-8 md:mb-0"
+          >
+            <p className="section-label mb-4">Curated experience</p>
+            <h2 className="heading-lg leading-[1.05] mb-5">
               The Halal Music Standard.
             </h2>
-          </div>
-          <div className="lg:col-span-7 lg:pt-2">
-            <p className="text-on-surface-variant text-base md:text-lg leading-relaxed mb-5">
-              Meliqo filters the noise. Access a world of soulful nasheeds, acoustic
-              recitations, and ambient soundscapes that align with your values — without
-              compromising on audio quality.
+            <p className="body-lg">
+              Every track on Meliqo passes through a two-stage filter: scholarly review
+              and audio engineering. If it compromises your values or your ears, it does
+              not belong here.
             </p>
-            <p className="text-on-surface-variant text-base leading-relaxed">
-              Our curation panel is built on a simple promise: every track should pass the
-              test of a worshipper who reads the Quran, listens to the adhan, and wants
-              their playlist to feel like an extension of both.
-            </p>
-          </div>
-        </motion.div>
+          </motion.div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-px bg-outline-variant mb-12 md:mb-16">
+          <motion.div
+            initial={{ opacity: 0, x: 20 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, margin: '-80px' }}
+            transition={{ duration: 0.4, delay: 0.06 }}
+            className="md:w-1/2"
+          >
+            <p className="body-lg mb-5">
+              Nasheeds, recitations, ambient soundscapes — all curated through a lens
+              that honours Islamic tradition without sacrificing modern production values.
+            </p>
+            <p className="body-sm">
+              Our panel is made of people who read the Quran daily, listen to the adhan,
+              and believe your playlist should feel like an extension of your practice — not an
+              escape from it.
+            </p>
+          </motion.div>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-5 mb-12 md:mb-16">
           {principles.map((p, i) => (
             <motion.div
               key={p.title}
               initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-40px' }}
-              transition={{ duration: 0.6, delay: (i % 3) * 0.08 }}
-              className="group bg-black p-6 md:p-7 hover:bg-surface-container transition-colors"
+              transition={{ duration: 0.35, delay: i * 0.04 }}
+              className="bg-black/40 border border-outline-variant p-6 md:p-7 hover:border-white/20 transition-colors"
             >
               <div className="flex items-center gap-3 mb-4">
-                <span className="material-symbols-outlined text-white text-2xl" style={{ fontVariationSettings: "'FILL' 0, 'wght' 300" }}>
-                  {p.icon}
-                </span>
-                <h3 className="text-base md:text-lg font-bold text-white tracking-tight">
-                  {p.title}
-                </h3>
+                <span className="material-symbols-outlined text-white text-xl">{p.icon}</span>
+                <h3 className="text-base font-bold text-white tracking-tight">{p.title}</h3>
               </div>
               <p className="text-sm text-on-surface-variant leading-relaxed">{p.body}</p>
             </motion.div>
@@ -115,20 +112,14 @@ export default function HalalMusic() {
         </div>
 
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-40px' }}
-          transition={{ duration: 0.7 }}
-          className="border-t border-outline-variant pt-8"
+          transition={{ duration: 0.35 }}
         >
-          <div className="flex items-center gap-3 mb-5">
-            <span className="material-symbols-outlined text-white text-xl" style={{ fontVariationSettings: "'FILL' 1, 'wght' 300" }}>
-              check_circle
-            </span>
-            <span className="text-xs md:text-sm font-semibold uppercase tracking-widest text-white">
-              Every release is labelled
-            </span>
-          </div>
+          <p className="text-xs font-semibold uppercase tracking-widest text-white mb-4">
+            Every release labelled
+          </p>
           <div className="flex flex-wrap gap-2">
             {tags.map((tag, i) => (
               <motion.span
@@ -136,9 +127,8 @@ export default function HalalMusic() {
                 initial={{ opacity: 0, scale: 0.9 }}
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: i * 0.04 }}
-                whileHover={{ scale: 1.05 }}
-                className="px-3 py-1.5 border border-outline-variant text-xs text-white font-medium hover:border-white hover:bg-white hover:text-black transition-all cursor-default"
+                transition={{ duration: 0.2, delay: i * 0.02 }}
+                className="px-3 py-1.5 border border-outline-variant text-xs text-on-surface-variant font-medium hover:border-white hover:text-white transition-colors cursor-default"
               >
                 {tag}
               </motion.span>
