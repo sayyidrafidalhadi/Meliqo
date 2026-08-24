@@ -57,11 +57,6 @@ export default function Footer() {
 
   return (
     <footer className="relative border-t border-outline-variant bg-black pt-16 md:pt-20 pb-10 px-5 md:px-10 overflow-hidden">
-      <div
-        aria-hidden
-        className="absolute inset-0 opacity-[0.06] pointer-events-none bg-center bg-cover"
-        style={{ backgroundImage: "url('/wave-pattern.png')" }}
-      />
       <div className="relative max-w-[1200px] mx-auto">
         <div className="grid grid-cols-2 md:grid-cols-6 gap-10 md:gap-12 mb-12 md:mb-16">
           <motion.div
