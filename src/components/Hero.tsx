@@ -76,8 +76,8 @@ export default function Hero() {
             transition={{ duration: 0.4, delay: 0.15 }}
             className="body-lg max-w-[520px] mb-10"
           >
-            Every note, recitation, and silence curated for the listener who expects more
-            from their audio — ethically sourced, spiritually grounded, masterfully
+            Every note and every silence curated for the listener who expects more
+            from their audio — ethically sourced, carefully mastered, masterfully
             engineered.
           </motion.p>
 
@@ -94,7 +94,7 @@ export default function Hero() {
               Join the waitlist
             </a>
             <a
-              href="#halal"
+              href="#standard"
               className="border border-white/20 text-white font-semibold px-6 py-3 text-xs uppercase tracking-widest hover:bg-white hover:text-black transition-all"
             >
               See the standard
@@ -124,7 +124,7 @@ export default function Hero() {
             <span className="w-px h-4 bg-outline-variant" />
             <span className="font-medium">4.9 ★ rating</span>
             <span className="w-px h-4 bg-outline-variant" />
-            <span className="font-medium">24-bit lossless</span>
+            <span className="font-medium">High-quality audio</span>
           </motion.div>
         </div>
 
@@ -133,8 +133,8 @@ export default function Hero() {
           className="hidden lg:flex absolute right-0 top-1/4 flex-col gap-3"
         >
           {[
-            { label: 'Nasheed collection', pct: 68 },
-            { label: 'Quran Hi-Res', pct: 82 },
+            { label: 'Curated catalog', pct: 68 },
+            { label: 'Audio quality', pct: 82 },
             { label: 'Ambient focus', pct: 45 },
           ].map((item, i) => (
             <motion.div

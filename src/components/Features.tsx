@@ -15,8 +15,8 @@ type Card = {
 const cards: Card[] = [
   {
     icon: 'graphic_eq',
-    title: 'Lossless at the core',
-    body: '24-bit / 192 kHz streaming that captures every breath, every resonance, every silence between notes. Not compressed. Not approximated. Pure.',
+    title: 'Quality at the core',
+    body: 'Up to 256 kbps Opus streaming, tuned and verified by real engineers. Transparent quality on every device — with licensed lossless sources next on our roadmap.',
     width: 'md:col-span-2 md:row-span-2',
     height: 'min-h-[320px] md:min-h-[380px]',
     detail: (
@@ -75,12 +75,12 @@ const cards: Card[] = [
   {
     icon: 'devices',
     title: 'Every surface, one library',
-    body: 'iOS, Android, Web, CarPlay, Wear OS — pick up where you left off, on any screen.',
+    body: 'iOS, Android, Windows, Linux — pick up where you left off, on any device.',
     width: 'md:col-span-2',
     height: 'min-h-[220px]',
     detail: (
       <div className="mt-5 flex flex-wrap gap-3">
-        {['smartphone', 'laptop', 'watch', 'directions_car', 'tv'].map((ic) => (
+        {['smartphone', 'android', 'desktop_windows', 'terminal'].map((ic) => (
           <span key={ic} className="material-symbols-outlined text-white/60 text-2xl">{ic}</span>
         ))}
       </div>
@@ -142,7 +142,7 @@ export default function Features() {
               </motion.div>
             );
 
-            if (c.title === 'Lossless at the core' || c.title === 'Ethical discovery') {
+            if (c.title === 'Quality at the core' || c.title === 'Ethical discovery') {
               return (
                 <BorderGlow
                   key={c.title}

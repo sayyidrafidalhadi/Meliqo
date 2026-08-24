@@ -4,3 +4,14 @@ dist
 *.local
 .env
 .npm
+
+# Android (android/)
+android/.gradle/
+android/build/
+android/*/build/
+android/local.properties
+android/.idea/
+android/captures/
+android*.keystore
+android/keystore.properties
+.idea/

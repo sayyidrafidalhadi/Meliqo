@@ -4,17 +4,17 @@
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Meliqo API — Developer Documentation</title>
-  <meta name="description" content="Build on Meliqo. Integrate halal audio streaming into your apps with our developer API. Nasheeds, Quran recitations, and more."/>
-  <meta name="keywords" content="api, developer api, audio streaming api, halal audio api, integration"/>
+  <meta name="description" content="Build on Meliqo. Integrate high-fidelity music streaming into your apps with our developer API. Curated albums, vocal performances, and more."/>
+  <meta name="keywords" content="api, developer api, audio streaming api, high-fidelity audio api, integration"/>
   <link rel="canonical" href="https://meliqo.qorvode.co.in/api.html"/>
   <meta property="og:title" content="Meliqo API for Developers"/>
-  <meta property="og:description" content="Build on Meliqo. Integrate halal audio streaming into your apps with our developer API. Nasheeds, Quran recitations, and more."/>
+  <meta property="og:description" content="Build on Meliqo. Integrate high-fidelity music streaming into your apps with our developer API. Curated albums, vocal performances, and more."/>
   <meta property="og:url" content="https://meliqo.qorvode.co.in/api.html"/>
   <meta property="og:type" content="website"/>
   <meta property="og:image" content="https://res.cloudinary.com/detke30vn/image/upload/v1780891759/IMG_20260607_162600_665_k2dnjj.webp"/>
   <meta name="twitter:card" content="summary_large_image"/>
   <meta name="twitter:title" content="Meliqo API for Developers"/>
-  <meta name="twitter:description" content="Build on Meliqo. Integrate halal audio streaming into your apps with our developer API. Nasheeds, Quran recitations, and more."/>
+  <meta name="twitter:description" content="Build on Meliqo. Integrate high-fidelity music streaming into your apps with our developer API. Curated albums, vocal performances, and more."/>
   <meta name="twitter:image" content="https://res.cloudinary.com/detke30vn/image/upload/v1780891759/IMG_20260607_162600_665_k2dnjj.webp"/>
   <meta name="robots" content="index, follow"/>
   <meta name="theme-color" content="#000000"/>
@@ -32,7 +32,7 @@
   "name": "Meliqo",
   "url": "https://meliqo.qorvode.co.in",
   "logo": "https://res.cloudinary.com/detke30vn/image/upload/ar_1:1,c_fill,g_auto/v1780885237/20260608_074948_b94thf.png",
-  "description": "Halal audio streaming platform for the Muslim world. Quran recitations, nasheeds, and spiritual audio.",
+  "description": "Music streaming platform for the world.",
   "foundingDate": "2026-06",
   "founder": { "@type": "Person", "name": "Sayyid Rafid Al Hadi" },
   "sameAs": [ "https://github.com/meliqo", "https://x.com/meliqo", "https://linktr.ee/meliqo" ]
@@ -130,16 +130,15 @@
       <p class="text-xs text-on-surface-variant uppercase tracking-widest font-semibold mt-5 mb-2">Response · 200 OK</p>
 <pre class="text-xs text-white font-mono leading-relaxed overflow-x-auto whitespace-pre"><code>{
   "id": "tr_8a3f9b2",
-  "title": "Surah Ar-Rahman",
-  "reciter": { "id": "rcr_mishary", "name": "Mishary Rashid Alafasy" },
+  "title": "Arz Kiya Hai",
+  "artist": { "id": "anuv_jain", "name": "Anuv Jain" },
   "duration_ms": 412000,
-  "quran": { "surah": 55, "ayah_start": 1, "ayah_end": 78 },
   "audio": {
-    "lossless_url": "https://cdn.meliqo.qorvode.co.in/audio/tr_8a3f9b2.flac",
+    "stream_url": "https://cdn.meliqo.qorvode.co.in/audio/tr_8a3f9b2.opus",
     "lossy_url":    "https://cdn.meliqo.qorvode.co.in/audio/tr_8a3f9b2.ogg",
     "bit_depth": 24, "sample_rate_hz": 192000
   },
-  "labels": ["vocal-only", "verified", "no-instruments"]
+  "labels": ["vocal-only", "verified", "hq-256"]
 }</code></pre>
     </div>
   </section>
@@ -163,8 +162,8 @@
       </a>
       <a href="#" class="group p-4 md:p-5 flex items-center justify-between gap-4 hover:bg-surface-container transition-colors">
         <div>
-          <p class="text-sm font-bold text-white tracking-tight"><span class="text-on-surface-variant font-mono text-xs mr-2">GET</span>/v1/catalog/reciters</p>
-          <p class="text-xs text-on-surface-variant mt-1">List the 60+ reciters available on the platform.</p>
+          <p class="text-sm font-bold text-white tracking-tight"><span class="text-on-surface-variant font-mono text-xs mr-2">GET</span>/v1/catalog/artists</p>
+          <p class="text-xs text-on-surface-variant mt-1">List the 60+ artists available on the platform.</p>
         </div>
         <span class="material-symbols-outlined text-white text-sm">chevron_right</span>
       </a>

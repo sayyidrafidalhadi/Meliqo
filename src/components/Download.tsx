@@ -3,10 +3,8 @@ import { motion } from 'framer-motion';
 const platforms = [
   { icon: 'phone_iphone', name: 'iOS', sub: 'App Store', status: 'Coming soon', cta: 'Notify me' },
   { icon: 'android', name: 'Android', sub: 'Google Play', status: 'Coming soon', cta: 'Notify me' },
-  { icon: 'language', name: 'Web', sub: 'meliqo.qorvode.co.in', status: 'Coming soon', cta: 'Notify me' },
-  { icon: 'watch', name: 'Wear OS', sub: 'Coming soon', status: 'Coming soon', cta: 'Notify me' },
-  { icon: 'computer', name: 'Linux', sub: 'Coming soon', status: 'Coming soon', cta: 'Notify me' },
-  { icon: 'terminal', name: 'CLI', sub: 'Coming soon', status: 'Coming soon', cta: 'Notify me' },
+  { icon: 'desktop_windows', name: 'Windows', sub: 'Microsoft Store', status: 'Coming soon', cta: 'Notify me' },
+  { icon: 'terminal', name: 'Linux', sub: 'AppImage · deb · rpm', status: 'Coming soon', cta: 'Notify me' },
 ];
 
 export default function Download() {
@@ -31,7 +29,7 @@ export default function Download() {
           </div>
         </motion.div>
 
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-px bg-outline-variant">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-px bg-outline-variant">
           {platforms.map((p, i) => (
             <motion.a
               key={p.name}

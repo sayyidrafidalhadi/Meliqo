@@ -4,15 +4,15 @@ import { AnimatePresence, motion } from 'framer-motion';
 const faqs = [
   {
     q: 'Is Meliqo really free?',
-    a: 'Yes. The Free tier is free forever — full halal library access, standard quality, personalised recommendations. Premium unlocks lossless 24-bit audio, offline downloads, and zero ads. Your money funds curation, scholars, and the reciters we license.',
+    a: 'Yes. The Free tier is free forever — full library access, standard quality, personalised recommendations. Premium unlocks our highest audio quality (up to 256 kbps Opus), offline downloads, and zero ads. Your money funds curation, the artists we license, and audio engineering.',
   },
   {
-    q: 'What makes a track "halal" on Meliqo?',
-    a: 'Every release passes through a two-step process: a curator panel reviews lyrics, intent, and context, and our audio-engineering pipeline checks for synthesised or hidden instrumentation. Anything that does not pass is excluded or relabelled — we would rather have a smaller library than a compromised one.',
+    q: 'What makes Meliqo different from other streaming services?',
+    a: 'Every release passes through a two-step process: a curator panel reviews sourcing, mastering, and metadata, and our audio-engineering pipeline verifies source integrity and true bitrate. Anything that does not pass is excluded or relabelled — we would rather have a smaller library than a compromised one. Licensed lossless sources are on the roadmap.',
   },
   {
     q: 'Will there be an iOS app?',
-    a: 'Yes, the iOS app is coming soon. The web app is also in development, and the Android app will definitely arrive after some time. All platforms are being built for launch.',
+    a: 'Yes, the iOS and Android apps are coming soon. Native Windows and Linux desktop apps are also in development. All platforms are being built for launch.',
   },
   {
     q: 'How is my data handled?',
@@ -24,7 +24,7 @@ const faqs = [
   },
   {
     q: 'Do you support multiple languages?',
-    a: 'Meliqo ships in 12 interface languages and serves content in 35+ spoken languages. Quran translations are available in 40+ languages, and we are adding more every release cycle.',
+    a: 'Meliqo ships in 12 interface languages and serves content in 35+ spoken languages. Lyrics and liner notes are available in 40+ languages, and we are adding more every release cycle.',
   },
 ];
 

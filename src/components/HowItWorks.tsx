@@ -11,14 +11,14 @@ const steps = [
   {
     n: '02',
     title: 'Tell us what moves you',
-    body: 'Choose the genres, scholars, reciters, and soundscapes that resonate. Our engine builds a stream as unique as your spiritual practice.',
+    body: 'Choose the genres, artists, and soundscapes that resonate. Our engine builds a stream as unique as your taste.',
     width: 'md:w-[38%]',
     offset: '',
   },
   {
     n: '03',
     title: 'Press play, disappear',
-    body: 'Stream instantly in lossless quality or download for offline. Your library, your playlists, your progress — synced across every device you own.',
+    body: 'Stream instantly in high-quality audio or download for offline. Your library, your playlists, your progress — synced across every device you own.',
     width: 'md:w-[28%]',
     offset: 'md:mt-16',
   },

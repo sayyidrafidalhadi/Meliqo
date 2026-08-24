@@ -79,7 +79,7 @@ export default function Footer() {
               />
             </a>
             <p className="text-sm text-on-surface-variant leading-relaxed max-w-xs mb-6">
-              Pure sound, pure halal. The audio platform for Muslims who refuse to choose between quality and values.
+              Pure sound, pure fidelity. The high-fidelity audio platform for listeners who refuse to choose between quality and values.
             </p>
             <form
               onSubmit={(e) => {

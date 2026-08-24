@@ -38,7 +38,7 @@ export default function BetaSignup() {
             transition={{ delay: 0.2 }}
             className="text-zinc-400 text-lg mb-12 max-w-lg mx-auto"
           >
-            Be among the first to experience HalalTune. Sign up for early access and help shape the future of Islamic audio streaming.
+            Be among the first to experience Meliqo. Sign up for early access and help shape the future of high-fidelity audio streaming.
           </motion.p>
         </div>
 

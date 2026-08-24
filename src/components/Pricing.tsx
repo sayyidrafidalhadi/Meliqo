@@ -9,7 +9,7 @@ const freeFeatures = [
 ];
 
 const premiumFeatures = [
-  { label: 'Quality', value: '24-bit / 192 kHz' },
+  { label: 'Quality', value: 'Up to 256 kbps Opus' },
   { label: 'Ads', value: 'Zero' },
   { label: 'Offline downloads', value: 'Unlimited' },
   { label: 'Devices', value: 'Unlimited' },
@@ -52,7 +52,7 @@ export default function Pricing() {
               <span className="text-sm font-medium text-on-surface-variant">/month</span>
             </div>
             <p className="body-sm mb-8 mt-3">
-              Everything you need to start your halal audio journey.
+              Everything you need to start your listening journey.
             </p>
             <ul className="w-full space-y-3 mb-8 flex-1">
               {freeFeatures.map((f) => (
@@ -93,7 +93,7 @@ export default function Pricing() {
                   <span className="text-sm font-medium text-zinc-500">/month</span>
                 </div>
                 <p className="text-sm text-zinc-600 mb-8 mt-3">
-                  The full lossless experience. Unlocked, unlimited, uncompromised.
+                  The full experience. Unlocked, unlimited, uncompromised.
                 </p>
                 <ul className="w-full space-y-3 mb-8 flex-1">
                   {premiumFeatures.map((f) => (

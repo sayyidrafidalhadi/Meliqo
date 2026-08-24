@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 
 const links = [
   { name: 'About', href: '/about.html' },
-  { name: 'Why Halal', href: '#halal' },
+  { name: 'The Standard', href: '#standard' },
   { name: 'Tiers', href: '#pricing' },
   { name: 'FAQ', href: '#faq' },
 ];

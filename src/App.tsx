@@ -3,7 +3,7 @@ import Hero from './components/Hero';
 import Stats from './components/Stats';
 import HowItWorks from './components/HowItWorks';
 import Features from './components/Features';
-import HalalMusic from './components/HalalMusic';
+import AudioStandard from './components/AudioStandard';
 import ContentCategories from './components/ContentCategories';
 import Testimonials from './components/Testimonials';
 import Pricing from './components/Pricing';
@@ -40,7 +40,7 @@ function App() {
           <Stats />
           <HowItWorks />
           <Features />
-          <HalalMusic />
+          <AudioStandard />
           <ContentCategories />
           <Testimonials />
           <Pricing />

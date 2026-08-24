@@ -4,10 +4,10 @@ import { Download, Layout, Smartphone, ChevronRight, ChevronLeft } from 'lucide-
 import { cn } from '@/lib/utils';
 
 const screenshots = [
-  { id: 1, src: '/assets/images/screen_home.jpg', title: 'Curated Home', desc: 'Personalized nasheed recommendations' },
+  { id: 1, src: '/assets/images/screen_home.jpg', title: 'Curated Home', desc: 'Personalized music recommendations' },
   { id: 2, src: '/assets/images/screen_library.jpg', title: 'Your Library', desc: 'Sync your favorites across all devices' },
-  { id: 3, src: '/assets/images/screen-categories.jpg', title: 'Global Content', desc: 'Nasheeds in over 10+ languages' },
-  { id: 4, src: '/assets/images/screen-signin.jpg', title: 'Seamless Sync', desc: 'One account for all your spiritual needs' },
+  { id: 3, src: '/assets/images/screen-categories.jpg', title: 'Global Content', desc: 'Music in over 10+ languages' },
+  { id: 4, src: '/assets/images/screen-signin.jpg', title: 'Seamless Sync', desc: 'One account for all your listening needs' },
   { id: 5, src: '/assets/images/screen-account.jpg', title: 'Profile Control', desc: 'Manage your listening preferences' },
 ];
 
@@ -46,13 +46,13 @@ export default function AppShowcase() {
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-emerald-600">Pure Listening.</span>
             </h2>
             <p className="text-zinc-400 text-lg mb-10 max-w-lg">
-              Switch seamlessly between devices. Your spiritual journey continues wherever you are, ad-free and focused.
+              Switch seamlessly between devices. Your listening journey continues wherever you are, ad-free and focused.
             </p>
             
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
               {[
-                { title: 'Web Experience', icon: Layout, desc: 'Optimized for desktop' },
-                { title: 'Mobile Native', icon: Smartphone, desc: 'Performance first' },
+                { title: 'Desktop Apps', icon: Layout, desc: 'Windows · Linux' },
+                { title: 'Mobile Native', icon: Smartphone, desc: 'iOS · Android' },
               ].map((item, i) => (
                 <div key={i} className="p-6 rounded-2xl glass-dark border-white/5 hover:border-emerald-500/20 transition-colors group">
                   <div className="w-12 h-12 rounded-xl bg-zinc-900 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
@@ -66,7 +66,7 @@ export default function AppShowcase() {
           </motion.div>
 
           <div className="relative pt-20 lg:pt-0">
-            {/* Main Web Preview */}
+            {/* Main Desktop Preview */}
             <motion.div
               style={{ opacity }}
               className="relative z-10 w-full aspect-video rounded-2xl md:rounded-3xl border-[4px] md:border-[8px] border-zinc-900 bg-zinc-950 overflow-hidden shadow-2xl shadow-emerald-500/5"
@@ -98,7 +98,7 @@ export default function AppShowcase() {
               style={{ y: y1 }}
               className="absolute -bottom-12 -right-4 md:-right-12 z-20 w-32 md:w-56 aspect-[9/19] rounded-[24px] md:rounded-[40px] border-[3px] md:border-[6px] border-zinc-900 bg-black shadow-2xl overflow-hidden"
             >
-              <img src="/assets/images/screen_home.jpg" alt="Meliqo mobile app home screen showing curated nasheed recommendations" loading="lazy" className="w-full h-full object-cover" />
+              <img src="/assets/images/screen_home.jpg" alt="Meliqo mobile app home screen showing curated music recommendations" loading="lazy" className="w-full h-full object-cover" />
             </motion.div>
             
             {/* Floating Mobile Preview 2 */}
@@ -117,7 +117,7 @@ export default function AppShowcase() {
         <div className="max-w-7xl mx-auto px-6 mb-12 flex items-center justify-between">
           <div>
             <h3 className="text-2xl font-bold text-white mb-2">Explore the Interface</h3>
-            <p className="text-zinc-500 text-sm">Designed for clarity and spiritual focus.</p>
+            <p className="text-zinc-500 text-sm">Designed for clarity and focused listening.</p>
           </div>
           <div className="flex gap-2">
             <button 

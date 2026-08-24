@@ -2,40 +2,40 @@ import { motion } from 'framer-motion';
 
 const categories = [
   {
-    icon: 'auto_stories',
-    title: 'Quran',
-    sub: 'Recitations · 114 surahs',
-    body: 'Verse-by-verse navigation across the full Quran. Choose from 60+ world-renowned qaris with translations in 40+ languages.',
+    icon: 'graphic_eq',
+    title: 'Music',
+    sub: 'Curated · 8,000+ albums',
+    body: 'Full-album listening at up to 256 kbps Opus, verified from clean sources. Licensed lossless masters are next on our roadmap.',
   },
   {
     icon: 'mic',
-    title: 'Nasheeds',
-    sub: 'Vocal-first · 4,200+ tracks',
-    body: 'Modern and traditional nasheeds from across the Muslim world. Acapella, choral, instrumental-free — always.',
+    title: 'Vocal & Acapella',
+    sub: 'Voice-first · 4,200+ tracks',
+    body: 'Modern and classic vocal performances from around the world. Acapella, choral, beatbox, and spoken word — pure voice.',
   },
   {
     icon: 'podcasts',
     title: 'Podcasts',
-    sub: 'Lectures · 320 shows',
-    body: 'Curated Islamic podcasts, scholarly lectures, and weekly reflections. Download for the commute.',
+    sub: 'Talks · 320 shows',
+    body: 'Curated podcasts, interviews, and weekly commentary across music, culture, and ideas. Download for the commute.',
   },
   {
-    icon: 'graphic_eq',
+    icon: 'auto_awesome',
     title: 'Soundscapes',
     sub: 'Ambient · 180 scenes',
-    body: 'Mecca at dawn. Rain on a Fez rooftop. Adhan through a courtyard. Audio for presence and peace.',
+    body: 'Rain on a Tokyo street at dawn. Waves on a rocky shore. A quiet library at midnight. Audio for presence and peace.',
   },
   {
     icon: 'family_restroom',
     title: 'Kids',
     sub: 'Safe · 600+ tracks',
-    body: 'Songs, stories, and recitations for young listeners. Ad-free, curated, built for growing minds.',
+    body: 'Songs, stories, and audiobooks for young listeners. Ad-free, curated, built for growing minds.',
   },
   {
     icon: 'library_music',
-    title: 'Scholars',
-    sub: 'Reference · 900+ items',
-    body: 'Rare recordings, classical tafseer, Fiqh study material — at research-grade audio quality.',
+    title: 'Audiobooks',
+    sub: 'Spoken word · 900+ titles',
+    body: 'Fiction, non-fiction, and dramatised readings — narrated at research-grade audio quality.',
   },
 ];
 
@@ -57,8 +57,8 @@ export default function ContentCategories() {
               <span className="text-on-surface-variant font-light italic">One library.</span>
             </h2>
             <p className="body-lg max-w-md">
-              From the Quran to the morning nasheed to a deep-focus ambient track — Meliqo holds the full
-              spectrum of halal audio.
+              From full albums to a deep-focus ambient track — Meliqo holds the full
+              spectrum of high-fidelity audio.
             </p>
           </div>
         </motion.div>
