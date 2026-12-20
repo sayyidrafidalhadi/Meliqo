@@ -28,7 +28,7 @@ Lyrics that light up word by word, mixes made on your phone, and no ads or track
 
 ## Install
 
-1. Download **[Meliqo.apk](https://github.com/sayyidrafidalhadi/meliqo-app/releases/latest/download/Meliqo.apk)** on your phone (Android 8.0 or newer).
+1. Download **[Meliqo-v1.0.0-beta-universal.apk](https://github.com/sayyidrafidalhadi/Meliqo/releases/download/v1.0.0-beta/meliqo-1.0.0-beta-universal.apk)** on your phone (Android 8.0 or newer).
 2. Open it. Android will ask you to allow installs from your browser or file manager.
 3. That's it. You can sign in with your YouTube Music account to sync your library, or skip that.
 
@@ -46,15 +46,14 @@ The optional lock screen player needs a permission called "Display over other ap
 
 Meliqo walks you through this on the setting's page. It uses the permission only to bring its player up on your lock screen, and never draws over other apps.
 
-## Initial release (1.0.0)
+## Beta release (1.0.0)
 
-This is the first official release of **Meliqo** (formerly an internal Prism build), rebranded and versioned as a fresh start.
+This is the first beta release of **Meliqo** (formerly an internal Prism build), rebranded and versioned as a fresh start.
 
 - **New identity:** App name is now Meliqo, with package `com.qorvode.meliqo`.
 - **Fresh versioning:** Starting at version 1.0.0 (version code 1).
 - **Core experience included:** Playback, lyrics, downloads, library management, widgets, TV support, and personalization features are available from day one.
 
-See every change in the [changelog](CHANGELOG.md).
 
 ## What Meliqo does
 
