@@ -9,7 +9,7 @@ A free YouTube Music app for Android phones and TVs.<br>
 Lyrics that light up word by word, mixes made on your phone, and no ads or tracking.<br>
 <sub>Initial release: v1.0.0</sub>
 
-[![Latest release](https://img.shields.io/github/v/release/sayyidrafidalhadi/meliqo-app?label=download&color=7c4dff)](https://github.com/sayyidrafidalhadi/meliqo/releases/latest)
+[![Latest release](https://img.shields.io/github/v/release/sayyidrafidalhadi/meliqo-app?label=download&color=7c4dff)](https://github.com/sayyidrafidalhadi/Meliqo/releases/download/v1.0.0-beta/meliqo-1.0.0-beta-universal.apk)
 ![Android 8.0+](https://img.shields.io/badge/Android-8.0%2B-3ddc84?logo=android&logoColor=white)
 [![License: GPL-3.0-or-later](https://img.shields.io/badge/license-GPL--3.0--or--later-blue)](LICENSE)
 [![Support with UPI](https://img.shields.io/badge/UPI-9526755210--1%40nyes-orange?logo=googlepay&logoColor=white)](upi://pay?pa=9526755210-1@nyes&pn=Meliqo&cu=INR)
