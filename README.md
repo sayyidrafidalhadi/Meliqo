@@ -14,9 +14,7 @@ Lyrics that light up word by word, mixes made on your phone, and no ads or track
 [![License: GPL-3.0-or-later](https://img.shields.io/badge/license-GPL--3.0--or--later-blue)](LICENSE)
 [![Support with UPI](https://img.shields.io/badge/UPI-9526755210--1%40nyes-orange?logo=googlepay&logoColor=white)](upi://pay?pa=9526755210-1@nyes&pn=Meliqo&cu=INR)
 
-### [⬇ Download Meliqo.apk](https://github.com/sayyidrafidalhadi/meliqo-app/releases/latest/download/Meliqo.apk)
-
-[What's new](https://github.com/sayyidrafidalhadi/meliqo-app/releases/latest) · [All changes](CHANGELOG.md)
+### [⬇ Download Meliqo.apk](https://github.com/sayyidrafidalhadi/Meliqo/releases/download/v1.0.0-beta/meliqo-1.0.0-beta-universal.apk)
 
 
 <img src="docs/screenshots/canvas-loop.webp" width="100%" alt="Canvas — your music, moving: a looping video fills the player">
