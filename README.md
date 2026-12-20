@@ -19,10 +19,7 @@ Lyrics that light up word by word, mixes made on your phone, and no ads or track
 [What's new](https://github.com/sayyidrafidalhadi/meliqo-app/releases/latest) · [All changes](CHANGELOG.md)
 
 
-<img src="docs/screenshots/home.jpg" width="24%" alt="Home with the Replay card, shortcuts and Made for you">
-<img src="docs/screenshots/player.jpg" width="24%" alt="Now playing, colored by the album art">
-<img src="docs/screenshots/lyrics.jpg" width="24%" alt="Lyrics that light up word by word">
-<img src="docs/screenshots/sing.jpg" width="24%" alt="Sing: the voice taken out of the song">
+<img src="docs/screenshots/canvas-loop.webp" width="100%" alt="Canvas — your music, moving: a looping video fills the player">
 
 </div>
 
@@ -63,62 +60,42 @@ See every change in the [changelog](CHANGELOG.md).
 
 <table>
 <tr>
-<td width="25%"><img src="docs/screenshots/lyrics.jpg" alt="Word-by-word lyrics"></td>
-<td width="25%"><img src="docs/screenshots/immersive.jpg" alt="Immersive mode"></td>
+<td width="25%"><img src="docs/screenshots/canvas-full.jpg" alt="Full-screen Canvas player"></td>
+<td width="25%"><img src="docs/screenshots/canvas-quiet.jpg" alt="Quiet Canvas loop with just the title"></td>
 <td width="50%">
 
-### Lyrics, word by word
-Lyrics from ten sources, with translations and pronunciation for languages like Korean, Japanese and Arabic. Pick from six styles, or turn the cover and lyrics into a full-screen lyric video.
+### Canvas — your music, moving
+Turn a song into a full-screen loop from its music video or animated cover. Keep the synced lyric line showing, or go quiet with just the title and progress. Pick another part or another video whenever you want a different moment.
 
 </td>
 </tr>
 <tr>
-<td><img src="docs/screenshots/sing.jpg" alt="Sing"></td>
+<td><img src="docs/screenshots/canvas-keep-lyrics.jpg" alt="Canvas settings: loops, full screen, keep lyrics showing"></td>
+<td><img src="docs/screenshots/canvas-menu.jpg" alt="The playing menu"></td>
+<td>
+
+### Canvas your way, from the playing menu
+Choose loops from music videos, show Canvas full screen or on the cover, keep lyrics and controls showing, and use lighter loops when data matters. The playing menu also puts Speed & pitch, casting to a speaker or TV, Immersive mode, Download video and Listen together one tap away.
+
+</td>
+</tr>
+<tr>
 <td><img src="docs/screenshots/dj.jpg" alt="DJ mode in the queue"></td>
+<td><img src="docs/screenshots/equalizer.jpg" alt="10-band equalizer"></td>
 <td>
 
-### Sing and DJ mode
-**Sing** takes the singer's voice out of the song, so you can sing along to the real track. **DJ mode** puts your queue in an order where each song blends into the next.
+### DJ mode and sound
+**DJ mode** reads the key and tempo of every song in your queue and puts them in an order that blends — Steady, Build up, or Wind down. Shape the sound with a 10-band equalizer and presets, plus headphone correction for your headphones.
 
 </td>
 </tr>
 <tr>
-<td><img src="docs/screenshots/home.jpg" alt="Home"></td>
-<td><img src="docs/screenshots/mix.jpg" alt="A Daily Mix"></td>
+<td><img src="docs/screenshots/account.jpg" alt="Meliqo Account in Settings"></td>
+<td><img src="docs/screenshots/bring-history.jpg" alt="Accounts and sharing, including Bring your history"></td>
 <td>
 
-### Mixes made on your phone
-Daily Mixes, new music from your artists, and a radio that keeps playing when your queue ends. Your listening history never leaves your phone.
-
-</td>
-</tr>
-<tr>
-<td><img src="docs/screenshots/replay.jpg" alt="Replay"></td>
-<td><img src="docs/screenshots/rewind.jpg" alt="Rewind story"></td>
-<td>
-
-### Replay and Rewind
-See your top songs, artists and genres for any time you pick. Every December, you get a **Rewind** story of your year to share.
-
-</td>
-</tr>
-<tr>
-<td><img src="docs/screenshots/recognize.jpg" alt="Song recognition"></td>
-<td><img src="docs/screenshots/podcasts.jpg" alt="Podcasts"></td>
-<td>
-
-### Find songs, and podcasts too
-Find out what song is playing around you. Listen to podcasts with speed control, skip buttons, and a memory of where you stopped.
-
-</td>
-</tr>
-<tr>
-<td><img src="docs/screenshots/player.jpg" alt="Now playing"></td>
-<td><img src="docs/screenshots/account.jpg" alt="Meliqo Account"></td>
-<td>
-
-### No account needed
-Make playlists and save albums without signing in. Or sign in to sync your likes, playlists, albums and artists with YouTube Music.
+### No account needed — bring your history if you want
+Make playlists and save albums without signing in, or sign in with YouTube Music to sync your library. Bring your plays and playlists from Spotify, YouTube Music or Last.fm — they stay on your phone. Last.fm, Spotify and Discord are optional extras you turn on yourself.
 
 </td>
 </tr>
@@ -127,11 +104,6 @@ Make playlists and save albums without signing in. Or sign in to sync your likes
 ### Meliqo on your TV
 
 Big lyrics, music videos and Sing, with screens made for a remote. Your phone can act as the remote too, and sign the TV in for you.
-
-<p align="center">
-<img src="docs/screenshots/tv-home.jpg" width="49%" alt="Meliqo TV's Home: Quick picks and holiday mixes">
-<img src="docs/screenshots/tv-player.jpg" width="49%" alt="Meliqo TV's full-screen player">
-</p>
 
 ### And more
 
@@ -149,8 +121,6 @@ Big lyrics, music videos and Sing, with screens made for a remote. Your phone ca
 | **Android Auto** | Your library, your mixes, and lyrics on the car screen. |
 | **Your language** | Meliqo comes in 31 languages. They were translated by AI (Claude), so [corrections are welcome](CONTRIBUTING.md#translations). |
 | **Slower phones** | Performance mode is one switch that makes Meliqo much lighter to run. |
-
-<img src="docs/screenshots/android-auto-lyrics.jpg" width="600" alt="Meliqo on Android Auto, the sung line shown in place of the song title">
 
 > [!WARNING]
 > **Android Auto lyrics are for passengers and for use while parked only.** Do not read lyrics while driving. You can turn car lyrics off in Settings → Devices & connections → Android Auto, or with the lyrics button on the car's player.
