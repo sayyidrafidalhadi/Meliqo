@@ -1,35 +1,11 @@
 plugins {
-    alias(libs.plugins.hilt) apply (false)
-    alias(libs.plugins.kotlin.ksp) apply (false)
-    alias(libs.plugins.kotlin.serialization) apply false
-}
-
-buildscript {
-    repositories {
-        google()
-        mavenCentral()
-        maven { setUrl("https://jitpack.io") }
-        maven { setUrl("https://maven.aliyun.com/repository/public") }
-    }
-    dependencies {
-        classpath(libs.gradle)
-        classpath(kotlin("gradle-plugin", libs.versions.kotlin.get()))
-    }
-}
-
-tasks.register<Delete>("clean") {
-    delete(rootProject.layout.buildDirectory)
-}
-
-subprojects {
-    tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompile>().configureEach {
-        compilerOptions {
-            if (project.findProperty("enableComposeCompilerReports") == "true") {
-                arrayOf("reports", "metrics").forEach {
-                    freeCompilerArgs.add("-P")
-                    freeCompilerArgs.add("plugin:androidx.compose.compiler.plugins.kotlin:${it}Destination=${project.layout.buildDirectory}/compose_metrics")
-                }
-            }
-        }
-    }
+    id("com.android.application") version "9.4.1" apply false
+    // :baselineprofile (1.7.4): scripted journeys through Meliqo that write its baseline profile and time its frames.
+    id("com.android.test") version "9.4.1" apply false
+    id("androidx.baselineprofile") version "1.5.0" apply false
+    id("org.jetbrains.kotlin.android") version "2.4.20" apply false
+    id("org.jetbrains.kotlin.plugin.compose") version "2.4.20" apply false
+    id("org.jetbrains.kotlin.plugin.serialization") version "2.4.20" apply false
+    id("com.google.devtools.ksp") version "2.3.12" apply false
+    id("androidx.room") version "2.8.5" apply false
 }

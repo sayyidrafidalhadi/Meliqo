@@ -1,346 +1,224 @@
 <div align="center">
 
-<img src="https://github.com/MetrolistGroup/Metrolist/blob/main/fastlane/metadata/android/en-US/images/icon.png" alt="Metrolist app icon" width="200" />
+<img src="docs/screenshots/icon.png" width="96" alt="Meliqo app icon">
 
-# Metrolist
+# Meliqo
 
-### YouTube Music client for Android
+**Your music, refracted.**<br>
+A free YouTube Music app for Android phones and TVs.<br>
+Lyrics that light up word by word, mixes made on your phone, and no ads or tracking.<br>
+<sub>Initial release: v1.0.0</sub>
 
-<br/>
+[![Latest release](https://img.shields.io/github/v/release/sayyidrafidalhadi/meliqo-app?label=download&color=7c4dff)](https://github.com/sayyidrafidalhadi/meliqo-app/releases/latest)
+![Android 8.0+](https://img.shields.io/badge/Android-8.0%2B-3ddc84?logo=android&logoColor=white)
+[![License: GPL-3.0-or-later](https://img.shields.io/badge/license-GPL--3.0--or--later-blue)](LICENSE)
+[![Support with UPI](https://img.shields.io/badge/UPI-9526755210--1%40nyes-orange?logo=googlepay&logoColor=white)](upi://pay?pa=9526755210-1@nyes&pn=Meliqo&cu=INR)
 
-<a href="https://www.blacksmith.sh">
-  <img src="https://github.com/MetrolistGroup/Metrolist/blob/main/assets/blacksmith-powered.png" alt="CI powered by Blacksmith" width="280" />
-</a>
+### [⬇ Download Meliqo.apk](https://github.com/sayyidrafidalhadi/meliqo-app/releases/latest/download/Meliqo.apk)
 
-<br/>
-<br/>
+[What's new](https://github.com/sayyidrafidalhadi/meliqo-app/releases/latest) · [All changes](CHANGELOG.md)
 
-[![Latest release](https://img.shields.io/github/v/release/MetrolistGroup/Metrolist?style=for-the-badge&labelColor=0d1117)](https://github.com/MetrolistGroup/Metrolist/releases)
-[![License](https://img.shields.io/github/license/MetrolistGroup/metrolist?style=for-the-badge&labelColor=0d1117)](https://github.com/MetrolistGroup/Metrolist/blob/main/LICENSE)
-[![Downloads](https://img.shields.io/github/downloads/MetrolistGroup/Metrolist/total?style=for-the-badge&labelColor=0d1117)](https://github.com/MetrolistGroup/Metrolist/releases)
 
-<br/>
-
-[![Discord](https://img.shields.io/badge/Discord-%235865F2.svg?style=for-the-badge&logo=discord&logoColor=white&labelColor=0d1117)](https://dsc.gg/metrolist)
-[![Telegram](https://img.shields.io/badge/Telegram-2CA5E0?style=for-the-badge&logo=telegram&logoColor=white&labelColor=0d1117)](https://t.me/metrolistapp)
-
-<br/>
-
-[**Download**](#download-now) · [**Features**](#features) · [**Translate**](#translations) · [**FAQ**](#faq) · [**Support**](#support-the-project)
+<img src="docs/screenshots/home.jpg" width="24%" alt="Home with the Replay card, shortcuts and Made for you">
+<img src="docs/screenshots/player.jpg" width="24%" alt="Now playing, colored by the album art">
+<img src="docs/screenshots/lyrics.jpg" width="24%" alt="Lyrics that light up word by word">
+<img src="docs/screenshots/sing.jpg" width="24%" alt="Sing: the voice taken out of the song">
 
 </div>
+
+> [!NOTE]
+> Meliqo is an independent, unofficial app. It is not affiliated with, endorsed by, or connected to Google, YouTube or YouTube Music.
+
+## Install
+
+1. Download **[Meliqo.apk](https://github.com/sayyidrafidalhadi/meliqo-app/releases/latest/download/Meliqo.apk)** on your phone (Android 8.0 or newer).
+2. Open it. Android will ask you to allow installs from your browser or file manager.
+3. That's it. You can sign in with your YouTube Music account to sync your library, or skip that.
+
+Updates: when there's a new version, tap the banner on Home. Your downloads, history and settings are kept.
+
+**On a TV** (Android TV or Google TV): type code **8986606** into the Downloader app on the TV. Or, on your phone, turn on Settings → Speakers, TVs & browser → Share Meliqo with a TV, then type the address it shows into the TV.
+
+### If Android says "App was denied access"
+
+The optional lock screen player needs a permission called "Display over other apps". From Android 13, Android may refuse it at first, because Meliqo doesn't come from a store. To allow it:
+
+1. Open Meliqo's App info page, and tap ⋮ at the top right.
+2. Tap **Allow restricted settings**.
+3. Go back and allow the permission.
+
+Meliqo walks you through this on the setting's page. It uses the permission only to bring its player up on your lock screen, and never draws over other apps.
+
+## Initial release (1.0.0)
+
+This is the first official release of **Meliqo** (formerly an internal Prism build), rebranded and versioned as a fresh start.
+
+- **New identity:** App name is now Meliqo, with package `com.qorvode.meliqo`.
+- **Fresh versioning:** Starting at version 1.0.0 (version code 1).
+- **Core experience included:** Playback, lyrics, downloads, library management, widgets, TV support, and personalization features are available from day one.
+
+See every change in the [changelog](CHANGELOG.md).
+
+## What Meliqo does
+
+<table>
+<tr>
+<td width="25%"><img src="docs/screenshots/lyrics.jpg" alt="Word-by-word lyrics"></td>
+<td width="25%"><img src="docs/screenshots/immersive.jpg" alt="Immersive mode"></td>
+<td width="50%">
+
+### Lyrics, word by word
+Lyrics from ten sources, with translations and pronunciation for languages like Korean, Japanese and Arabic. Pick from six styles, or turn the cover and lyrics into a full-screen lyric video.
+
+</td>
+</tr>
+<tr>
+<td><img src="docs/screenshots/sing.jpg" alt="Sing"></td>
+<td><img src="docs/screenshots/dj.jpg" alt="DJ mode in the queue"></td>
+<td>
+
+### Sing and DJ mode
+**Sing** takes the singer's voice out of the song, so you can sing along to the real track. **DJ mode** puts your queue in an order where each song blends into the next.
+
+</td>
+</tr>
+<tr>
+<td><img src="docs/screenshots/home.jpg" alt="Home"></td>
+<td><img src="docs/screenshots/mix.jpg" alt="A Daily Mix"></td>
+<td>
+
+### Mixes made on your phone
+Daily Mixes, new music from your artists, and a radio that keeps playing when your queue ends. Your listening history never leaves your phone.
+
+</td>
+</tr>
+<tr>
+<td><img src="docs/screenshots/replay.jpg" alt="Replay"></td>
+<td><img src="docs/screenshots/rewind.jpg" alt="Rewind story"></td>
+<td>
+
+### Replay and Rewind
+See your top songs, artists and genres for any time you pick. Every December, you get a **Rewind** story of your year to share.
+
+</td>
+</tr>
+<tr>
+<td><img src="docs/screenshots/recognize.jpg" alt="Song recognition"></td>
+<td><img src="docs/screenshots/podcasts.jpg" alt="Podcasts"></td>
+<td>
+
+### Find songs, and podcasts too
+Find out what song is playing around you. Listen to podcasts with speed control, skip buttons, and a memory of where you stopped.
+
+</td>
+</tr>
+<tr>
+<td><img src="docs/screenshots/player.jpg" alt="Now playing"></td>
+<td><img src="docs/screenshots/account.jpg" alt="Meliqo Account"></td>
+<td>
+
+### No account needed
+Make playlists and save albums without signing in. Or sign in to sync your likes, playlists, albums and artists with YouTube Music.
+
+</td>
+</tr>
+</table>
+
+### Meliqo on your TV
+
+Big lyrics, music videos and Sing, with screens made for a remote. Your phone can act as the remote too, and sign the TV in for you.
+
+<p align="center">
+<img src="docs/screenshots/tv-home.jpg" width="49%" alt="Meliqo TV's Home: Quick picks and holiday mixes">
+<img src="docs/screenshots/tv-player.jpg" width="49%" alt="Meliqo TV's full-screen player">
+</p>
+
+### And more
+
+| | |
+|---|---|
+| **Make it yours** | Colors, fonts, icons, backgrounds, and layouts for the player and lyrics. Save them as a Look, share it, or try one from the community. |
+| **Lock screen player** | Turn it on to see the cover, controls and lyrics on your lock screen. |
+| **Offline** | Download songs with their lyrics and covers. Meliqo can also download songs you'll likely play next, and it plays your own music files. Artist pages work offline too. |
+| **Sound** | Equalizer, headphone correction, even volume between songs, crossfades, speed and pitch, and lossless playback of your own files. |
+| **Play anywhere** | Send music to Chromecast, Google TV and other speakers and TVs on your Wi-Fi. Control Meliqo from a browser, or move playback to another phone. |
+| **Listen together** | Phones on the same Wi-Fi play in step, and friends can add songs to your queue. Make a shared Blend playlist with a friend from a QR code. |
+| **Music videos** | Switch any song to its official video in one tap, with the lyrics still in sync. |
+| **Bring your history** | Bring in your plays and playlists from Spotify's data download, YouTube Music or Last.fm. They stay on your phone. |
+| **Connect other services** | Optional Last.fm scrobbling and Discord status. Spotify connects through a free developer app you make yourself, not a regular Spotify sign-in, and Meliqo walks you through it. |
+| **Android Auto** | Your library, your mixes, and lyrics on the car screen. |
+| **Your language** | Meliqo comes in 31 languages. They were translated by AI (Claude), so [corrections are welcome](CONTRIBUTING.md#translations). |
+| **Slower phones** | Performance mode is one switch that makes Meliqo much lighter to run. |
+
+<img src="docs/screenshots/android-auto-lyrics.jpg" width="600" alt="Meliqo on Android Auto, the sung line shown in place of the song title">
 
 > [!WARNING]
-> # MAINTENANCE MODE
-> Metrolist is currently in maintenance mode. This means we will only be fixing bugs and making minor improvements. Please do not submit PRs for new features or major changes, as they will not be accepted.  
-> The app is **NOT** dead, please stay tuned for updates on our discord (found above).
+> **Android Auto lyrics are for passengers and for use while parked only.** Do not read lyrics while driving. You can turn car lyrics off in Settings → Devices & connections → Android Auto, or with the lyrics button on the car's player.
 
-> [!WARNING]
-> **Regional Restriction** - If YouTube Music is unavailable in your region, this app will not work without a **VPN or proxy** connecting to a supported region.
+**Meliqo not in Android Auto's list?** Android Auto hides apps that don't come from the Play Store. Open Android Auto's settings, tap the version number about 10 times, then in the ⋮ menu → Developer settings turn on **Unknown sources**.
 
----
+## Privacy
 
-<div align="center">
+There is no Meliqo server and no tracking. Your history, recommendations, downloads and settings stay on your phone. If you sign in, your session is stored only inside the app.
 
-<h1><a id="screenshots"></a>Screenshots</h1>
+Meliqo connects directly from your phone to YouTube Music, to lyric services, and to a few music services for genres and release dates. A few features also send what they need to work:
 
-<img src="https://github.com/MetrolistGroup/Metrolist/blob/main/fastlane/metadata/android/en-US/images/screenshots/screenshot_1.png" alt="Home screen" width="30%" />
-<img src="https://github.com/MetrolistGroup/Metrolist/blob/main/fastlane/metadata/android/en-US/images/screenshots/screenshot_2.png" alt="Artist screen" width="30%" />
-<img src="https://github.com/MetrolistGroup/Metrolist/blob/main/fastlane/metadata/android/en-US/images/screenshots/screenshot_3.png" alt="Recognize music screen" width="30%" />
-<img src="https://github.com/MetrolistGroup/Metrolist/blob/main/fastlane/metadata/android/en-US/images/screenshots/screenshot_4.png" alt="Listen together screen" width="30%" />
-<img src="https://github.com/MetrolistGroup/Metrolist/blob/main/fastlane/metadata/android/en-US/images/screenshots/screenshot_5.png" alt="Player screen" width="30%" />
-<img src="https://github.com/MetrolistGroup/Metrolist/blob/main/fastlane/metadata/android/en-US/images/screenshots/screenshot_6.png" alt="Player lyrics screen" width="30%" />
-
-</div>
-
----
-
-<div align="center">
-
-<h1><a id="features"></a>Features</h1>
-
-<table>
-  <tr>
-    <td width="50%" valign="top">
-
-#### Playback
-- Stream any song or video from YouTube Music
-- Background playback
-- Download & cache for offline use
-- Skip silence
-- Sleep timer
-
-</td>
-    <td width="50%" valign="top">
-
-#### Audio
-- Audio normalization
-- Tempo & pitch control
-- Equalizer
-
-</td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-
-#### Lyrics & Discovery
-- Live synced lyrics
-- AI-powered lyrics translation
-- Personalized quick picks
-- Search songs, albums, artists, videos, and playlists
-
-</td>
-    <td width="50%" valign="top">
-
-#### Library & Account
-- Full library management
-- Local playlists
-- Import playlists
-- Reorder songs in playlist or queue
-- YouTube Music account login
-- Sync songs, artists, albums, and playlists
-
-</td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-
-#### Social
-- Listen together with friends in real-time
-
-</td>
-    <td width="50%" valign="top">
-
-#### Interface
-- Home screen widget
-- Light / Dark / Black / Dynamic theme modes
-- Dynamic color + 19 preset color palettes
-- Built with Material 3
+- **Song recognition** sends an audio fingerprint to Shazam, never the sound itself.
+- **Lyrics translation** and some pronunciation guides send the lyrics' text to Google Translate.
+- **Share to LRCLIB** sends lyrics you synced yourself to [LRCLIB](https://lrclib.net), only when you tap it. It shows you everything first: the song's title, artist, album, length and the lyrics. No account and nothing about you.
+- **Extras you turn on,** such as Last.fm, Spotify, Discord, Wikipedia bios and RSS podcasts, talk to those services.
 
-</td>
-  </tr>
-</table>
+Listen Together, Blend and moving playback to another phone only talk to other devices on your Wi-Fi, and only while they're open.
 
-</div>
+## Support Meliqo
 
----
+Meliqo is free, and I build it in my spare time. If you enjoy it, you can support Meliqo using UPI ID: **`9526755210-1@nyes`**. Every tip helps, and none is expected.
 
-<div align="center">
+<a href="upi://pay?pa=9526755210-1@nyes&pn=Meliqo&cu=INR"><img src="https://img.shields.io/badge/Support%20with%20UPI-9526755210--1%40nyes-orange?style=for-the-badge&logo=googlepay&logoColor=white" alt="Support Meliqo with UPI"></a>
 
-<h1><a id="download-now"></a>Download Now</h1>
+## Developer & Publisher
 
-<h2>Stable Release</h2>
+Meliqo is created and developed as a single developer project:
+- **Developer:** Sayyid Rafid Al Hadi
+- **Instagram:** [@zydhh.hadi](https://www.instagram.com/zydhh.hadi)
+- **LinkedIn:** [Sayyid Rafid Al Hadi](https://www.linkedin.com/in/sayyid-rafid-069a69434?utm_source=share_via&utm_content=profile&utm_medium=member_android)
+- **Developing Company:** Qorvode.Ai ([qorvode.co.in](https://qorvode.co.in))
+- **Meliqo Website:** [meliqo.qorvode.co.in](https://meliqo.qorvode.co.in)
 
-<table>
-  <tr>
-    <th align="center">Obtainium</th>
-    <th align="center">IzzyOnDroid</th>
-  </tr>
-  <tr>
-    <td align="center">
-      <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/MetrolistGroup/Metrolist/">
-        <img src="https://github.com/ImranR98/Obtainium/blob/main/assets/graphics/badge_obtainium.png" alt="Download from Obtainium" height="40">
-      </a>
-    </td>
-    <td align="center">
-      <a href="https://apt.izzysoft.de/fdroid/index/apk/com.metrolist.music">
-        <img src="https://gitlab.com/IzzyOnDroid/repo/-/raw/master/assets/IzzyOnDroid.png" alt="Download from IzzyOnDroid" height="60">
-      </a>
-    </td>
-  </tr>
-  <tr>
-    <th align="center">OpenAPK</th>
-    <th align="center">GitHub</th>
-  </tr>
-  <tr>
-    <td align="center">
-      <a href="https://www.openapk.net/metrolist/com.metrolist.music/">
-        <img src="https://www.openapk.net/images/openapk-badge.png" alt="Download from OpenAPK" height="60">
-      </a>
-    </td>
-    <td align="center">
-      <a href="https://github.com/MetrolistGroup/Metrolist/releases/latest/download/Metrolist.apk">
-        <img src="https://github.com/machiav3lli/oandbackupx/blob/034b226cea5c1b30eb4f6a6f313e4dadcbb0ece4/badge_github.png" alt="Download from GitHub" height="60">
-      </a>
-    </td>
-  </tr>
-</table>
-
-<h2>Nightly Build</h2>
+## Help out
 
-<table>
-  <tr>
-    <th align="center">GitHub</th>
-  </tr>
-  <tr>
-    <td align="center">
-      <a href="https://nightly.link/MetrolistGroup/Metrolist/workflows/build/main/app-with-Google-Cast.zip">
-        <img src="https://github.com/machiav3lli/oandbackupx/blob/034b226cea5c1b30eb4f6a6f313e4dadcbb0ece4/badge_github.png" alt="Download from GitHub" height="75">
-      </a>
-    </td>
-  </tr>
-</table>
-
-</div>
-
----
-
-<div align="center">
-
-<h1><a id="faq"></a>FAQ</h1>
-
-<h3>Got questions? Check out our <a href="https://metrolist.cc/#faq">FAQ page</a> for answers to the most common ones.</h3>
-
-</div>
-
----
-
-<div align="center">
-
-<h1><a id="translations"></a>Translations</h1>
-
-[![Translation status](https://img.shields.io/weblate/progress/metrolist?style=for-the-badge&labelColor=0d1117)](https://hosted.weblate.org/engage/metrolist/)
-
-<h3>We use Weblate to translate Metrolist. <a href="https://hosted.weblate.org/projects/Metrolist/">Help us bring Metrolist to more people!</a></h3>
-
-<a href="https://hosted.weblate.org/projects/Metrolist/">
-  <img src="https://hosted.weblate.org/widget/Metrolist/horizontal-auto.svg" alt="Translation status" />
-</a>
-
-<h3>Thank you! Every translation makes Metrolist a little more accessible to someone, somewhere in the world.</h3>
-
-</div>
-
----
-
-<div align="center">
-
-<h1><a id="support-the-project"></a>Support the Project</h1>
-
-<h3>Metrolist is free and open-source. If it brings you joy, consider supporting its development!</h3>
-
-#### Monero (XMR)
-
-<img src="https://github.com/MetrolistGroup/Metrolist/blob/main/assets/XMR.png" alt="Monero QR code" width="150" />
-
-```text
-44XjSELSWcgJTZiCKzjpCQWyXhokrH9RqH3rpp35FkSKi57T25hniHWHQNhLeXyFn3DDYqufmfRB1iEtENerZpJc7xJCcqt
-```
-
-#### Buy Me a Coffee
-
-<a href="https://www.buymeacoffee.com/mostafaalagamy">
-  <img src="https://github.com/MetrolistGroup/Metrolist/blob/main/assets/buymeacoffee.png?raw=true" alt="Buy Me a Coffee" width="150" />
-</a>
-
-</div>
+Bug reports and ideas are welcome in [Issues](https://github.com/sayyidrafidalhadi/meliqo-app/issues). To build Meliqo or send a change, see [CONTRIBUTING.md](CONTRIBUTING.md).
 
----
+## Credits
 
-<div align="center">
+Meliqo doesn't copy artwork, fonts or code from other apps, but many of its ideas and sources come from elsewhere.
 
-<h1>Special Thanks</h1>
+**Ideas**
 
-<h3>Metrolist stands on the shoulders of incredible open-source work.</h3>
+- **Apple Music:** artist pages, starred album tracks, artist name styles, animated covers and Sing's controls. **BitChord**, itself modeled on Apple Music, inspired the player.
+- **Spotify:** Daily Mixes, Release Radar, Smart Shuffle, Blend, Crossfade, DJ-style mixing, share cards, and Listen Together (from Spotify Jam). **Spotify Wrapped** inspired Replay and Rewind.
+- **Spotify Connect** and **Apple's Handoff:** playing on and moving music between devices. Open-source projects such as [pychromecast](https://github.com/home-assistant-libs/pychromecast) and [node-castv2](https://github.com/thibauts/node-castv2) document how Google Cast works.
 
-<h3>Main Inspirations</h3>
+**Sources and code**
 
-<table>
-  <thead>
-    <tr>
-      <th align="center">Project</th>
-      <th align="center">Authors</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td align="center"><strong>InnerTune</strong></td>
-      <td align="center"><a href="https://github.com/z-huang">Zion Huang</a> · <a href="https://github.com/Malopieds">Malopieds</a></td>
-    </tr>
-    <tr>
-      <td align="center"><strong>OuterTune</strong></td>
-      <td align="center"><a href="https://github.com/DD3Boh">Davide Garberi</a> · <a href="https://github.com/mikooomich">Michael Zh</a></td>
-    </tr>
-  </tbody>
-</table>
+- **Music and song info:** YouTube Music. Genres from Apple's iTunes Search API and Deezer. Release dates from Deezer.
+- **Lyrics:** [Better Lyrics](https://betterlyrics.org), NetEase, KuGou, LyricsPlus, Bini, [LRCLIB](https://lrclib.net), Unison, Genius and YouTube Music. Lyrics belong to their rights holders.
+- **Animated covers:** Apple Music, Tidal and the ViVi Music canvas list.
+- **Playlist import:** handed off to [TuneMyMusic](https://www.tunemymusic.com), a separate service. Meliqo shares nothing with it.
+- **Signed-in playback:** [yt-dlp's EJS solver](https://github.com/yt-dlp/ejs) (Unlicense), with [meriyah](https://github.com/meriyah/meriyah) and [astring](https://github.com/davidbonnet/astring).
+- **Song recognition:** Shazam's service, with the fingerprint code ported from [SongRec](https://github.com/marin-m/SongRec) (GPL-3.0).
+- **Sing:** Deezer's [Spleeter](https://github.com/deezer/spleeter) model (MIT), converted by [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx), on [ONNX Runtime](https://github.com/microsoft/onnxruntime).
+- **Headphone correction:** [AutoEq](https://github.com/jaakkopasanen/AutoEq) (MIT).
+- **Fonts:** Outfit, Manrope, Plus Jakarta Sans, Urbanist, Nunito, Fraunces, Geist Mono, Atkinson Hyperlegible Next and OpenDyslexic, all under the SIL Open Font License.
+- **Libraries:** [NewPipe Extractor](https://github.com/TeamNewPipe/NewPipeExtractor), [Haze](https://github.com/chrisbanes/haze), [Coil](https://coil-kt.github.io/coil/), Media3 ExoPlayer and more. The app lists them all with their licenses in Settings → Backup & about → Open-source licenses.
+- **The film's music:** "Minimal Tech" by PaulYudin (Pixabay).
 
-<h3>Libraries & Integrations</h3>
+All trademarks belong to their owners.
 
-<table>
-  <thead>
-    <tr>
-      <th align="center">Project</th>
-      <th align="center">Contribution</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td align="center"><a href="https://better-lyrics.boidu.dev"><strong>Better Lyrics</strong></a></td>
-      <td>Time-synced lyrics with word-by-word highlighting & YouTube Music integration</td>
-    </tr>
-    <tr>
-      <td align="center"><a href="https://github.com/MetrolistGroup/metroserver"><strong>metroserver</strong></a></td>
-      <td>Listen-together real-time backend</td>
-    </tr>
-    <tr>
-      <td align="center"><a href="https://github.com/aleksey-saenko/MusicRecognizer"><strong>MusicRecognizer</strong></a></td>
-      <td>Music recognition feature & Shazam API integration</td>
-    </tr>
-    <tr>
-      <td align="center"><a href="https://github.com/ZemerTeam/zemer-cipher"><strong>zemer-cipher</strong></a></td>
-      <td>YouTube cipher deobfuscation and PoToken generation</td>
-    </tr>
-    <tr>
-      <td align="center"><a href="https://www.blacksmith.sh"><strong>Blacksmith</strong></a></td>
-      <td>High-performance GitHub Actions runners powering our CI</td>
-    </tr>
-  </tbody>
-</table>
+## License
 
-<br/>
+Copyright (C) 2026 Sayyid Rafid Al Hadi
 
-<a href="https://www.blacksmith.sh">
-  <img src="https://github.com/MetrolistGroup/Metrolist/blob/main/assets/blacksmith-powered.png" alt="CI powered by Blacksmith" width="280" />
-</a>
+Meliqo is free software: you can redistribute it and/or modify it under the terms of the [GNU General Public License](LICENSE) as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version. It is distributed in the hope that it will be useful, but without any warranty; see the license for details.
 
-<h3>We also thank the entire open-source community! For every library, tool, and API that powers this project.</h3>
-
-</div>
-
----
-
-<div align="center">
-
-<h1>Contributors</h1>
-
-<h3>This project wouldn't exist without these amazing people!</h3>
-
-<a href="https://github.com/MetrolistGroup/Metrolist/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=MetrolistGroup/Metrolist" alt="Contributors" />
-</a>
-
-</div>
-
----
-
-<div align="center">
-
-<h1>Disclaimer</h1>
-
-This project is **not affiliated with, funded, authorized, endorsed by, or in any way associated** with YouTube, Google LLC, Metrolist Group LLC, or any of their affiliates and subsidiaries.
-
-All trademarks, service marks, and intellectual property rights referenced in this project belong to their respective owners.
-
-</div>
-
----
-
-<div align="center">
-
-<br/>
-
-**Made with ❤️ by [Mo Agamy](https://github.com/mostafaalagamy)**
-
-**This project stands with Palestine 🇵🇸**
-
-</div>
+The license covers Meliqo's own code. The libraries it's built with keep their own licenses. Music, artwork, lyrics and the YouTube and YouTube Music names belong to their respective owners, and Meliqo is not affiliated with Google or YouTube.

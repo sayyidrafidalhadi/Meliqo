@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The Meliqo wordmark: white "Meliqo" in its rounded letterforms (the q carries its tail below the line), drawn as
+     thick strokes on a transparent ground so callers put it on black. 400x120 units; the letters span roughly
+     x 14-386, y 6-86 (the q's tail reaches y ~112). The launcher/notification icons reuse these same paths,
+     scaled into their own grids (ic_launcher_foreground, ic_notification). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="400dp"
+    android:height="120dp"
+    android:viewportWidth="400"
+    android:viewportHeight="120">
+    <!-- M: two rounded arches in one stroke, stems ending flat on the baseline. -->
+    <path
+        android:pathData="M20,86 V40 C20,22 30,12 46,12 C62,12 70,22 70,40 V54 C70,68 76,78 86,78 C96,78 102,68 102,54 V40 C102,22 110,12 126,12 C142,12 150,22 150,40 V86"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="12"
+        android:strokeLineCap="butt"
+        android:strokeLineJoin="round" />
+    <!-- e: a round bowl crossed by its bar. -->
+    <path
+        android:pathData="M213,64 C209,75 199,80 188,80 C174,80 162,71 162,58 C162,45 174,36 188,36 C202,36 213,44 213,52"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="12"
+        android:strokeLineCap="butt"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M168,58 H210"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="12"
+        android:strokeLineCap="butt" />
+    <!-- l and i: plain stems, the i dotted. -->
+    <path
+        android:pathData="M234,12 V86"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="12"
+        android:strokeLineCap="butt" />
+    <path
+        android:pathData="M256,46 V86"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="12"
+        android:strokeLineCap="butt" />
+    <path
+        android:pathData="M256,16 m-7,0 a7,7 0 1,0 14,0 a7,7 0 1,0 -14,0"
+        android:fillColor="#FFFFFFFF" />
+    <!-- q: a bowl with its tail running down past the baseline; then o. -->
+    <path
+        android:pathData="M316,58 C316,71 305,80 292,80 C279,80 268,71 268,58 C268,45 279,36 292,36 C305,36 316,45 316,58 Z"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="12"
+        android:strokeLineCap="butt"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M305,80 L334,108"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="12"
+        android:strokeLineCap="butt" />
+    <path
+        android:pathData="M380,58 C380,71 369,80 356,80 C343,80 332,71 332,58 C332,45 343,36 356,36 C369,36 380,45 380,58 Z"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="12"
+        android:strokeLineCap="butt"
+        android:strokeLineJoin="round" />
+</vector>
