@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- The Meliqo wordmark: white "Meliqo" in its rounded letterforms (the q carries its tail below the line), drawn as
      thick strokes on a transparent ground so callers put it on black. 400x120 units; the letters span roughly
-     x 14-386, y 6-86 (the q's tail reaches y ~112). The launcher/notification icons reuse these same paths,
-     scaled into their own grids (ic_launcher_foreground, ic_notification). -->
+     x 14-386, y 6-86 (the q's tail reaches y ~112). The notification icon reuses these same paths, scaled into
+     its own grid (ic_notification); the launcher icon is the 'm' glyph from docs/screenshots/icon.png. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="400dp"
     android:height="120dp"

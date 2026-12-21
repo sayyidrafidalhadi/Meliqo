@@ -533,7 +533,7 @@ fun HomeScreen(bottomPadding: androidx.compose.ui.unit.Dp) {
                                     contentPadding = PaddingValues(horizontal = 16.dp),
                                     horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(10.dp),
                                 ) {
-                                    items(m) { mood -> MoodTile(mood, Modifier.width(150.dp).height(68.dp)) { openItem(mood) } }
+                                    items(m, key = { it.id }) { mood -> MoodTile(mood, Modifier.width(150.dp).height(68.dp)) { openItem(mood) } }
                                 }
                             }
                         }
@@ -830,9 +830,10 @@ private fun ContextLine() {
 internal fun UpdateBanner(inSettings: Boolean = false) {
     val c = LocalContainer.current
     val update by c.updates.available.collectAsState()
+    val beta by c.updates.betaAvailable.collectAsState()
     val progress by c.updates.progress.collectAsState()
     LaunchedEffect(Unit) { c.updates.check() }
-    val u = update ?: return
+    val u = update ?: beta ?: return
     val uri = androidx.compose.ui.platform.LocalUriHandler.current
     // Back from "Install unknown apps": carry on straight away if it was allowed.
     val allow = androidx.activity.compose.rememberLauncherForActivityResult(androidx.activity.result.contract.ActivityResultContracts.StartActivityForResult()) {
@@ -880,7 +881,7 @@ internal fun UpdateBanner(inSettings: Boolean = false) {
                 Text(title, style = MaterialTheme.typography.titleSmall, color = ink)
                 Text(detail, style = MaterialTheme.typography.bodySmall, color = ink.copy(alpha = 0.8f))
             }
-            if (!busy && !inSettings) IconButton(onClick = { c.updates.dismiss() }) { Icon(MeliqoIcons.Close, tr(R.string.dismiss), tint = ink) }
+            if (!busy && !inSettings) IconButton(onClick = { if (update != null) c.updates.dismiss() else c.updates.dismissBeta() }) { Icon(MeliqoIcons.Close, tr(R.string.dismiss), tint = ink) }
         }
         (progress as? com.qorvode.meliqo.data.UpdateProgress.Downloading)?.let { p ->
             com.qorvode.meliqo.ui.components.MeliqoProgressBar(p.fraction?.let { f -> { f } }, Modifier.padding(start = 16.dp, end = 16.dp, bottom = 12.dp))
@@ -1017,7 +1018,7 @@ internal fun SongSection(
             GridCells.Fixed(if (songs.size > 2) 2 else 1), Modifier.height(if (songs.size > 2) 2 * 212.dp else 212.dp),
             contentPadding = PaddingValues(horizontal = 12.dp),
         ) {
-            items(songs.size) { i -> ItemCard(SongItem(songs[i]), (if (i == 0) firstAnchor?.mark else null) ?: Modifier, width = 140.dp) { start(i) } }
+            items(songs.size, key = { songs[it].id }) { i -> ItemCard(SongItem(songs[i]), (if (i == 0) firstAnchor?.mark else null) ?: Modifier, width = 140.dp) { start(i) } }
         }
         SectionStyle.LIST -> {
             val grid = androidx.compose.foundation.lazy.grid.rememberLazyGridState()
@@ -1034,7 +1035,7 @@ internal fun SongSection(
                 contentPadding = PaddingValues(horizontal = 4.dp),
                 flingBehavior = if (snap) snapping else androidx.compose.foundation.gestures.ScrollableDefaults.flingBehavior(),
             ) {
-                items(songs.size) { i ->
+                items(songs.size, key = { songs[it].id }) { i ->
                     // The song playing is marked, as in a playlist (#242: Quick picks never showed it).
                     Box(Modifier.width(330.dp).then((if (i == 0) firstAnchor?.mark else null) ?: Modifier)) { SongRow(songs[i], playing = current?.id == songs[i].id) { start(i) } }
                 }

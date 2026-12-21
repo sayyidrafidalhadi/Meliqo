@@ -37,6 +37,13 @@ import com.qorvode.meliqo.ui.components.LocalFrosted
 import com.qorvode.meliqo.ui.components.LocalPageBackdrop
 import com.qorvode.meliqo.ui.components.PageBackdrop
 import androidx.compose.ui.draw.blur
+import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
+import androidx.compose.ui.input.nestedscroll.NestedScrollSource
+import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.runtime.rememberCoroutineScope
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -314,19 +321,38 @@ fun ScreenBackdrop(screen: BackdropScreen, content: @Composable BoxScope.() -> U
     // Performance mode holds every moving background still: an animated full-screen gradient is the priciest
     // thing on a slow phone, and it buys nothing while scrolling or reading.
     val motion = s.backdropMotion && !s.reduceMotion && !s.performanceMode
+    // A moving backdrop redraws full-screen gradients on every frame; while the page itself scrolls
+    // that lands on the same frames the list needs. Hold it still mid-scroll (and briefly after),
+    // then let it carry on from the same place (drift keeps its place when paused).
+    var scrolling by remember { mutableStateOf(false) }
+    val scrollScope = rememberCoroutineScope()
+    val scrollConn = remember {
+        object : NestedScrollConnection {
+            var stop: Job? = null
+            override fun onPreScroll(available: Offset, source: NestedScrollSource): Offset {
+                if (available.x != 0f || available.y != 0f) {
+                    scrolling = true
+                    stop?.cancel()
+                    stop = scrollScope.launch { delay(160); scrolling = false }
+                }
+                return Offset.Zero
+            }
+        }
+    }
+    val movingBackdrop = motion && !scrolling
     val frosted = ambientFrostShown(s, LocalIsDark.current)
     val density = LocalDensity.current
     var height by remember { mutableStateOf(0.dp) }
     val draw: @Composable (Modifier) -> Unit = { m ->
         when {
             solid != null -> Box(m.fillMaxSize().drawBehind { drawSolid(solid) })
-            style != Backdrop.DEFAULT -> BackdropLayer(style, photo, s.backdropDim, motion, m)
+            style != Backdrop.DEFAULT -> BackdropLayer(style, photo, s.backdropDim, movingBackdrop, m)
             frosted -> AmbientFrost(m)
             else -> Box(m.fillMaxSize().background(MaterialTheme.colorScheme.background))
         }
     }
-    val page = remember(style, photo, frosted, height, s.backdropDim, motion) { PageBackdrop(height, draw) }
-    Box(Modifier.fillMaxSize().onSizeChanged { height = with(density) { it.height.toDp() } }) {
+    val page = remember(style, photo, frosted, height, s.backdropDim, movingBackdrop) { PageBackdrop(height, draw) }
+    Box(Modifier.fillMaxSize().onSizeChanged { height = with(density) { it.height.toDp() } }.nestedScroll(scrollConn)) {
         // The frost only changes with the song, so it's kept as a picture in a layer: drawn afresh, its gradients and grain
         // over the whole screen cost a Galaxy A16's GPU about 15 ms of every frame, even a blinking cursor's (#355).
         if (style != Backdrop.DEFAULT) draw(Modifier.fillMaxSize())
@@ -368,9 +394,9 @@ fun BackdropLayer(style: Backdrop, photo: String?, dim: Float, motion: Boolean, 
                 val s = LocalAppSettings.current
                 val url = hiRes(song?.thumbnail, 300)
                 val fadeMs = nowPlayingFadeMs(s)
-                // A 70 dp render-effect blur over a full-screen picture, redrawn through every fade, is GPU-heavy:
-                // Performance mode (and reduced motion) draws the cover plain, dimmed only.
-                val blurred = if (s.performanceMode || s.reduceMotion) Modifier else Modifier.blur(70.dp)
+                // A render-effect blur over a full-screen picture, redrawn through every fade, is GPU-heavy:
+                // 36 dp still melts the cover into the wash. Performance mode (and reduced motion) draws it plain.
+                val blurred = if (s.performanceMode || s.reduceMotion) Modifier else Modifier.blur(36.dp)
                 if (fadeMs == null) AsyncImage(
                     url, null, contentScale = ContentScale.Crop,
                     modifier = Modifier.fillMaxSize().then(blurred).graphicsLayer { alpha = if (black) 0.5f else 0.85f },
@@ -471,7 +497,8 @@ internal fun drift(motion: Boolean, periodMs: Int, rest: Float): androidx.compos
     val moved = remember { doubleArrayOf(0.0) }
     val hidden = com.qorvode.meliqo.ui.components.LocalHiddenByPlayer.current()
     androidx.compose.runtime.LaunchedEffect(motion, periodMs, hidden) {
-        if (!motion) { t.floatValue = rest; return@LaunchedEffect }
+        // Paused (or held while scrolling): keep the place it reached instead of snapping back to [rest].
+        if (!motion) return@LaunchedEffect
         if (hidden) return@LaunchedEffect
         // As Compose's own animations: with Android's animations turned off they sit at their end.
         val scale = coroutineContext[androidx.compose.ui.MotionDurationScale]?.scaleFactor ?: 1f

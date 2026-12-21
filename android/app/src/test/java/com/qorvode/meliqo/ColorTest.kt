@@ -6,7 +6,6 @@ import com.qorvode.meliqo.ui.theme.ColorMath
 import com.qorvode.meliqo.ui.theme.SpectrumPresets
 import com.qorvode.meliqo.ui.theme.contrastRatio
 import com.qorvode.meliqo.ui.theme.schemeFromSeed
-import com.qorvode.meliqo.ui.theme.withSurfaces
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertSame
@@ -111,19 +110,4 @@ class ColorTest {
         assertTrue(contrastRatio(high.primary, high.background) >= 7.49f)
     }
 
-    @Test
-    fun backgroundTint() {
-        val base = schemeFromSeed(Color(0xFF3A86FF), dark = true, pureBlack = false)
-        val neutral = withSurfaces(base, 0f, 0f, dark = true, pureBlack = false)
-        val bg = ColorMath.toHsl(neutral.background.toArgb())
-        assertTrue("neutral has no color", bg[1] < 0.02f)
-        val strong = withSurfaces(base, 140f, 3f, dark = true, pureBlack = false)
-        val sb = ColorMath.toHsl(strong.surfaceContainer.toArgb())
-        assertTrue("strong tint is green-ish: ${sb[0]}", abs(sb[0] - 140f) < 12f && sb[1] > 0.2f)
-        // The accent and secondary text still read on the tinted page.
-        assertTrue(contrastRatio(strong.onSurfaceVariant, strong.background) >= 4.49f)
-        assertTrue(contrastRatio(strong.primary, strong.background) >= 4.49f)
-        // Pure black stays black.
-        assertEquals(Color.Black, withSurfaces(base, 140f, 3f, dark = true, pureBlack = true).background)
-    }
 }

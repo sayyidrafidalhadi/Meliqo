@@ -2,40 +2,40 @@ import { motion } from 'framer-motion';
 
 const categories = [
   {
-    icon: 'graphic_eq',
-    title: 'Music',
-    sub: 'Curated · 8,000+ albums',
-    body: 'Full-album listening at up to 256 kbps Opus, verified from clean sources. Licensed lossless masters are next on our roadmap.',
+    icon: 'palette',
+    title: 'Make it yours',
+    sub: 'Looks · Shareable',
+    body: 'Colors, fonts, icons, backgrounds, and layouts for the player and lyrics. Save them as a Look, share it, or try one from the community.',
   },
   {
-    icon: 'mic',
-    title: 'Vocal & Acapella',
-    sub: 'Voice-first · 4,200+ tracks',
-    body: 'Modern and classic vocal performances from around the world. Acapella, choral, beatbox, and spoken word — pure voice.',
+    icon: 'lock',
+    title: 'Lock screen player',
+    sub: 'Optional · On-device',
+    body: 'Turn it on to see the cover, controls and lyrics on your lock screen. Meliqo only uses the permission to bring its player up there — never over other apps.',
   },
   {
-    icon: 'podcasts',
-    title: 'Podcasts',
-    sub: 'Talks · 320 shows',
-    body: 'Curated podcasts, interviews, and weekly commentary across music, culture, and ideas. Download for the commute.',
+    icon: 'videocam',
+    title: 'Music videos',
+    sub: 'One tap · In sync',
+    body: 'Switch any song to its official video with the lyrics still in sync — and download the video from the same playing menu.',
   },
   {
-    icon: 'auto_awesome',
-    title: 'Soundscapes',
-    sub: 'Ambient · 180 scenes',
-    body: 'Rain on a Tokyo street at dawn. Waves on a rocky shore. A quiet library at midnight. Audio for presence and peace.',
+    icon: 'directions_car',
+    title: 'Android Auto',
+    sub: 'Passengers & parked',
+    body: 'Your library, your mixes, and lyrics on the car screen. Car lyrics are for passengers and for use while parked only.',
   },
   {
-    icon: 'family_restroom',
-    title: 'Kids',
-    sub: 'Safe · 600+ tracks',
-    body: 'Songs, stories, and audiobooks for young listeners. Ad-free, curated, built for growing minds.',
+    icon: 'history',
+    title: 'Bring your history',
+    sub: 'Spotify · YouTube Music · Last.fm',
+    body: 'Bring in your plays and playlists from Spotify\u2019s data download, YouTube Music or Last.fm. They stay on your phone.',
   },
   {
-    icon: 'library_music',
-    title: 'Audiobooks',
-    sub: 'Spoken word · 900+ titles',
-    body: 'Fiction, non-fiction, and dramatised readings — narrated at research-grade audio quality.',
+    icon: 'language',
+    title: 'In your language',
+    sub: '31 languages',
+    body: 'Meliqo comes in 31 languages, translated by AI (Claude) — corrections are welcome. Performance mode keeps it light on slower phones.',
   },
 ];
 
@@ -50,15 +50,15 @@ export default function ContentCategories() {
           transition={{ duration: 0.4 }}
           className="mb-12 md:mb-16"
         >
-          <p className="section-label mb-4">The library</p>
+          <p className="section-label mb-4">And more</p>
           <div className="md:flex md:items-end md:justify-between gap-10">
             <h2 className="heading-lg max-w-[480px] mb-4 md:mb-0">
-              Six worlds.{' '}
-              <span className="text-on-surface-variant font-light italic">One library.</span>
+              And more,{' '}
+              <span className="text-on-surface-variant font-light italic">built in.</span>
             </h2>
             <p className="body-lg max-w-md">
-              From full albums to a deep-focus ambient track — Meliqo holds the full
-              spectrum of high-fidelity audio.
+              From a player that fits your look to your car, your TV and your lock screen —
+              included from day one, not locked behind a tier.
             </p>
           </div>
         </motion.div>

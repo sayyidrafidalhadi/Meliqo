@@ -86,6 +86,7 @@ fun BackupAboutPage(bottomPadding: Dp, find: String? = null, showBack: Boolean =
     BackupAboutContent(
         bottomPadding, find, showBack, onSearch,
         checkNow = { c.updates.checkNow() },
+        checkBetaNow = { c.updates.checkBetaNow() },
         shareDiagnostics = {
             scope.launch {
                 val file = withContext(Dispatchers.IO) {
@@ -139,9 +140,10 @@ internal fun updateCheckValue(check: UpdateCheck?, offered: String?): String = w
 }
 
 /**
- * The page itself. [checkNow] asks GitHub for the latest release (the newer version, null when Meliqo is current, or it
- * throws); [shareDiagnostics] exports the log and opens the share sheet. Both are the page's only ways out of the
- * phone, handed in so that tests draw the page without either.
+ * The page itself. [checkNow] asks GitHub for the latest stable release and [checkBetaNow] for the newest
+ * pre-release (each: the newer version, null when Meliqo is current, or it throws); [shareDiagnostics] exports
+ * the log and opens the share sheet. All are the page's only ways out of the phone, handed in so that tests
+ * draw the page without any of them.
  */
 @Composable
 internal fun BackupAboutContent(
@@ -153,6 +155,8 @@ internal fun BackupAboutContent(
     shareDiagnostics: () -> Unit,
     /** The checks "Is playback working?" runs: the real ones unless a test hands in its own. */
     selfTestChecks: (() -> List<SelfTestCheck>)? = null,
+    /** As [checkNow], for the newest pre-release; only ever taken when the listener taps for betas. */
+    checkBetaNow: suspend () -> String? = { null },
 ) {
     val c = LocalContainer.current
     val s = LocalAppSettings.current
@@ -164,10 +168,13 @@ internal fun BackupAboutContent(
     // The flows keep their dialogs here, not in a row: a row scrolled away would take its dialog with it.
     val backup = rememberBackupFlow()
     val restore = rememberRestoreFlow()
-    // Meliqo also checks on its own (at most hourly), as Home does; pre-releases are never offered (UpdateChecker).
+    // Meliqo also checks on its own (at most hourly), as Home does; that check only ever offers stable
+    // releases. A beta is offered only once the listener asks for one below (UpdateChecker).
     val offered by c.updates.available.collectAsState()
+    val betaOffered by c.updates.betaAvailable.collectAsState()
     LaunchedEffect(Unit) { c.updates.check() }
     var check by remember { mutableStateOf<UpdateCheck?>(null) }
+    var betaCheck by remember { mutableStateOf<UpdateCheck?>(null) }
     // A crash kept on the phone (CrashLog): there to share whether or not diagnostics are on.
     var crashAt by remember { mutableStateOf(CrashLog.lastAt(context)) }
     // "Is playback working?": its sheet lives here, not in its row, as the backup's dialogs do.
@@ -203,9 +210,18 @@ internal fun BackupAboutContent(
                     check = runCatching { checkNow() }.fold({ v -> if (v != null) UpdateCheck.Newer(v) else UpdateCheck.Current }, { UpdateCheck.Unreachable })
                 }
             }
+            LinkRow(
+                tr(R.string.check_for_beta_updates), value = updateCheckValue(betaCheck, betaOffered?.version),
+                info = tr(R.string.beta_check_info), enabled = betaCheck != UpdateCheck.Asking, action = true,
+            ) {
+                scope.launch {
+                    betaCheck = UpdateCheck.Asking
+                    betaCheck = runCatching { checkBetaNow() }.fold({ v -> if (v != null) UpdateCheck.Newer(v) else UpdateCheck.Current }, { UpdateCheck.Unreachable })
+                }
+            }
         }
         // The update itself, installed from here (#201): the same card as Home's, which needs Home to be a tab.
-        if (offered != null) item(BACKUP_ABOUT_UPDATE) {
+        if (offered != null || betaOffered != null) item(BACKUP_ABOUT_UPDATE) {
             // The card brings its own 16 dp gutters; the page already has them.
             Box(
                 Modifier.testTag(BACKUP_ABOUT_UPDATE).layout { measurable, constraints ->
@@ -322,6 +338,7 @@ val backupAboutIndex: List<SettingEntry> by lazy {
         SettingEntry(page, backup, tr(R.string.back_up), tr(R.string.backup_export_save_move_new_phone)),
         SettingEntry(page, backup, tr(R.string.restore_from_a_backup), tr(R.string.import_move_new_phone)),
         SettingEntry(page, updates, tr(R.string.check_for_updates), tr(R.string.update_new_version)),
+        SettingEntry(page, updates, tr(R.string.check_for_beta_updates), tr(R.string.update_new_version)),
         SettingEntry(page, about, tr(R.string.support_meliqo), SupportAsks.UPI_ID + " upi " + tr(R.string.support_meliqo_keywords)),
         SettingEntry(page, about, tr(R.string.i_ve_supported_meliqo), tr(R.string.i_ve_supported_meliqo_keywords)),
         SettingEntry(page, about, tr(R.string.developer), DEVELOPER_NAME + " " + COMPANY_NAME + " " + INSTAGRAM + " " + LINKEDIN),

@@ -1,24 +1,24 @@
-import { motion } from 'framer-motion';
+﻿import { motion } from 'framer-motion';
 
 const steps = [
   {
     n: '01',
-    title: 'Create your account',
-    body: 'Sign up in seconds with email or your favourite social account. No credit card, no commitment — just pure audio from the first tap.',
+    title: 'Download the APK',
+    body: 'Get the v1.0.0-rc APK on your phone — Android 8.0 or newer. On a TV, type code 8986606 into the Downloader app. (Official release: Jan 1, 2027 on Android.)',
     width: 'md:w-[30%]',
     offset: 'md:mt-8',
   },
   {
     n: '02',
-    title: 'Tell us what moves you',
-    body: 'Choose the genres, artists, and soundscapes that resonate. Our engine builds a stream as unique as your taste.',
+    title: 'Open it, allow installs',
+    body: 'Android will ask you to allow installs from your browser or file manager. That is the only setup step.',
     width: 'md:w-[38%]',
     offset: '',
   },
   {
     n: '03',
-    title: 'Press play, disappear',
-    body: 'Stream instantly in high-quality audio or download for offline. Your library, your playlists, your progress — synced across every device you own.',
+    title: 'Sign in — or skip it',
+    body: 'Sign in with your YouTube Music account to sync your library, or skip and use everything on-device. No account needed.',
     width: 'md:w-[28%]',
     offset: 'md:mt-16',
   },
@@ -37,8 +37,8 @@ export default function HowItWorks() {
         >
           <p className="section-label mb-4">How it works</p>
           <h2 className="heading-lg max-w-[500px]">
-            Three movements.{' '}
-            <span className="text-on-surface-variant font-light italic">One destination.</span>
+            On your phone in{' '}
+            <span className="text-on-surface-variant font-light italic">under a minute.</span>
           </h2>
         </motion.div>
 

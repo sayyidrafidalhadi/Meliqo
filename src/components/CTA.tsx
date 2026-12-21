@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion';
+﻿import { motion } from 'framer-motion';
 
 export default function CTA() {
   return (
@@ -27,7 +27,7 @@ export default function CTA() {
           transition={{ duration: 0.35 }}
           className="section-label mb-6 inline-block"
         >
-          Coming soon
+          v1.0.0-rc — out now · Official Jan 1, 2027
         </motion.span>
         <motion.h2
           initial={{ opacity: 0, y: 24 }}
@@ -36,9 +36,9 @@ export default function CTA() {
           transition={{ duration: 0.45 }}
           className="heading-xl mb-5"
         >
-          Ready to vanish
+          Your music,
           <br />
-          into the sound?
+          refracted.
         </motion.h2>
         <motion.p
           initial={{ opacity: 0, y: 16 }}
@@ -47,7 +47,9 @@ export default function CTA() {
           transition={{ duration: 0.4, delay: 0.06 }}
           className="body-lg mb-10 max-w-lg mx-auto"
         >
-          No credit card. No commitment. Pure sound in under a minute.
+          Free for Android phones and TVs. No ads, no tracking, no account needed —
+          installed in under a minute. Official release Jan 1, 2027 on Android;
+          Feb 1, 2027 on Mac, Windows &amp; Linux.
         </motion.p>
         <motion.div
           initial={{ opacity: 0, y: 16 }}
@@ -56,10 +58,10 @@ export default function CTA() {
           transition={{ duration: 0.4, delay: 0.1 }}
         >
           <a
-            href="mailto:meliqo.app@gmail.com?subject=Join%20waitlist"
+            href="https://github.com/sayyidrafidalhadi/Meliqo/releases/download/v1.0.0-rc/meliqo-1.0.0-rc-universal.apk"
             className="inline-flex items-center gap-2 bg-white text-black font-semibold px-8 py-4 text-xs uppercase tracking-widest hover:opacity-90 transition-opacity"
           >
-            Join the waitlist
+            Download the RC APK
             <span className="material-symbols-outlined text-base">arrow_forward</span>
           </a>
         </motion.div>

@@ -365,7 +365,7 @@ class AppContainer(val app: Application) {
     val translator = com.qorvode.meliqo.data.lyrics.LyricsTranslator(http, File(app.filesDir, "translations"))
     /** Artist pages' Wikipedia bios (1.8.2), kept with the artist pages. Asks nothing unless that switch is on. */
     val artistBios by lazy {
-        val wikipedia = com.qorvode.meliqo.data.WikipediaBios(http, "Meliqo/${BuildConfig.VERSION_NAME} (https://github.com/sayyidrafidalhadi/meliqo-app)")
+        val wikipedia = com.qorvode.meliqo.data.WikipediaBios(http, "Meliqo/${BuildConfig.VERSION_NAME} (https://github.com/sayyidrafidalhadi/Meliqo)")
         com.qorvode.meliqo.data.ArtistBios(File(app.filesDir, "offline/bios"), wikipedia::find)
     }
     val network = com.qorvode.meliqo.data.NetworkState(app)

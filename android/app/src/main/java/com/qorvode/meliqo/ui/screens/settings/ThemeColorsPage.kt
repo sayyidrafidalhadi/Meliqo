@@ -131,37 +131,11 @@ fun glassAlsoToStored(on: Set<GlassAlso>): Pair<Boolean, Boolean> = (GlassAlso.M
 
 // ---------------------------------------------------------------------------- Words
 
-/** The light preset that is the White light ([LightStyle.WHITE]) rather than a split-light preset. */
-internal const val THEME_WHITE_LIGHT = "WHITE"
-private const val OWN_LIGHT = "CUSTOM"
-
-private fun sourceLabel(v: ColorSource) = when (v) {
-    ColorSource.ARTWORK -> tr(R.string.song_s_cover); ColorSource.DYNAMIC -> tr(R.string.wallpaper); ColorSource.CUSTOM -> tr(R.string.your_pick)
-}
-
-private fun tintLabel(v: SurfaceTint) = when (v) {
-    SurfaceTint.AUTO -> tr(R.string.automatic_2); SurfaceTint.NEUTRAL -> tr(R.string.plain)
-    SurfaceTint.ACCENT -> tr(R.string.accent_tint); SurfaceTint.CUSTOM -> tr(R.string.your_color)
-}
-
-private fun exactLabel(exact: Boolean) = if (exact) tr(R.string.exactly_as_picked) else tr(R.string.softened)
-private fun bandsLabel(bands: Boolean) = if (bands) tr(R.string.bands) else tr(R.string.smooth)
-private fun pageColorsLabel(picture: Boolean) = if (picture) tr(R.string.picture_s_color) else tr(R.string.your_accent)
 private fun onOff(on: Boolean) = if (on) tr(R.string.tl_on) else tr(R.string.off)
 /** Blur and Frost run 30-200% / 0-200% around 100%, which is how the glass is designed: that point says so in words. */
 private fun designedOr(percent: String) = if (percent == "100%") tr(R.string.as_designed) else percent
 private fun glassPercent(v: Float) = designedOr("${(glassSnap(v) * 100).roundToInt()}%")
 private fun glassSliderText(v: Float) = designedOr(percent(v))
-
-private fun strengthText(v: Float) =
-    worded(when { v < 0.6f -> tr(R.string.faint); v < 1.4f -> tr(R.string.gentle); v < 2.2f -> tr(R.string.strong); else -> tr(R.string.very_strong) }, v)
-
-/** The light's name as its row says it (White shows as Black on light pages). */
-private fun lightLabel(key: String, dark: Boolean) = if (key == THEME_WHITE_LIGHT) whiteName(dark) else SpectrumPresets.label(key)
-
-private fun lightKey(s: AppSettings) = if (s.lightStyle == LightStyle.WHITE) THEME_WHITE_LIGHT else s.spectrumPreset
-
-private fun lightAccentText(s: AppSettings) = if (s.accentLight == 0) tr(R.string.same_as_your_accent) else ColorMath.toHex(s.accentLight)
 
 /** Screen backgrounds' state: the designs picked and on how many screens, with what that screen's own settings are set to. */
 private fun backgroundsText(s: AppSettings): String {

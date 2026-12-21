@@ -1,6 +1,5 @@
 package com.qorvode.meliqo.ui.theme
 
-import android.os.Build
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.isSystemInDarkTheme
@@ -9,8 +8,6 @@ import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Typography
 import androidx.compose.material3.darkColorScheme
-import androidx.compose.material3.dynamicDarkColorScheme
-import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -19,7 +16,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
@@ -30,7 +26,6 @@ import androidx.compose.ui.unit.sp
 import androidx.core.graphics.ColorUtils
 import com.qorvode.meliqo.AppContainer
 import com.qorvode.meliqo.data.prefs.AppSettings
-import com.qorvode.meliqo.data.prefs.ColorSource
 import com.qorvode.meliqo.data.prefs.ThemeMode
 
 val LocalAppSettings = staticCompositionLocalOf { AppSettings() }
@@ -126,60 +121,6 @@ fun schemeFromSeed(seed: Color, dark: Boolean, pureBlack: Boolean, exact: Boolea
 /** White or near-black, whichever reads better on [c]. */
 private fun inkOn(c: Color): Color =
     if (contrastRatio(Color.White, c) >= contrastRatio(Color(0xFF111114), c)) Color.White else Color(0xFF111114)
-
-/**
- * [scheme] with its page colors (background, surfaces, outlines, ink) rebuilt around hue [h] at [k] times Meliqo's usual
- * tint (0 = neutral grey, 1 = the hint Spectrum always had, 3 = strong), keeping its accent colors. Appearance →
- * Color → Background (1.7.2).
- */
-fun withSurfaces(scheme: ColorScheme, h: Float, k: Float, dark: Boolean, pureBlack: Boolean, minRatio: Float = 4.5f): ColorScheme {
-    val n = 0.10f * k
-    // Text keeps at most the hint Meliqo always had, however strong the page tint: tinted harder, secondary text read
-    // as a faded copy of the accent (an album's "Album · 2015", its description, song rows' artists).
-    val ink = n.coerceAtMost(0.10f)
-    val c = if (dark) {
-        val bg = if (pureBlack) Color.Black else hsl(h, n * 1.4f, 0.055f)
-        scheme.copy(
-            background = bg, surface = bg, surfaceDim = bg,
-            onBackground = hsl(h, ink, 0.93f), onSurface = hsl(h, ink, 0.93f),
-            surfaceVariant = hsl(h, n * 1.5f, 0.20f), onSurfaceVariant = hsl(h, ink * 1.2f, 0.74f),
-            inverseSurface = hsl(h, ink, 0.92f), inverseOnSurface = hsl(h, ink, 0.12f),
-            outline = hsl(h, n, 0.45f), outlineVariant = hsl(h, n, 0.26f),
-            surfaceBright = hsl(h, n * 1.4f, if (pureBlack) 0.16f else 0.20f),
-            surfaceContainerLowest = if (pureBlack) Color.Black else hsl(h, n * 1.4f, 0.04f),
-            surfaceContainerLow = hsl(h, n * 1.4f, if (pureBlack) 0.05f else 0.085f),
-            surfaceContainer = hsl(h, n * 1.4f, if (pureBlack) 0.07f else 0.105f),
-            surfaceContainerHigh = hsl(h, n * 1.4f, if (pureBlack) 0.10f else 0.135f),
-            surfaceContainerHighest = hsl(h, n * 1.4f, if (pureBlack) 0.13f else 0.165f),
-        )
-    } else {
-        val bg = hsl(h, 0.30f * k, 0.985f)
-        scheme.copy(
-            background = bg, surface = bg, surfaceBright = bg,
-            onBackground = hsl(h, ink, 0.10f), onSurface = hsl(h, ink, 0.10f),
-            surfaceVariant = hsl(h, 0.18f * k, 0.91f), onSurfaceVariant = hsl(h, ink, 0.34f),
-            inverseSurface = hsl(h, ink, 0.18f), inverseOnSurface = hsl(h, ink, 0.95f),
-            outline = hsl(h, n, 0.52f), outlineVariant = hsl(h, n, 0.82f),
-            surfaceDim = hsl(h, 0.15f * k, 0.88f),
-            surfaceContainerLowest = Color.White, surfaceContainerLow = hsl(h, 0.30f * k, 0.965f),
-            surfaceContainer = hsl(h, 0.28f * k, 0.95f), surfaceContainerHigh = hsl(h, 0.25f * k, 0.93f),
-            surfaceContainerHighest = hsl(h, 0.22f * k, 0.905f),
-        )
-    }
-    return c.copy(
-        primary = readableOn(c.primary, c.background, minRatio),
-        onSurfaceVariant = readableOn(c.onSurfaceVariant, c.background, minRatio),
-    )
-}
-
-/** Appearance → Color → Contrast above Standard: accent and secondary text firmed up against the page. */
-private fun firmed(s: ColorScheme, minRatio: Float): ColorScheme = s.copy(
-    primary = readableOn(s.primary, s.background, minRatio),
-    secondary = readableOn(s.secondary, s.background, minRatio),
-    tertiary = readableOn(s.tertiary, s.background, minRatio),
-    onSurfaceVariant = readableOn(s.onSurfaceVariant, s.background, minRatio),
-    outline = readableOn(s.outline, s.background, 3f),
-)
 
 private fun tonalScheme(seed: Color, dark: Boolean, pureBlack: Boolean): ColorScheme {
     if (isNeutralSeed(seed.toArgb())) return neutralScheme(dark, pureBlack)
@@ -384,27 +325,14 @@ class ThemeColors(
     val line: Color get() = scheme.onBackground.copy(alpha = InkLevels.line[contrast])
 }
 
-/** The color the accent grows from: the cover's, or the one picked (light mode's own, when there is one). */
-fun seedFor(s: AppSettings, dark: Boolean, artworkColor: Color?): Color = when (s.colorSource) {
-    ColorSource.ARTWORK -> artworkColor ?: Color(s.accent)
-    ColorSource.CUSTOM -> Color(if (!dark && s.accentLight != 0) s.accentLight else s.accent)
-    ColorSource.DYNAMIC -> Color(s.accent)
-}
-
-/** The wallpaper's schemes, when the accent follows it (Android 12+); null otherwise. */
-fun dynamicSchemes(s: AppSettings, context: android.content.Context): ((Boolean) -> ColorScheme)? =
-    if (s.colorSource == ColorSource.DYNAMIC && Build.VERSION.SDK_INT >= 31) { d -> if (d) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context) } else null
-
 /**
- * See [ThemeColors]. [seed] is [seedFor] (animated, in the app); [dynamic] is [dynamicSchemes].
+ * See [ThemeColors].
  *
- * The themes are gone, and with them every color choice (accent, its source, the split light, page tints, the
- * wallpaper's colors): two schemes remain, whatever is stored — AMOLED pure black with white ink in dark mode,
- * pure white with black ink in light mode, and the monochrome "white light" (white / black, never greyed accent)
- * for everything the spectrum used to light. The stored color settings are ignored, not deleted, so backups and
- * old prefs still read; [seed] and [dynamic] are accepted and unused.
+ * There are only two themes (the stored color settings are ignored, not deleted, so backups and old
+ * prefs still read): light is a white page with black ink and a black accent; dark is AMOLED pure
+ * black with white ink and a white accent. The split light keeps the stored preset, at standard contrast.
  */
-fun themeColors(s: AppSettings, dark: Boolean, seed: Color, dynamic: ((Boolean) -> ColorScheme)?): ThemeColors {
+fun themeColors(s: AppSettings, dark: Boolean): ThemeColors {
     val light = SpectrumPresets.light(s.spectrumPreset, s.spectrumStops, s.spectrumBands)
     return ThemeColors(neutralScheme(dark, pureBlack = true), null, light, white = true, dark, contrast = 0, s)
 }
@@ -443,16 +371,14 @@ private const val MIN_SWATCH_SHARE = 0.02f
 @Composable
 fun MeliqoTheme(settings: AppSettings, artworkColor: Color?, content: @Composable () -> Unit) {
     val dark = isAppDark(settings)
-    // No color choices any more (see themeColors): the light is always the monochrome white/black, at standard
-    // contrast. Written before anything below reads it, so the first frame is already right.
-    if (!MeliqoTokens.white) MeliqoTokens.white = true
     val coverStops = if (settings.spectrumPreset == SpectrumPresets.COVER) SpectrumPresets.coverStops else null
     val light = remember(settings.spectrumPreset, settings.spectrumStops, settings.spectrumBands, coverStops) {
         SpectrumPresets.light(settings.spectrumPreset, settings.spectrumStops, settings.spectrumBands)
     }
     if (MeliqoTokens.light !== light) MeliqoTokens.light = light
     if (MeliqoTokens.contrast != 0) MeliqoTokens.contrast = 0
-    val colors = remember(settings, dark) { themeColors(settings, dark, Color.White, null) }
+    val colors = remember(settings, dark) { themeColors(settings, dark) }
+    if (MeliqoTokens.white != colors.white) MeliqoTokens.white = colors.white
     val scheme = colors.scheme
     val whiteAccent = colors.whiteAccent
     if (MeliqoTokens.whiteAccent?.now != whiteAccent?.now || (MeliqoTokens.whiteAccent == null) != (whiteAccent == null)) MeliqoTokens.whiteAccent = whiteAccent

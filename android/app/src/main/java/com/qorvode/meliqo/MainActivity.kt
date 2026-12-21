@@ -641,9 +641,9 @@ private fun MeliqoRoot(deepLink: MutableStateFlow<Uri?>) {
                     // The same cross-fade both ways, and for the back gesture too: left to its default,
                     // a predictive back (swipe from the edge) shrinks the page like a card instead.
                     // "Fades between screens" off (#227): pages swap at once, so a tap can't land on the one fading out.
-                    // Performance mode: pages swap at once — a 700 ms crossfade composes and draws two pages (and
-                    // their backdrops) every frame of it.
-                    val fadeMs = if (settings.behavior.screenFades && !settings.performanceMode) 700 else 0
+                    // Performance mode: pages swap at once — a crossfade composes and draws two pages (and
+                    // their backdrops) every frame of it, so it stays short.
+                    val fadeMs = if (settings.behavior.screenFades && !settings.performanceMode) 300 else 0
                     // "Slide between screens" (#208, 1.7.9.2): a new page comes in from the side and Back takes it
                     // away the same way (from the left in right-to-left languages); the page underneath moves a little.
                     val slides = PageSlides(settings.behavior.screenFades && settings.behavior.pageSlide && !settings.performanceMode, androidx.compose.ui.platform.LocalLayoutDirection.current == androidx.compose.ui.unit.LayoutDirection.Rtl)

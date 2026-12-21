@@ -18,6 +18,9 @@ import com.qorvode.meliqo.container
 import com.qorvode.meliqo.data.innertube.InnerTube
 import com.qorvode.meliqo.data.innertube.arr
 import com.qorvode.meliqo.data.innertube.str
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.booleanOrNull
+import kotlinx.serialization.json.jsonPrimitive
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -61,14 +64,18 @@ private class SignatureChanged : Exception()
  * Settings → About), and can update
  * Meliqo in place: the APK is downloaded inside the app and passed to Android's installer, which
  * asks the listener to confirm (Android never lets an app install silently the first time). Only
- * the public release info and file are fetched; nothing about the listener is sent. Pre-releases
- * are never offered, and Android itself refuses an APK that isn't signed like the installed Meliqo.
+ * the public release info and file are fetched; nothing about the listener is sent. The automatic
+ * check only ever offers stable releases; a pre-release is offered only when the listener asks for
+ * betas ([checkBetaNow]). Android itself refuses an APK that isn't signed like the installed Meliqo.
  */
 class UpdateChecker(private val context: Context, private val http: OkHttpClient, private val scope: CoroutineScope) {
     private val prefs = context.getSharedPreferences("updates", Context.MODE_PRIVATE)
     private val _available = MutableStateFlow(saved())
     /** The update to offer, or null when Meliqo is current (or this version was dismissed). */
     val available: StateFlow<AppUpdate?> = _available
+    private val _betaAvailable = MutableStateFlow(savedBeta())
+    /** The beta to offer, once the listener has asked for betas ([checkBetaNow]) and one was found. */
+    val betaAvailable: StateFlow<AppUpdate?> = _betaAvailable
     private val _progress = MutableStateFlow<UpdateProgress>(UpdateProgress.Idle)
     val progress: StateFlow<UpdateProgress> = _progress
     @Volatile private var checking = false
@@ -84,6 +91,12 @@ class UpdateChecker(private val context: Context, private val http: OkHttpClient
         val v = prefs.getString("latest_version", null) ?: return null
         val url = prefs.getString("latest_url", null) ?: return null
         return AppUpdate(v, url).takeIf { isNewer(v, BuildConfig.VERSION_NAME) && v != prefs.getString("dismissed", null) }
+    }
+
+    private fun savedBeta(): AppUpdate? {
+        val v = prefs.getString("beta_version", null) ?: return null
+        val url = prefs.getString("beta_url", null) ?: return null
+        return AppUpdate(v, url).takeIf { isNewerBeta(v, BuildConfig.VERSION_NAME) && v != prefs.getString("beta_dismissed", null) }
     }
 
     /**
@@ -109,6 +122,40 @@ class UpdateChecker(private val context: Context, private val http: OkHttpClient
         _available.value?.version
     }
 
+    /**
+     * Asks GitHub for the newest pre-release right away (the listener tapped "Check for beta updates").
+     * Returns the newer beta, null when there is none newer, or throws when GitHub can't be reached.
+     * Only ever called by hand: the automatic check never offers a pre-release.
+     */
+    suspend fun checkBetaNow(): String? = kotlinx.coroutines.withContext(Dispatchers.IO) {
+        prefs.edit().remove("beta_dismissed").apply()
+        fetchBeta()
+        _betaAvailable.value?.version
+    }
+
+    private fun fetchBeta() {
+        val req = Request.Builder().url("https://api.github.com/repos/$REPO/releases?per_page=20")
+            .header("Accept", "application/vnd.github+json").header("User-Agent", "Meliqo/${BuildConfig.VERSION_NAME}")
+            .build()
+        http.newCall(req).execute().use { r ->
+            if (!r.isSuccessful) error(tr(R.string.github_answered, r.code))
+            val list = InnerTube.json.parseToJsonElement(r.body.string()).arr().orEmpty()
+            val pre = list.firstOrNull {
+                (it as? JsonObject)?.get("prerelease")?.jsonPrimitive?.booleanOrNull == true
+            }
+            if (pre == null) {
+                prefs.edit().remove("beta_version").remove("beta_url").apply()
+                _betaAvailable.value = null
+                return
+            }
+            val version = pre.str("tag_name")?.removePrefix("v")?.trim() ?: error("GitHub's answer had no version")
+            val apk = pre.arr("assets")?.firstOrNull { it.str("name")?.endsWith(".apk", true) == true }?.str("browser_download_url")
+            val url = apk ?: pre.str("html_url") ?: "https://github.com/$REPO/releases/latest"
+            prefs.edit().putString("beta_version", version).putString("beta_url", url).apply()
+            _betaAvailable.value = savedBeta()
+        }
+    }
+
     private fun fetch() {
         val req = Request.Builder().url("https://api.github.com/repos/$REPO/releases/latest")
             .header("Accept", "application/vnd.github+json").header("User-Agent", "Meliqo/${BuildConfig.VERSION_NAME}")
@@ -120,10 +167,19 @@ class UpdateChecker(private val context: Context, private val http: OkHttpClient
         // GitHub's API allows 60 requests an hour per address, and carriers and VPNs share addresses: refused or
         // unreachable, the release page's own redirect says the same thing with no such limit (1.8.1.1).
         if (answer.getOrNull()?.let { it.code == 304 || it.isSuccessful } != true) {
+            val code = answer.getOrNull()?.code
             answer.getOrNull()?.close()
             if (fetchFromReleasePage()) return
+            // No stable release exists yet: GitHub answers 404 to /releases/latest. That is "nothing
+            // stable to offer", not a failure to reach GitHub (betas are asked for separately).
+            if (code == 404) {
+                prefs.edit().remove("latest_version").remove("latest_url").remove("etag")
+                    .putLong("checked_at", System.currentTimeMillis()).apply()
+                _available.value = null
+                return
+            }
             answer.exceptionOrNull()?.let { throw it }
-            error(tr(R.string.github_answered, answer.getOrNull()?.code ?: 0))
+            error(tr(R.string.github_answered, code ?: 0))
         }
         answer.getOrThrow().use { r ->
             if (r.code == 304) { prefs.edit().putLong("checked_at", System.currentTimeMillis()).apply(); _available.value = saved(); return }
@@ -155,6 +211,12 @@ class UpdateChecker(private val context: Context, private val http: OkHttpClient
         _available.value?.let { prefs.edit().putString("dismissed", it.version).apply() }
         _available.value = null
         _progress.value = UpdateProgress.Idle
+    }
+
+    /** Hides the beta banner until a beta newer than this one comes out. */
+    fun dismissBeta() {
+        _betaAvailable.value?.let { prefs.edit().putString("beta_dismissed", it.version).apply() }
+        _betaAvailable.value = null
     }
 
     /** Whether Android lets Meliqo hand APKs to its installer ("Install unknown apps" for Meliqo). */
@@ -383,7 +445,7 @@ class UpdateChecker(private val context: Context, private val http: OkHttpClient
     enum class InstallStep { START, WAIT, REOPEN }
 
     companion object {
-        const val REPO = "sayyidrafidalhadi/meliqo-app"
+        const val REPO = "sayyidrafidalhadi/Meliqo"
 
         /** How long between background checks (#278: was six hours). */
         const val CHECK_EVERY_MS = 3_600_000L
@@ -414,6 +476,33 @@ class UpdateChecker(private val context: Context, private val http: OkHttpClient
                 if (x != y) return x > y
             }
             return false
+        }
+
+        /** As [isNewer], but the suffix counts too: "1.0.1-beta.2" is newer than "1.0.1-beta", and a release is newer than its beta. */
+        fun isNewerBeta(candidate: String, current: String): Boolean = compareVersions(candidate, current) > 0
+
+        /** [a] against [b] as versions: core numbers first, then the suffix after '-' (alpha < beta < rc < the release itself). */
+        fun compareVersions(a: String, b: String): Int {
+            fun core(v: String) = v.substringBefore('-').split('.').map { it.filter(Char::isDigit).toIntOrNull() ?: 0 }
+            fun suffix(v: String): Pair<Int, Int> {
+                val s = v.substringAfter('-', "")
+                if (s.isEmpty()) return 3 to 0
+                val rank = when {
+                    s.startsWith("alpha") -> 0
+                    s.startsWith("beta") -> 1
+                    s.startsWith("rc") -> 2
+                    else -> 1
+                }
+                return rank to (s.filter(Char::isDigit).toIntOrNull() ?: 0)
+            }
+            val ca = core(a); val cb = core(b)
+            for (i in 0 until maxOf(ca.size, cb.size)) {
+                val d = ca.getOrElse(i) { 0 } - cb.getOrElse(i) { 0 }
+                if (d != 0) return d
+            }
+            val sa = suffix(a); val sb = suffix(b)
+            if (sa.first != sb.first) return sa.first - sb.first
+            return sa.second - sb.second
         }
     }
 }

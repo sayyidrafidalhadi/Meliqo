@@ -1,9 +1,9 @@
-import { motion } from 'framer-motion';
+﻿import { motion } from 'framer-motion';
 
 const emptyState = {
   icon: 'radio_button_unchecked',
-  message: 'No listeners yet',
-  sub: 'We just started. Once Meliqo launches, this space will fill with real voices.',
+  message: 'v1.0.0-rc is available now',
+  sub: 'Meliqo is at release candidate, so there are no reviews to quote yet. Download the RC and tell us what you think on GitHub Issues — official release Jan 1, 2027 on Android, Feb 1, 2027 on Mac, Windows & Linux.',
 };
 
 export default function Testimonials() {
@@ -22,6 +22,7 @@ export default function Testimonials() {
             What listeners{' '}
             <span className="text-on-surface-variant font-light italic">will say.</span>
           </h2>
+          <p className="body-lg mt-4 max-w-md">You could be one of the first to answer.</p>
         </motion.div>
 
         <motion.div

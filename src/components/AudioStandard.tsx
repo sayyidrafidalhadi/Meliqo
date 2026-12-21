@@ -2,41 +2,41 @@ import { motion } from 'framer-motion';
 
 const principles = [
   {
+    icon: 'shuffle',
+    title: 'DJ mode',
+    body: 'Reads the key and tempo of every song in your queue and puts them in an order that blends — Steady, Build up, or Wind down. Your mix, made on your phone.',
+  },
+  {
+    icon: 'graphic_eq',
+    title: '10-band equalizer',
+    body: 'Shape the sound with a 10-band equalizer and presets, plus headphone correction profiles for your headphones (AutoEq).',
+  },
+  {
     icon: 'mic',
-    title: 'Vocals-first',
-    body: 'The human voice leads. Studio acapella, spoken word, live sessions, choral arrangements. Every production centres on what the voice can do alone.',
+    title: 'Sing',
+    body: 'Take the vocals out of a track and sing along — with screens made for a remote on TV, not just your phone.',
   },
   {
-    icon: 'auto_stories',
-    title: 'Reference masters',
-    body: 'Albums from world-renowned artists at the highest available quality. Clean sources, complete liner notes and credits — licensed lossless when it exists.',
+    icon: 'tune',
+    title: 'Pitch, speed & crossfade',
+    body: 'Speed and pitch controls, crossfades between songs, even volume throughout — and lossless playback of your own files.',
   },
   {
-    icon: 'verified_user',
-    title: 'Every track vetted',
-    body: 'A curator panel reviews mastering, metadata, and sourcing. Nothing slips through. If it does not pass, it does not publish — no exceptions.',
+    icon: 'group',
+    title: 'Listen together',
+    body: 'Phones on the same Wi-Fi play in step, and friends can add songs to your queue. Make a shared Blend playlist with a friend from a QR code.',
   },
   {
-    icon: 'language',
-    title: '35+ languages',
-    body: 'Arabic, Urdu, Malayalam, Turkish, Bahasa, English, Swahili, and more. Music speaks in many tongues; so does our library.',
-  },
-  {
-    icon: 'spatial_audio',
-    title: 'Immersive staging',
-    body: 'Binaural and spatial mixes place the artist in the room with you. Close your eyes and you are front row, in the studio, in the moment.',
-  },
-  {
-    icon: 'auto_awesome',
-    title: 'No grey areas',
-    body: 'No low-bitrate rips dressed up as premium audio. No ambiguous labelling. Every release is tagged with its true quality, categorised, and transparent.',
+    icon: 'cast',
+    title: 'Play anywhere',
+    body: 'Send music to Chromecast, Google TV and other speakers and TVs on your Wi-Fi. Control Meliqo from a browser, or move playback to another phone.',
   },
 ];
 
 const tags = [
-  'Opus 256', 'Lyrics vetted', 'Quality-checked',
-  'Family-safe', 'Studio sourced', 'Live recordings',
-  'Spatial mixes', 'Transparent metadata',
+  'DJ mode', '10-band EQ', 'Headphone correction',
+  'Crossfade', 'Speed & pitch', 'Lossless — your files',
+  'Sing', 'Chromecast',
 ];
 
 export default function AudioStandard() {
@@ -62,14 +62,13 @@ export default function AudioStandard() {
             transition={{ duration: 0.4 }}
             className="md:w-2/5 mb-8 md:mb-0"
           >
-            <p className="section-label mb-4">Curated experience</p>
+            <p className="section-label mb-4">Sound, your way</p>
             <h2 className="heading-lg leading-[1.05] mb-5">
-              The Meliqo Audio Standard.
+              DJ mode and sound, on your phone.
             </h2>
             <p className="body-lg">
-              Every track on Meliqo passes through a two-stage filter: curation review
-              and audio engineering. If it compromises your ears or your values, it does
-              not belong here.
+              Meliqo shapes the sound around you — blends your queue like a DJ, tunes your
+              headphones, and follows you to every speaker and TV in the house.
             </p>
           </motion.div>
 
@@ -81,13 +80,12 @@ export default function AudioStandard() {
             className="md:w-1/2"
           >
             <p className="body-lg mb-5">
-              Curated albums, live sessions, ambient soundscapes — all vetted through a lens
-              that honours the craft of recording without sacrificing modern production values.
+              One tap from the playing menu: loops and Canvas controls, Speed &amp; pitch,
+              casting, Immersive mode, Download video, and Listen together.
             </p>
             <p className="body-sm">
-              Our panel is made of people who listen critically every day, master audio for a
-              living, and believe your playlist should feel like an extension of your taste — not
-              an algorithmic guess.
+              Everything runs on your phone — no server in the middle, nothing to sign up
+              for, and nothing about you leaves the device except what a feature needs to work.
             </p>
           </motion.div>
         </div>
@@ -118,7 +116,7 @@ export default function AudioStandard() {
           transition={{ duration: 0.35 }}
         >
           <p className="text-xs font-semibold uppercase tracking-widest text-white mb-4">
-            Every release labelled
+            One tap from the playing menu
           </p>
           <div className="flex flex-wrap gap-2">
             {tags.map((tag, i) => (

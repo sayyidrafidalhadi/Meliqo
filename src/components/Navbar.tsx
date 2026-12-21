@@ -1,12 +1,15 @@
-import { useState, useEffect } from 'react';
+﻿import { useState, useEffect } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 
 const links = [
-  { name: 'About', href: '/about.html' },
-  { name: 'The Standard', href: '#standard' },
-  { name: 'Tiers', href: '#pricing' },
+  { name: 'Features', href: '#features' },
+  { name: 'Sound', href: '#standard' },
+  { name: 'Free forever', href: '#pricing' },
   { name: 'FAQ', href: '#faq' },
 ];
+
+const APK_URL =
+  'https://github.com/sayyidrafidalhadi/Meliqo/releases/download/v1.0.0-rc/meliqo-1.0.0-rc-universal.apk';
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
@@ -37,12 +40,13 @@ export default function Navbar() {
     <>
       <nav className="fixed top-0 left-0 right-0 z-50 nav-blur border-b border-outline-variant">
         <div className="max-w-[1200px] mx-auto px-5 md:px-10 flex items-center justify-between h-16">
-          <a href="#hero" onClick={() => setOpen(false)} className="flex items-center">
+          <a href="#hero" onClick={() => setOpen(false)} className="flex items-center gap-2">
             <img
-              src="https://res.cloudinary.com/detke30vn/image/upload/v1780885237/20260608_074948_b94thf.png"
-              alt="Meliqo"
-              className="h-[50px] w-auto"
+              src="/icon-transparent.png"
+              alt=""
+              className="h-6 w-auto"
             />
+            <span className="text-base font-bold tracking-tight text-white">Meliqo</span>
           </a>
 
           <div className="hidden md:flex items-center gap-1">
@@ -59,6 +63,12 @@ export default function Navbar() {
                 {l.name}
               </a>
             ))}
+            <a
+              href={APK_URL}
+              className="ml-2 bg-white text-black font-semibold px-4 py-2 text-xs uppercase tracking-widest hover:opacity-90 transition-opacity"
+            >
+              Download RC
+            </a>
           </div>
 
           <button
@@ -81,12 +91,13 @@ export default function Navbar() {
             className="fixed inset-0 z-[100] bg-black flex flex-col"
           >
             <div className="flex items-center justify-between px-5 h-16 border-b border-outline-variant">
-              <a href="#hero" onClick={() => setOpen(false)} className="flex items-center">
+              <a href="#hero" onClick={() => setOpen(false)} className="flex items-center gap-2">
                 <img
-                  src="https://res.cloudinary.com/detke30vn/image/upload/v1780885237/20260608_074948_b94thf.png"
-                  alt="Meliqo"
-                  className="h-[50px] w-auto"
+                  src="/icon-transparent.png"
+                  alt=""
+                  className="h-6 w-auto"
                 />
+                <span className="text-base font-bold tracking-tight text-white">Meliqo</span>
               </a>
               <button
                 aria-label="Close menu"
@@ -111,6 +122,16 @@ export default function Navbar() {
                   {l.name}
                 </motion.a>
               ))}
+              <motion.a
+                href={APK_URL}
+                onClick={() => setOpen(false)}
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.3, duration: 0.4 }}
+                className="bg-white text-black font-semibold px-6 py-3 text-xs uppercase tracking-widest hover:opacity-90 transition-opacity"
+              >
+                Download RC APK — v1.0.0-rc
+              </motion.a>
             </div>
 
           </motion.div>

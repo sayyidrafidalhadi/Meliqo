@@ -1,5 +1,6 @@
 package com.qorvode.meliqo.data.looks
 
+import android.content.Context
 import java.time.Clock
 import java.time.Instant
 import java.time.LocalDate
@@ -58,4 +59,19 @@ object Seasons {
     /** The seasons over by [date], each with the key of its last turn ("HARVEST:2026"), so each ends only once. */
     fun ended(date: LocalDate): List<Pair<Season, String>> =
         Season.entries.filter { !it.contains(date) }.map { it to "${it.name}:${it.lastYearBefore(date)}" }
+}
+
+object SeasonPrompt {
+    fun key(season: Season, date: LocalDate): String = "${season.name}:${date.year}"
+
+    fun asked(context: Context): Set<String> =
+        context.getSharedPreferences("prompts", Context.MODE_PRIVATE)
+            .getStringSet("season_asked", emptySet()) ?: emptySet()
+
+    fun markAsked(context: Context, season: Season, date: LocalDate) {
+        val current = asked(context).toMutableSet()
+        current.add(key(season, date))
+        context.getSharedPreferences("prompts", Context.MODE_PRIVATE)
+            .edit().putStringSet("season_asked", current).apply()
+    }
 }

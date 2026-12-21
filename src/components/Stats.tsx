@@ -18,10 +18,10 @@ function Counter({ to, suffix = '', duration = 0.8 }: { to: number; suffix?: str
 }
 
 const stats = [
-  { value: 50000, suffix: '+', label: 'Active listeners' },
-  { value: 12, suffix: 'K+', label: 'Curated tracks' },
-  { value: 40, suffix: '+', label: 'Languages served' },
-  { value: 256, suffix: '', label: 'kbps max · Opus' },
+  { value: 0, suffix: '', label: 'Ads · tracking · cost' },
+  { value: 31, suffix: '', label: 'Languages' },
+  { value: 10, suffix: '-band', label: 'Equalizer' },
+  { value: 8, suffix: '.0+', label: 'Android phones & TVs' },
 ];
 
 export default function Stats() {

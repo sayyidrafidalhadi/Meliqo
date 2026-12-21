@@ -7,8 +7,8 @@ import android.content.pm.PackageManager
 import com.qorvode.meliqo.R
 
 /**
- * The app icon: one, everywhere — the Meliqo wordmark in white on black (the launcher
- * activity-alias in the manifest, with its two layers). There used to be a choice of icons
+ * The app icon: one, everywhere — the white 'm' glyph on black from docs/screenshots/icon.png
+ * (the launcher activity-alias in the manifest, with its two layers). There used to be a choice of icons
  * (Settings → Appearance → App icon); the wordmark replaced them all.
  */
 enum class AppIcon(val label: String, val alias: String, val background: Int, val foreground: Int) {

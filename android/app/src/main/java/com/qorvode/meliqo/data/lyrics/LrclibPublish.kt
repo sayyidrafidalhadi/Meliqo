@@ -249,7 +249,7 @@ class LrclibPublisher(
 
     companion object {
         const val DEFAULT_BASE_URL = "https://lrclib.net"
-        val DEFAULT_USER_AGENT: String = "Meliqo/${BuildConfig.VERSION_NAME} (https://github.com/sayyidrafidalhadi/meliqo-app)"
+        val DEFAULT_USER_AGENT: String = "Meliqo/${BuildConfig.VERSION_NAME} (https://github.com/sayyidrafidalhadi/Meliqo)"
         private val JSON_MEDIA = "application/json; charset=utf-8".toMediaType()
     }
 }

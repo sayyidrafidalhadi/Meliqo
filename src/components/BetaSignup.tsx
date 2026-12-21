@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion';
+﻿import { motion } from 'framer-motion';
 import { useForm, ValidationError } from '@formspree/react';
 import { Sparkles, Mail, Send, CheckCircle, Loader2, User } from 'lucide-react';
 
@@ -18,7 +18,7 @@ export default function BetaSignup() {
             className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass border-white/10 text-emerald-400 text-sm font-semibold mb-6"
           >
             <Sparkles className="w-4 h-4" />
-            Beta Access
+            Release Candidate
           </motion.div>
 
           <motion.h2
@@ -28,7 +28,7 @@ export default function BetaSignup() {
             transition={{ delay: 0.1 }}
             className="text-4xl md:text-5xl font-bold font-display mb-4"
           >
-            Join the <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-emerald-600">Beta</span>
+            Join the <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-emerald-600">RC</span>
           </motion.h2>
 
           <motion.p
@@ -38,7 +38,7 @@ export default function BetaSignup() {
             transition={{ delay: 0.2 }}
             className="text-zinc-400 text-lg mb-12 max-w-lg mx-auto"
           >
-            Be among the first to experience Meliqo. Sign up for early access and help shape the future of high-fidelity audio streaming.
+            The v1.0.0-rc is available now on Android. Official release Jan 1, 2027 on Android, and Feb 1, 2027 on Mac, Windows &amp; Linux.
           </motion.p>
         </div>
 
@@ -56,7 +56,7 @@ export default function BetaSignup() {
               </div>
               <h3 className="text-2xl font-bold mb-2">You're on the list!</h3>
               <p className="text-zinc-400">
-                We'll notify you when the beta launches. Stay tuned.
+                The v1.0.0-rc is available now — download the APK. Official release Jan 1, 2027 (Android), Feb 1, 2027 (Mac, Windows &amp; Linux).
               </p>
             </div>
           ) : (
@@ -107,7 +107,7 @@ export default function BetaSignup() {
                 ) : (
                   <Send className="w-5 h-5" />
                 )}
-                {state.submitting ? 'Submitting...' : 'Get Early Access'}
+                {state.submitting ? 'Submitting...' : 'Get the RC'}
               </button>
 
               <p className="text-xs text-zinc-600 text-center">

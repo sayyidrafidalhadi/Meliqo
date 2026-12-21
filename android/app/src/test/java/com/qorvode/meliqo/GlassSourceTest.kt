@@ -36,7 +36,6 @@ import com.qorvode.meliqo.data.prefs.ThemeMode
 import com.qorvode.meliqo.ui.theme.frostedBlurDp
 import com.qorvode.meliqo.ui.theme.frostedWash
 import com.qorvode.meliqo.ui.theme.glassSource
-import com.qorvode.meliqo.ui.theme.seedFor
 import com.qorvode.meliqo.ui.theme.themeColors
 import dev.chrisbanes.haze.HazeState
 import dev.chrisbanes.haze.hazeSource
@@ -76,7 +75,7 @@ class GlassSourceTest {
         themeMode = ThemeMode.DARK, pureBlack = true, lightStyle = LightStyle.WHITE, colorSource = ColorSource.CUSTOM,
         accent = 0xFFFFFFFF.toInt(), surfaceTint = SurfaceTint.NEUTRAL,
     )
-    private val scheme = themeColors(minimal, true, seedFor(minimal, true, null), null).scheme
+    private val scheme = themeColors(minimal, true).scheme
 
     private var behind by mutableStateOf(Color.Black)
     private var fixed by mutableStateOf(true)

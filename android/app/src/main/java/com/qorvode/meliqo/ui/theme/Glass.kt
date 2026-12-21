@@ -248,7 +248,8 @@ fun GlassSurface(
         val style = remember(wash, blurDp) {
             HazeBlurStyle {
                 blurRadius(blurDp.dp)
-                noiseFactor(0.12f)
+                // No grain: the noise is recomputed in the blur shader on every frame the bars draw.
+                noiseFactor(0f)
                 colorEffects(listOf(HazeColorEffect.tint(wash)))
             }
         }

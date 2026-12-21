@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The app icon's background: pure black, as behind the wordmark everywhere else (ic_launcher_foreground). -->
+<!-- The app icon's background: pure black, behind the 'm' glyph (ic_launcher_foreground), as in docs/screenshots/icon.png. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
     <path android:pathData="M0,0h108v108h-108z" android:fillColor="#FF000000" />
 </vector>

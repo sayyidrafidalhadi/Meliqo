@@ -1,18 +1,19 @@
-import { motion } from 'framer-motion';
+﻿import { motion } from 'framer-motion';
 import BorderGlow from './BorderGlow';
 
 const freeFeatures = [
-  { label: 'Quality', value: '160 kbps standard' },
-  { label: 'Ads', value: 'Minimal' },
-  { label: 'Library access', value: 'Full' },
-  { label: 'Devices', value: 'Up to 3' },
+  { label: 'Price', value: '₹0 — forever' },
+  { label: 'Ads', value: 'None' },
+  { label: 'Tracking', value: 'None' },
+  { label: 'Features', value: 'Everything, from day one' },
+  { label: 'Devices', value: 'Android phones & TVs' },
 ];
 
 const premiumFeatures = [
-  { label: 'Quality', value: 'Up to 256 kbps Opus' },
-  { label: 'Ads', value: 'Zero' },
-  { label: 'Offline downloads', value: 'Unlimited' },
-  { label: 'Devices', value: 'Unlimited' },
+  { label: 'UPI ID', value: '9526755210-1@nyes' },
+  { label: 'Cost', value: 'Any amount — none expected' },
+  { label: 'Goes to', value: 'The solo developer' },
+  { label: 'In return', value: 'Meliqo stays free for everyone' },
 ];
 
 export default function Pricing() {
@@ -31,9 +32,9 @@ export default function Pricing() {
           transition={{ duration: 0.4 }}
           className="mb-12 md:mb-16"
         >
-          <p className="section-label mb-4">Pricing</p>
-          <h2 className="heading-lg max-w-[420px]">
-            Choose your fidelity.
+          <p className="section-label mb-4">Price</p>
+          <h2 className="heading-lg max-w-[460px]">
+            Free. <span className="text-on-surface-variant font-light italic">Really free.</span>
           </h2>
         </motion.div>
 
@@ -46,13 +47,16 @@ export default function Pricing() {
 }
             className="border border-outline-variant p-8 md:p-10 flex flex-col bg-black/30 hover:border-white/20 transition-colors"
           >
-            <p className="overline text-on-surface-variant mb-1">Free</p>
+            <p className="overline text-on-surface-variant mb-1">Meliqo</p>
             <div className="flex items-baseline gap-1 mb-2">
               <span className="text-5xl md:text-6xl font-black text-white tracking-tighter">₹0</span>
-              <span className="text-sm font-medium text-on-surface-variant">/month</span>
+              <span className="text-sm font-medium text-on-surface-variant">forever</span>
             </div>
             <p className="body-sm mb-8 mt-3">
-              Everything you need to start your listening journey.
+              No premium tier, no paywall, no trial that expires. Playback, lyrics,
+              downloads, widgets, TV support and personalization — all included. You are
+              getting the RC today; the official release is Jan 1, 2027 on Android and
+              Feb 1, 2027 on Mac, Windows &amp; Linux — still ₹0.
             </p>
             <ul className="w-full space-y-3 mb-8 flex-1">
               {freeFeatures.map((f) => (
@@ -85,15 +89,16 @@ export default function Pricing() {
             >
               <div className="p-8 md:p-10 flex flex-col flex-1">
                 <span className="absolute top-0 right-0 bg-black text-white px-4 py-1 text-[10px] font-bold uppercase tracking-widest">
-                  Recommended
+                  Optional
                 </span>
-                <p className="overline text-zinc-500 mb-1">Premium</p>
+                <p className="overline text-zinc-500 mb-1">Support Meliqo</p>
                 <div className="flex items-baseline gap-1 mb-2">
-                  <span className="text-5xl md:text-6xl font-black text-black tracking-tighter">₹49</span>
-                  <span className="text-sm font-medium text-zinc-500">/month</span>
+                  <span className="text-5xl md:text-6xl font-black text-black tracking-tighter">UPI</span>
+                  <span className="text-sm font-medium text-zinc-500">tip</span>
                 </div>
                 <p className="text-sm text-zinc-600 mb-8 mt-3">
-                  The full experience. Unlocked, unlimited, uncompromised.
+                  Meliqo is free, and built in spare time. If you enjoy it, a tip via UPI
+                  helps — and none is expected.
                 </p>
                 <ul className="w-full space-y-3 mb-8 flex-1">
                   {premiumFeatures.map((f) => (
@@ -103,6 +108,13 @@ export default function Pricing() {
                     </li>
                   ))}
                 </ul>
+                <a
+                  href="upi://pay?pa=9526755210-1@nyes&pn=Meliqo&cu=INR"
+                  className="inline-flex items-center gap-2 text-sm font-bold text-black border-b-2 border-black pb-1 hover:opacity-70 transition-opacity self-start"
+                >
+                  Support with UPI
+                  <span className="material-symbols-outlined text-base">arrow_forward</span>
+                </a>
               </div>
             </BorderGlow>
           </motion.div>

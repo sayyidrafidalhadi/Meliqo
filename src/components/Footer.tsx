@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+﻿import { useRef } from 'react';
 import { motion } from 'framer-motion';
 
 const columns = [
@@ -6,7 +6,7 @@ const columns = [
     title: 'Product',
     links: [
       { name: 'Features', href: '#features' },
-      { name: 'Pricing', href: '#pricing' },
+      { name: 'Free forever', href: '#pricing' },
       { name: 'Download', href: '#download' },
       { name: 'Changelog', href: '/changelog.html' },
       { name: 'Roadmap', href: '/roadmap.html' },
@@ -46,10 +46,10 @@ const columns = [
 ];
 
 const socials = [
+  { icon: 'code', href: 'https://github.com/sayyidrafidalhadi/Meliqo', label: 'GitHub' },
+  { icon: 'photo_camera', href: 'https://www.instagram.com/zydhh.hadi', label: 'Instagram' },
+  { icon: 'work', href: 'https://www.linkedin.com/in/sayyid-rafid-069a69434', label: 'LinkedIn' },
   { icon: 'mail', href: 'mailto:meliqo.app@gmail.com', label: 'Email' },
-  { icon: 'link', href: 'https://linktr.ee/meliqo', label: 'Linktree' },
-  { icon: 'code', href: 'https://github.com/meliqo', label: 'GitHub' },
-  { icon: 'alternate_email', href: 'https://x.com/meliqo', label: 'X' },
 ];
 
 export default function Footer() {
@@ -68,13 +68,18 @@ export default function Footer() {
           >
             <a href="#hero" className="flex items-center mb-4">
               <img
-                src="https://res.cloudinary.com/detke30vn/image/upload/v1780885237/20260608_074948_b94thf.png"
+                src="/icon.png"
                 alt="Meliqo"
                 className="h-[50px] w-auto"
               />
             </a>
-            <p className="text-sm text-on-surface-variant leading-relaxed max-w-xs mb-6">
-              Pure sound, pure fidelity. The high-fidelity audio platform for listeners who refuse to choose between quality and values.
+            <p className="text-sm text-on-surface-variant leading-relaxed max-w-xs mb-2">
+              Your music, refracted. A free YouTube Music app for Android phones and TVs —
+              no ads, no tracking.
+            </p>
+            <p className="text-[11px] text-on-surface-variant/70 leading-relaxed max-w-xs mb-6">
+              Independent and unofficial. Not affiliated with Google, YouTube or YouTube Music.
+              v1.0.0-rc out now — official Jan 1, 2027 (Android), Feb 1, 2027 (Mac, Windows &amp; Linux).
             </p>
             <form
               onSubmit={(e) => {
@@ -142,7 +147,7 @@ export default function Footer() {
           className="pt-8 border-t border-outline-variant flex flex-col md:flex-row justify-between items-center gap-4"
         >
           <p className="text-xs text-on-surface-variant uppercase tracking-widest">
-            &copy; 2026 Meliqo. Crafted for the soul.
+            &copy; 2026 Sayyid Rafid Al Hadi · GPL-3.0-or-later
           </p>
           <div className="flex gap-2">
             {socials.map((s) => (

@@ -50,8 +50,6 @@ import com.qorvode.meliqo.ui.theme.LocalUi
 import com.qorvode.meliqo.ui.theme.MeliqoIcons
 import com.qorvode.meliqo.ui.theme.MeliqoTokens
 import com.qorvode.meliqo.ui.theme.ThemeColors
-import com.qorvode.meliqo.ui.theme.dynamicSchemes
-import com.qorvode.meliqo.ui.theme.seedFor
 import com.qorvode.meliqo.ui.theme.themeColors
 
 /*
@@ -62,9 +60,7 @@ import com.qorvode.meliqo.ui.theme.themeColors
 /** What [s] looks like on a [dark] (or light) page, with the playing cover standing in for "Now playing". */
 @Composable
 fun rememberColors(s: AppSettings, dark: Boolean): ThemeColors {
-    val context = LocalContext.current
-    val seed = seedFor(s, dark, LocalArtworkColor.current)
-    return remember(s, dark, seed) { themeColors(s, dark, seed, dynamicSchemes(s, context)) }
+    return remember(s, dark) { themeColors(s, dark) }
 }
 
 /** The three things Meliqo's colors are made of, numbered the same in every example. */

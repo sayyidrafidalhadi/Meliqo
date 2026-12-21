@@ -1,4 +1,4 @@
-import { motion, useScroll, useTransform } from 'framer-motion';
+﻿import { motion, useScroll, useTransform } from 'framer-motion';
 import LightRays from './LightRays';
 
 export default function Hero() {
@@ -52,7 +52,7 @@ export default function Hero() {
             transition={{ duration: 0.3, delay: 0.05 }}
             className="section-label mb-6"
           >
-            Digital purity
+            Your music, refracted — v1.0.0-rc out now · Official Jan 1, 2027
           </motion.p>
 
           <motion.h1
@@ -61,13 +61,11 @@ export default function Hero() {
             transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1], delay: 0.08 }}
             className="heading-xl mb-6"
           >
-            Audio built for
+            Your music,
             <br />
             <span className="text-on-surface-variant font-light italic tracking-tight">
-              something deeper
+              refracted.
             </span>
-            <br />
-            than entertainment.
           </motion.h1>
 
           <motion.p
@@ -76,9 +74,10 @@ export default function Hero() {
             transition={{ duration: 0.4, delay: 0.15 }}
             className="body-lg max-w-[520px] mb-10"
           >
-            Every note and every silence curated for the listener who expects more
-            from their audio — ethically sourced, carefully mastered, masterfully
-            engineered.
+            A free YouTube Music app for Android phones and TVs. Lyrics that light
+            up word by word, mixes made on your phone — no ads, no tracking. Try the
+            v1.0.0-rc today — official release Jan 1, 2027 on Android, and
+            Feb 1, 2027 on Mac, Windows &amp; Linux.
           </motion.p>
 
           <motion.div
@@ -88,16 +87,16 @@ export default function Hero() {
             className="flex flex-wrap gap-3 mb-12"
           >
             <a
-              href="#cta"
+              href="https://github.com/sayyidrafidalhadi/Meliqo/releases/download/v1.0.0-rc/meliqo-1.0.0-rc-universal.apk"
               className="bg-white text-black font-semibold px-6 py-3 text-xs uppercase tracking-widest hover:opacity-90 transition-opacity"
             >
-              Join the waitlist
+              Download the RC APK — free
             </a>
             <a
-              href="#standard"
+              href="#features"
               className="border border-white/20 text-white font-semibold px-6 py-3 text-xs uppercase tracking-widest hover:bg-white hover:text-black transition-all"
             >
-              See the standard
+              See what it does
             </a>
           </motion.div>
 
@@ -118,13 +117,13 @@ export default function Hero() {
                 ))}
               </div>
               <span className="font-medium">
-                <span className="text-white font-semibold">50,000+</span> listeners
+                <span className="text-white font-semibold">₹0</span> forever — no premium tier
               </span>
             </div>
             <span className="w-px h-4 bg-outline-variant" />
-            <span className="font-medium">4.9 ★ rating</span>
+            <span className="font-medium">Android 8.0+ phones &amp; TVs</span>
             <span className="w-px h-4 bg-outline-variant" />
-            <span className="font-medium">High-quality audio</span>
+            <span className="font-medium">No ads · No tracking</span>
           </motion.div>
         </div>
 
@@ -133,9 +132,9 @@ export default function Hero() {
           className="hidden lg:flex absolute right-0 top-1/4 flex-col gap-3"
         >
           {[
-            { label: 'Curated catalog', pct: 68 },
-            { label: 'Audio quality', pct: 82 },
-            { label: 'Ambient focus', pct: 45 },
+            { label: 'Canvas loops', pct: 82 },
+            { label: 'DJ blends', pct: 68 },
+            { label: 'In 31 languages', pct: 55 },
           ].map((item, i) => (
             <motion.div
               key={item.label}

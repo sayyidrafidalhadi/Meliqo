@@ -14,9 +14,9 @@ type Card = {
 
 const cards: Card[] = [
   {
-    icon: 'graphic_eq',
-    title: 'Quality at the core',
-    body: 'Up to 256 kbps Opus streaming, tuned and verified by real engineers. Transparent quality on every device — with licensed lossless sources next on our roadmap.',
+    icon: 'movie',
+    title: 'Canvas, your music, moving',
+    body: 'Turn a song into a full-screen loop from its music video or animated cover. Keep the synced lyric line showing, or go quiet with just the title and progress — pick another moment whenever you want.',
     width: 'md:col-span-2 md:row-span-2',
     height: 'min-h-[320px] md:min-h-[380px]',
     detail: (
@@ -35,21 +35,21 @@ const cards: Card[] = [
     ),
   },
   {
-    icon: 'dark_mode',
-    title: 'Void interface',
-    body: 'True-black canvas. Every pixel intentional. The interface dissolves so only the sound remains.',
+    icon: 'lyrics',
+    title: 'Lyrics that light up',
+    body: 'Synced lyrics, word by word, on the player, lock screen and car screen. Switch any song to its official video in one tap — lyrics stay in sync.',
     width: 'md:col-span-1',
     height: 'min-h-[220px]',
   },
   {
-    icon: 'auto_awesome',
-    title: 'Ethical discovery',
-    body: 'AI that learns your taste without tracking your data. Surfaces gems you would have missed — ethically, privately, precisely.',
+    icon: 'history',
+    title: 'No account needed',
+    body: 'Make playlists and save albums without signing in, or sign in with YouTube Music to sync your library. Bring your plays and playlists from Spotify, YouTube Music or Last.fm — they stay on your phone.',
     width: 'md:col-span-1 md:row-span-2',
     height: 'min-h-[320px] md:min-h-[380px]',
     detail: (
       <div className="mt-5 grid grid-cols-3 gap-2">
-        {['album', 'graphic_eq', 'queue_music', 'library_music', 'spatial_audio', 'tune'].map((ic) => (
+        {['history', 'queue_music', 'library_music', 'album', 'download', 'cast'].map((ic) => (
           <div key={ic} className="aspect-square border border-outline-variant flex items-center justify-center bg-black/20">
             <span className="material-symbols-outlined text-white/50 text-xl">{ic}</span>
           </div>
@@ -58,29 +58,29 @@ const cards: Card[] = [
     ),
   },
   {
-    icon: 'cloud_off',
-    title: 'Offline, yours',
-    body: 'Download anything. Keep it forever. Zero compromise on quality.',
+    icon: 'download',
+    title: 'Offline, with everything',
+    body: 'Download songs with lyrics and covers — and the ones you will likely play next. Your own files play too, and artist pages work offline.',
     width: 'md:col-span-1',
     height: 'min-h-[220px]',
   },
   {
     icon: 'shield_lock',
     title: 'Private by design',
-    body: 'No surveillance, no data brokers, no profiling. Your listening stays yours.',
+    body: 'No Meliqo server, no tracking. Your history, downloads and settings stay on your phone.',
     width: 'md:col-span-1',
     height: 'min-h-[220px]',
     accent: true,
   },
   {
-    icon: 'devices',
-    title: 'Every surface, one library',
-    body: 'iOS, Android, Windows, Linux — pick up where you left off, on any device.',
+    icon: 'tv',
+    title: 'Made for phones and TVs',
+    body: 'Android TV and Google TV with big lyrics, music videos and Sing — made for a remote, with your phone as the remote. Chromecast, Android Auto and a lock screen player included.',
     width: 'md:col-span-2',
     height: 'min-h-[220px]',
     detail: (
       <div className="mt-5 flex flex-wrap gap-3">
-        {['smartphone', 'android', 'desktop_windows', 'terminal'].map((ic) => (
+        {['smartphone', 'tv', 'cast', 'directions_car', 'lock'].map((ic) => (
           <span key={ic} className="material-symbols-outlined text-white/60 text-2xl">{ic}</span>
         ))}
       </div>
@@ -99,9 +99,10 @@ export default function Features() {
           transition={{ duration: 0.4 }}
           className="mb-12 md:mb-16"
         >
-          <p className="section-label mb-4">Engineered</p>
-          <h2 className="heading-lg max-w-[400px]">
-            Every detail, intentional.
+          <p className="section-label mb-4">What Meliqo does</p>
+          <h2 className="heading-lg max-w-[480px]">
+            Your music, moving —{' '}
+            <span className="text-on-surface-variant font-light italic">and yours.</span>
           </h2>
         </motion.div>
 
@@ -142,7 +143,7 @@ export default function Features() {
               </motion.div>
             );
 
-            if (c.title === 'Quality at the core' || c.title === 'Ethical discovery') {
+            if (c.title === 'Canvas, your music, moving' || c.title === 'No account needed') {
               return (
                 <BorderGlow
                   key={c.title}

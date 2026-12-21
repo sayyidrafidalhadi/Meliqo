@@ -1,30 +1,34 @@
-import { useState, useEffect } from 'react';
+﻿import { useState, useEffect } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 
 const faqs = [
   {
     q: 'Is Meliqo really free?',
-    a: 'Yes. The Free tier is free forever — full library access, standard quality, personalised recommendations. Premium unlocks our highest audio quality (up to 256 kbps Opus), offline downloads, and zero ads. Your money funds curation, the artists we license, and audio engineering.',
+    a: 'Yes — ₹0, forever. There is no premium tier, no paywall and no ads. Playback, word-by-word lyrics, downloads, widgets, TV support and personalization are all included from day one. Meliqo is built in spare time; optional UPI tips (9526755210-1@nyes) help, and none is expected. Today\u2019s release is the v1.0.0-rc; the official release is Jan 1, 2027 on Android and Feb 1, 2027 on Mac, Windows & Linux — still free.',
   },
   {
-    q: 'What makes Meliqo different from other streaming services?',
-    a: 'Every release passes through a two-step process: a curator panel reviews sourcing, mastering, and metadata, and our audio-engineering pipeline verifies source integrity and true bitrate. Anything that does not pass is excluded or relabelled — we would rather have a smaller library than a compromised one. Licensed lossless sources are on the roadmap.',
+    q: 'Do I need an account?',
+    a: 'No. Make playlists and save albums without signing in. If you sign in with YouTube Music, your library syncs — and your session is stored only inside the app. You can also bring your plays and playlists from Spotify, YouTube Music or Last.fm; they stay on your phone.',
   },
   {
-    q: 'Will there be an iOS app?',
-    a: 'Yes, the iOS and Android apps are coming soon. Native Windows and Linux desktop apps are also in development. All platforms are being built for launch.',
+    q: 'Which devices does Meliqo run on?',
+    a: 'The RC runs today on Android 8.0 or newer phones and tablets, plus Android TV and Google TV — type code 8986606 into the Downloader app on the TV, or share Meliqo from your phone (Settings → Speakers, TVs & browser). It also casts to Chromecast and works with Android Auto. Official release: Jan 1, 2027 for Android, and Feb 1, 2027 for Mac, Windows and Linux.',
+  },
+  {
+    q: 'Is Meliqo affiliated with Google or YouTube?',
+    a: 'No. Meliqo is an independent, unofficial app. It is not affiliated with, endorsed by, or connected to Google, YouTube or YouTube Music.',
   },
   {
     q: 'How is my data handled?',
-    a: 'We do not sell your data, ever. Listening history is stored locally when possible and synced end-to-end encrypted. We collect the minimum needed to keep the service running and never share it with advertisers.',
+    a: 'There is no Meliqo server and no tracking. Your history, recommendations, downloads and settings stay on your phone. Meliqo connects directly from your phone to YouTube Music and lyric services; optional extras you turn on (Last.fm, Spotify, Discord) talk to those services only when enabled.',
   },
   {
-    q: 'Can I download for offline listening?',
-    a: 'Yes — every track, album, and playlist is downloadable in the highest available quality. Downloads are tied to your account and accessible across all your devices.',
+    q: 'Android said “App was denied access” for the lock screen player. What do I do?',
+    a: 'The optional lock screen player needs “Display over other apps”. On Android 13+, open Meliqo\u2019s App info page, tap ⋮ at the top right, tap Allow restricted settings, then go back and allow the permission. Meliqo uses it only to bring its player up on your lock screen.',
   },
   {
-    q: 'Do you support multiple languages?',
-    a: 'Meliqo ships in 12 interface languages and serves content in 35+ spoken languages. Lyrics and liner notes are available in 40+ languages, and we are adding more every release cycle.',
+    q: 'Meliqo is not in Android Auto\u2019s list. Why?',
+    a: 'Android Auto hides apps that don\u2019t come from the Play Store. Open Android Auto\u2019s settings, tap the version number about 10 times, then in ⋮ → Developer settings turn on Unknown sources. (Car lyrics are for passengers and parked use only.)',
   },
 ];
 
@@ -103,13 +107,13 @@ export default function FAQ() {
               Everything you wanted to ask.
             </h2>
             <p className="body-sm mb-6">
-              Could not find what you are looking for? Our team replies to every email within a working day.
+              Could not find what you are looking for? Bug reports and ideas are welcome on GitHub.
             </p>
             <a
-              href="mailto:meliqo.app@gmail.com"
+              href="https://github.com/sayyidrafidalhadi/Meliqo/issues"
               className="inline-flex items-center gap-2 text-sm font-semibold text-white border-b border-white pb-1 hover:opacity-70 transition-opacity"
             >
-              meliqo.app@gmail.com
+              github.com/sayyidrafidalhadi/Meliqo/issues
               <span className="material-symbols-outlined text-base">arrow_forward</span>
             </a>
           </motion.div>

@@ -1,4 +1,4 @@
-import { motion, useScroll, useTransform } from 'framer-motion';
+﻿import { motion, useScroll, useTransform } from 'framer-motion';
 import { useRef } from 'react';
 import { Download, Layout, Smartphone, ChevronRight, ChevronLeft } from 'lucide-react';
 import { cn } from '@/lib/utils';
@@ -51,8 +51,8 @@ export default function AppShowcase() {
             
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
               {[
-                { title: 'Desktop Apps', icon: Layout, desc: 'Windows · Linux' },
-                { title: 'Mobile Native', icon: Smartphone, desc: 'iOS · Android' },
+                { title: 'Desktop Apps', icon: Layout, desc: 'Mac · Windows · Linux — official Feb 1, 2027' },
+                { title: 'Mobile & TV', icon: Smartphone, desc: 'Android RC now — official Jan 1, 2027' },
               ].map((item, i) => (
                 <div key={i} className="p-6 rounded-2xl glass-dark border-white/5 hover:border-emerald-500/20 transition-colors group">
                   <div className="w-12 h-12 rounded-xl bg-zinc-900 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">

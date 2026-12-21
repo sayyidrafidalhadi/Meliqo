@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Meliqo</string>
     <string name="tile_recognize">Recognize song</string>
@@ -2117,6 +2117,8 @@
     <string name="version_github">version github</string>
     <string name="your_data_stays_here">Your data stays here</string>
     <string name="check_for_updates">Check for updates</string>
+    <string name="check_for_beta_updates">Check for beta updates</string>
+    <string name="beta_check_info">Looks for a pre-release on GitHub — only when you ask. Meliqo still checks for stable releases on its own.</string>
     <string name="update_new_version">update new version</string>
     <string name="take_the_tour">Take the tour</string>
     <string name="tutorial_walkthrough_help_guide_what_s">tutorial walkthrough help guide what\'s new how to</string>
