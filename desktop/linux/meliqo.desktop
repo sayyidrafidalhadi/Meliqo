@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Meliqo
+GenericName=Music Player
+Comment=Native YouTube Music client
+Exec=meliqo %u
+Icon=meliqo
+Terminal=false
+Categories=AudioVideo;Audio;Player;
+Keywords=youtube;yt;music;player;meliqo;
+StartupWMClass=meliqo
+MimeType=x-scheme-handler/meliqo;
