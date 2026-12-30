@@ -1,19 +1,22 @@
 name: Android release
 
-# Builds the official signed APK from a version tag (v1.0.0, v1.0.0-rc, ...) and
+# Builds the release APK from a version tag (v1.0.0, v1.0.0-rc, ...) and
 # attaches it to the GitHub release for that tag as meliqo-<version>-universal.apk,
 # the name earlier releases used. A tag with a suffix (-rc, -beta) is published as a
 # pre-release, so the app's stable updater never offers it and its beta updater does.
 # To release: bump versionName/versionCode in android/app/build.gradle.kts, commit,
 # then push the tag, e.g. `git tag v1.0.0 && git push origin v1.0.0`.
 #
-# Signing uses the official key, kept only in repository secrets (never in the repo):
+# Signing: no keystore is in use yet, so without secrets the build falls back to
+# the debug key, exactly as a local assembleRelease does (and as the rc/beta
+# releases were signed, so 1.0.0 updates over them). To sign with a real key
+# instead, set these repository secrets (never commit the keystore):
 #   KEYSTORE_BASE64    the .jks/.keystore, base64-encoded
 #   KEYSTORE_PASSWORD  its store password
 #   KEY_ALIAS          the signing key's alias
 #   KEY_PASSWORD       that key's password
-# The build fails without them rather than publishing a debug-signed APK, which
-# could not update an official install.
+# Switching keys later means existing installs cannot update in place and must
+# be uninstalled first.
 
 on:
   push:
@@ -63,16 +66,21 @@ jobs:
           echo "Meliqo $version_name ($GITHUB_REF_NAME)"
 
       # Rebuilds android/keystore.properties (gitignored) from the secrets, the
-      # file app/build.gradle.kts reads to sign releases with the official key.
-      - name: Decode the signing key
+      # file app/build.gradle.kts reads to sign releases. With no secrets set no
+      # file is written and the release falls back to the debug key (see header).
+      - name: Decode the signing key, if one is configured
         env:
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: |
+          if [ -z "$KEYSTORE_BASE64" ]; then
+            echo "No KEYSTORE_BASE64 secret set; building with the debug key."
+            exit 0
+          fi
           missing=""
-          for name in KEYSTORE_BASE64 KEYSTORE_PASSWORD KEY_ALIAS KEY_PASSWORD; do
+          for name in KEYSTORE_PASSWORD KEY_ALIAS KEY_PASSWORD; do
             if [ -z "${!name}" ]; then echo "::error::missing repository secret $name"; missing=1; fi
           done
           [ -z "$missing" ] || exit 1
