@@ -467,7 +467,8 @@ class UpdateChecker(private val context: Context, private val http: OkHttpClient
             else -> InstallStep.START
         }
 
-        /** "1.10.0" is newer than "1.9.2"; anything after a dash ("-beta") is ignored. */
+        /** "1.10.0" is newer than "1.9.2"; anything after a dash ("-beta") is ignored, except that the release
+         * itself ("1.0.0") is newer than its pre-release ("1.0.0-rc"), so a release can update over its rc. */
         fun isNewer(candidate: String, current: String): Boolean {
             fun parts(v: String) = v.substringBefore('-').split('.').map { it.filter(Char::isDigit).toIntOrNull() ?: 0 }
             val a = parts(candidate); val b = parts(current)
@@ -475,7 +476,7 @@ class UpdateChecker(private val context: Context, private val http: OkHttpClient
                 val x = a.getOrElse(i) { 0 }; val y = b.getOrElse(i) { 0 }
                 if (x != y) return x > y
             }
-            return false
+            return '-' !in candidate && '-' in current
         }
 
         /** As [isNewer], but the suffix counts too: "1.0.1-beta.2" is newer than "1.0.1-beta", and a release is newer than its beta. */

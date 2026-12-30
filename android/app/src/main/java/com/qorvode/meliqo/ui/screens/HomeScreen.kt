@@ -236,6 +236,14 @@ internal fun shelfKind(shelf: Shelf): String? {
     return if (videos * 2 > n) HomeSections.KIND_VIDEOS else null
 }
 
+/** Bumped when the Home tab is tapped again while already on Home, so Home refreshes in place (as on pull to refresh) instead of navigating to Home again. */
+internal object HomeTabRetap {
+    var count by mutableIntStateOf(0)
+        private set
+    fun trigger() { count++ }
+    internal fun reset() { count = 0 }
+}
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun HomeScreen(bottomPadding: androidx.compose.ui.unit.Dp) {
@@ -442,6 +450,20 @@ fun HomeScreen(bottomPadding: androidx.compose.ui.unit.Dp) {
     val openItem: (BrowseItem) -> Unit = { nav.open(it, onSong) }
 
     val list = rememberLazyListState()
+    // Pull to refresh, and tapping Home again while on Home: fresh shelves and picks, in place (no re-navigation
+    // to rebuild the page). Your own sections load again too: they're keyed on [refreshes].
+    fun refreshHome() {
+        if (home.refreshing) return
+        standInPicks.value = emptyList(); earlyPicks.value = null; refreshes++
+        home.reload(true); moods.reload(true)
+    }
+    val initialHomeRetap = remember { HomeTabRetap.count }
+    LaunchedEffect(HomeTabRetap.count) {
+        if (HomeTabRetap.count != initialHomeRetap) {
+            refreshHome()
+            if (settings.reduceMotion) list.scrollToItem(0) else list.animateScrollToItem(0)
+        }
+    }
     // Whether Smart Downloads was ever answered (#339): its card shows until it is, and no other offer shows beside it.
     var smartAnswered by remember { mutableStateOf<Boolean?>(null) }
     LaunchedEffect(Unit) { smartAnswered = c.settings.smartDownloadsChosen() }
@@ -451,8 +473,7 @@ fun HomeScreen(bottomPadding: androidx.compose.ui.unit.Dp) {
     Box(Modifier.fillMaxSize()) {
     PullToRefreshBox(
         isRefreshing = home.refreshing,
-        onRefresh = { standInPicks.value = emptyList(); earlyPicks.value = null; refreshes++; home.reload(true); moods.reload(true) },
-        // (Your own sections load again too: they're keyed on [refreshes].)
+        onRefresh = { refreshHome() },
         modifier = Modifier.fillMaxSize(),
     ) {
         LazyColumn(Modifier.fillMaxSize(), state = list, contentPadding = PaddingValues(bottom = bottomPadding + 16.dp)) {

@@ -26,8 +26,8 @@ android {
         applicationId = "com.qorvode.meliqo"
         minSdk = 26
         targetSdk = 36
-        versionCode = 1
-        versionName = "1.0.0-rc"
+        versionCode = 2
+        versionName = "1.0.0"
         vectorDrawables { useSupportLibrary = true }
         // The name under the launcher icon; a side-by-side build (below) is called "Meliqo Dev" so it can't be mistaken for Meliqo.
         manifestPlaceholders["appLabel"] = "@string/app_name"
