@@ -2,8 +2,8 @@
 
 const emptyState = {
   icon: 'radio_button_unchecked',
-  message: 'v1.0.0-rc is available now',
-  sub: 'Meliqo is at release candidate, so there are no reviews to quote yet. Download the RC and tell us what you think on GitHub Issues — official release Jan 1, 2027 on Android, Feb 1, 2027 on Mac, Windows & Linux.',
+  message: 'v1.0.0 is available now',
+  sub: 'Meliqo has just had its first release, so there are no reviews to quote yet. Download it and tell us what you think on GitHub Issues — Mac, Windows & Linux arrive Feb 1, 2027.',
 };
 
 export default function Testimonials() {
@@ -30,7 +30,7 @@ export default function Testimonials() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-40px' }}
           transition={{ duration: 0.4 }}
-          className="max-w-lg mx-auto text-center py-12"
+          className="liquid-glass max-w-lg mx-auto text-center rounded-3xl px-6 py-12"
         >
           <span className="material-symbols-outlined text-on-surface-variant text-5xl mb-5 inline-block">
             {emptyState.icon}

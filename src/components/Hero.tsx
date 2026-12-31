@@ -1,7 +1,9 @@
 ﻿import { motion, useScroll, useTransform } from 'framer-motion';
 import LightRays from './LightRays';
+import { APK_URL, useDownloadCautionClick } from './DownloadCaution';
 
 export default function Hero() {
+  const onDownloadClick = useDownloadCautionClick();
   const { scrollY } = useScroll();
   const y1 = useTransform(scrollY, [0, 800], [0, 160]);
   const opacity = useTransform(scrollY, [0, 500], [1, 0]);
@@ -52,7 +54,7 @@ export default function Hero() {
             transition={{ duration: 0.3, delay: 0.05 }}
             className="section-label mb-6"
           >
-            Your music, refracted — v1.0.0-rc out now · Official Jan 1, 2027
+            Happy New Year · v1.0.0 out now
           </motion.p>
 
           <motion.h1
@@ -76,8 +78,8 @@ export default function Hero() {
           >
             A free YouTube Music app for Android phones and TVs. Lyrics that light
             up word by word, mixes made on your phone — no ads, no tracking. Try the
-            v1.0.0-rc today — official release Jan 1, 2027 on Android, and
-            Feb 1, 2027 on Mac, Windows &amp; Linux.
+            v1.0.0 today on Android — also coming
+            Feb 1, 2027 to Mac, Windows &amp; Linux.
           </motion.p>
 
           <motion.div
@@ -87,14 +89,15 @@ export default function Hero() {
             className="flex flex-wrap gap-3 mb-12"
           >
             <a
-              href="https://github.com/sayyidrafidalhadi/Meliqo/releases/download/v1.0.0-rc/meliqo-1.0.0-rc-universal.apk"
-              className="bg-white text-black font-semibold px-6 py-3 text-xs uppercase tracking-widest hover:opacity-90 transition-opacity"
+              href={APK_URL}
+              onClick={onDownloadClick}
+              className="btn-liquid-glass rounded-full font-semibold px-7 py-3.5 text-xs uppercase tracking-widest"
             >
-              Download the RC APK — free
+              Download the APK — free
             </a>
             <a
               href="#features"
-              className="border border-white/20 text-white font-semibold px-6 py-3 text-xs uppercase tracking-widest hover:bg-white hover:text-black transition-all"
+              className="btn-liquid-glass rounded-full text-white font-semibold px-7 py-3.5 text-xs uppercase tracking-widest"
             >
               See what it does
             </a>
@@ -141,12 +144,12 @@ export default function Hero() {
               initial={{ opacity: 0, x: 40 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ delay: 0.35 + i * 0.06, duration: 0.35 }}
-              className="bg-black/60 backdrop-blur-sm border border-outline-variant px-4 py-3 w-52"
+              className="liquid-glass rounded-2xl px-4 py-3 w-52"
             >
               <p className="text-xs font-semibold text-white tracking-wide mb-1.5">
                 {item.label}
               </p>
-              <div className="h-1 bg-outline-variant overflow-hidden">
+              <div className="h-1 bg-outline-variant overflow-hidden rounded-full">
                 <motion.div
                   initial={{ width: 0 }}
                   animate={{ width: `${item.pct}%` }}

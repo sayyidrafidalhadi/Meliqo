@@ -3,13 +3,22 @@ import { useRef } from 'react';
 import { Download, Layout, Smartphone, ChevronRight, ChevronLeft } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
-const screenshots = [
-  { id: 1, src: '/assets/images/screen_home.jpg', title: 'Curated Home', desc: 'Personalized music recommendations' },
-  { id: 2, src: '/assets/images/screen_library.jpg', title: 'Your Library', desc: 'Sync your favorites across all devices' },
-  { id: 3, src: '/assets/images/screen-categories.jpg', title: 'Global Content', desc: 'Music in over 10+ languages' },
-  { id: 4, src: '/assets/images/screen-signin.jpg', title: 'Seamless Sync', desc: 'One account for all your listening needs' },
-  { id: 5, src: '/assets/images/screen-account.jpg', title: 'Profile Control', desc: 'Manage your listening preferences' },
+// Every screenshot from the official-release capture set (public/screenshots/),
+// in capture order — the slider below walks through all of them.
+const screenshotTitles = [
+  'Home', 'Library', 'Liked Songs', 'Downloads', 'Listen Together', 'Import Playlist', 'Podcasts',
+  'Customize Home', 'Replay', 'Settings', 'Settings', 'Settings', 'Backup & About', 'Theme & Colors',
+  'Text & Icons', 'Player Settings', 'Lyrics & Sing', 'Tabs & Mini Player', 'Playback Settings',
+  'Sound & Quality', 'Gestures & Buttons', 'Downloads & Data', 'Recommendations & History', 'Car',
+  'Speakers, TVs & Browser', 'Accounts & Sharing', 'Language & Region', 'Meliqo Rewind', 'Search',
+  'Audio Search', 'Now Playing', 'Lyrics Minimized', 'Lyrics Maximized', 'Full Screen Canvas',
+  'Canvas', 'Options', 'Queue',
 ];
+const screenshots = screenshotTitles.map((title, i) => ({
+  id: i + 1,
+  src: `/screenshots/screenshot-${String(i + 1).padStart(2, '0')}.jpg`,
+  title,
+}));
 
 export default function AppShowcase() {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -37,13 +46,13 @@ export default function AppShowcase() {
       <div className="max-w-7xl mx-auto mb-32">
         <div className="grid lg:grid-cols-2 gap-20 items-center">
           <motion.div style={{ opacity }}>
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass border-white/10 text-emerald-400 text-sm font-semibold mb-6">
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass border-white/10 text-white text-sm font-semibold mb-6">
               <Layout className="w-4 h-4" />
               Unified Experience
             </div>
             <h2 className="text-4xl md:text-5xl font-bold font-display mb-8 leading-tight">
               A Platform Built for <br />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-emerald-600">Pure Listening.</span>
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-white to-zinc-500">Pure Listening.</span>
             </h2>
             <p className="text-zinc-400 text-lg mb-10 max-w-lg">
               Switch seamlessly between devices. Your listening journey continues wherever you are, ad-free and focused.
@@ -52,11 +61,11 @@ export default function AppShowcase() {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
               {[
                 { title: 'Desktop Apps', icon: Layout, desc: 'Mac · Windows · Linux — official Feb 1, 2027' },
-                { title: 'Mobile & TV', icon: Smartphone, desc: 'Android RC now — official Jan 1, 2027' },
+                { title: 'Mobile & TV', icon: Smartphone, desc: 'Android out now — v1.0.0' },
               ].map((item, i) => (
-                <div key={i} className="p-6 rounded-2xl glass-dark border-white/5 hover:border-emerald-500/20 transition-colors group">
+                <div key={i} className="liquid-glass p-6 rounded-3xl hover:border-white/30 transition-colors group">
                   <div className="w-12 h-12 rounded-xl bg-zinc-900 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
-                    <item.icon className="w-6 h-6 text-emerald-500" />
+                    <item.icon className="w-6 h-6 text-white" />
                   </div>
                   <h4 className="font-bold text-white mb-1">{item.title}</h4>
                   <p className="text-xs text-zinc-500">{item.desc}</p>
@@ -69,12 +78,12 @@ export default function AppShowcase() {
             {/* Main Desktop Preview */}
             <motion.div
               style={{ opacity }}
-              className="relative z-10 w-full aspect-video rounded-2xl md:rounded-3xl border-[4px] md:border-[8px] border-zinc-900 bg-zinc-950 overflow-hidden shadow-2xl shadow-emerald-500/5"
+              className="relative z-10 w-full aspect-video rounded-2xl md:rounded-3xl border-[4px] md:border-[8px] border-zinc-900 bg-zinc-950 overflow-hidden shadow-2xl shadow-white/5"
             >
                <div className="absolute top-0 left-0 w-full h-6 md:h-8 bg-zinc-900 flex items-center px-4 gap-1.5 md:gap-2">
-                  <div className="w-1.5 h-1.5 md:w-2 md:h-2 rounded-full bg-red-500/50" />
-                  <div className="w-1.5 h-1.5 md:w-2 md:h-2 rounded-full bg-amber-500/50" />
-                  <div className="w-1.5 h-1.5 md:w-2 md:h-2 rounded-full bg-emerald-500/50" />
+                  <div className="w-1.5 h-1.5 md:w-2 md:h-2 rounded-full bg-white/25" />
+                  <div className="w-1.5 h-1.5 md:w-2 md:h-2 rounded-full bg-white/40" />
+                  <div className="w-1.5 h-1.5 md:w-2 md:h-2 rounded-full bg-white/60" />
                </div>
                <div className="pt-10 md:pt-14 p-4 md:p-8 grid grid-cols-12 gap-4 md:gap-6 h-full">
                   <div className="col-span-3 space-y-3 md:space-y-4">
@@ -88,7 +97,7 @@ export default function AppShowcase() {
                         <div key={i} className="aspect-square rounded-xl md:rounded-2xl bg-zinc-900" />
                       ))}
                     </div>
-                    <div className="h-24 md:h-40 rounded-xl md:rounded-2xl bg-gradient-to-br from-emerald-500/10 to-transparent border border-white/5" />
+                    <div className="h-24 md:h-40 rounded-xl md:rounded-2xl bg-gradient-to-br from-white/10 to-transparent border border-white/5" />
                   </div>
                </div>
             </motion.div>
@@ -98,7 +107,7 @@ export default function AppShowcase() {
               style={{ y: y1 }}
               className="absolute -bottom-12 -right-4 md:-right-12 z-20 w-32 md:w-56 aspect-[9/19] rounded-[24px] md:rounded-[40px] border-[3px] md:border-[6px] border-zinc-900 bg-black shadow-2xl overflow-hidden"
             >
-              <img src="/assets/images/screen_home.jpg" alt="Meliqo mobile app home screen showing curated music recommendations" loading="lazy" className="w-full h-full object-cover" />
+              <img src="/screenshots/screenshot-01.jpg" alt="Meliqo mobile app home screen showing curated music recommendations" loading="lazy" className="w-full h-full object-cover" />
             </motion.div>
             
             {/* Floating Mobile Preview 2 */}
@@ -106,7 +115,7 @@ export default function AppShowcase() {
               style={{ y: y2 }}
               className="absolute -top-8 -left-4 md:-left-12 z-0 w-28 md:w-48 aspect-[9/19] rounded-[20px] md:rounded-[36px] border-[3px] md:border-[6px] border-zinc-900 bg-black shadow-2xl overflow-hidden opacity-40 grayscale group-hover:grayscale-0 transition-all"
             >
-              <img src="/assets/images/screen_library.jpg" alt="Meliqo library screen showing saved playlists and favorites" loading="lazy" className="w-full h-full object-cover" />
+              <img src="/screenshots/screenshot-02.jpg" alt="Meliqo library screen showing saved playlists and favorites" loading="lazy" className="w-full h-full object-cover" />
             </motion.div>
           </div>
         </div>
@@ -146,11 +155,10 @@ export default function AppShowcase() {
               className="relative flex-none w-64 md:w-72 snap-center group"
             >
               <div className="aspect-[9/19] rounded-[32px] border-[6px] border-zinc-900 overflow-hidden shadow-2xl mb-6 bg-zinc-900">
-                <img src={ss.src} alt={ss.title} loading="lazy" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                <img src={ss.src} alt={`Meliqo screenshot ${ss.id}`} loading="lazy" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
               </div>
               <div className="px-4">
                 <h4 className="font-bold text-white text-lg mb-1">{ss.title}</h4>
-                <p className="text-zinc-500 text-sm">{ss.desc}</p>
               </div>
             </motion.div>
           ))}

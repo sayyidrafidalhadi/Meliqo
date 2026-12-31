@@ -98,7 +98,7 @@ export default function AudioStandard() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-40px' }}
               transition={{ duration: 0.35, delay: i * 0.04 }}
-              className="bg-black/40 border border-outline-variant p-6 md:p-7 hover:border-white/20 transition-colors"
+              className="liquid-glass rounded-3xl p-6 md:p-7 hover:border-white/30 transition-colors"
             >
               <div className="flex items-center gap-3 mb-4">
                 <span className="material-symbols-outlined text-white text-xl">{p.icon}</span>
@@ -126,7 +126,7 @@ export default function AudioStandard() {
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.2, delay: i * 0.02 }}
-                className="px-3 py-1.5 border border-outline-variant text-xs text-on-surface-variant font-medium hover:border-white hover:text-white transition-colors cursor-default"
+                className="liquid-glass rounded-full px-4 py-2 text-xs text-on-surface-variant font-medium hover:text-white transition-colors cursor-default"
               >
                 {tag}
               </motion.span>

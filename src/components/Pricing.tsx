@@ -45,7 +45,7 @@ export default function Pricing() {
             viewport={{ once: true, margin: '-60px' }}
                         transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }
 }
-            className="border border-outline-variant p-8 md:p-10 flex flex-col bg-black/30 hover:border-white/20 transition-colors"
+            className="liquid-glass rounded-3xl p-8 md:p-10 flex flex-col hover:border-white/30 transition-colors"
           >
             <p className="overline text-on-surface-variant mb-1">Meliqo</p>
             <div className="flex items-baseline gap-1 mb-2">
@@ -55,8 +55,8 @@ export default function Pricing() {
             <p className="body-sm mb-8 mt-3">
               No premium tier, no paywall, no trial that expires. Playback, lyrics,
               downloads, widgets, TV support and personalization — all included. You are
-              getting the RC today; the official release is Jan 1, 2027 on Android and
-              Feb 1, 2027 on Mac, Windows &amp; Linux — still ₹0.
+              getting v1.0.0 today on Android; Mac, Windows &amp; Linux follow
+              Feb 1, 2027 — still ₹0.
             </p>
             <ul className="w-full space-y-3 mb-8 flex-1">
               {freeFeatures.map((f) => (
@@ -79,16 +79,16 @@ export default function Pricing() {
               backgroundColor="#ffffff"
               glowColor="0 0 0"
               glowIntensity={0.6}
-              borderRadius={0}
+              borderRadius={24}
               glowRadius={20}
               edgeSensitivity={25}
               coneSpread={20}
-              colors={['#059669', '#10b981', '#34d399']}
+              colors={['#ffffff', '#a3a3a3', '#525252']}
               fillOpacity={0.15}
-              className="bg-white text-black h-full"
+              className="bg-white text-black h-full rounded-3xl"
             >
               <div className="p-8 md:p-10 flex flex-col flex-1">
-                <span className="absolute top-0 right-0 bg-black text-white px-4 py-1 text-[10px] font-bold uppercase tracking-widest">
+                <span className="absolute top-0 right-0 bg-black text-white px-4 py-1 text-[10px] font-bold uppercase tracking-widest rounded-bl-2xl rounded-tr-3xl">
                   Optional
                 </span>
                 <p className="overline text-zinc-500 mb-1">Support Meliqo</p>

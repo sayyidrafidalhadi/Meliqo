@@ -53,11 +53,11 @@
 
 <nav class="sticky top-0 left-0 w-full z-50 nav-blur border-b border-outline-variant py-4">
   <div class="max-w-[1200px] mx-auto px-5 md:px-10 flex items-center justify-between">
-    <a href="index.html" class="flex items-center gap-2.5 group">
-      <span class="material-symbols-outlined text-white text-2xl group-hover:rotate-12 transition-transform">graphic_eq</span>
-      <span class="text-lg font-extrabold tracking-tight text-white">Meliqo</span>
+    <a href="index.html" class="flex items-center gap-2 group">
+      <img src="icon-transparent.png" alt="" class="h-6 w-auto" />
+      <span class="text-base font-bold tracking-tight text-white">Meliqo</span>
     </a>
-    <a href="index.html" class="flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-on-surface-variant hover:text-white transition-colors border border-outline-variant px-3 py-2 hover:border-white">
+    <a href="index.html" class="flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-on-surface-variant hover:text-white transition-colors liquid-glass rounded-full px-4 py-2">
       <span class="material-symbols-outlined text-base">arrow_back</span>
       Back to Home
     </a>
@@ -153,23 +153,23 @@
 
   <section>
     <h2 class="text-xl md:text-2xl font-extrabold text-white mb-6 tracking-tight" style="letter-spacing: -0.02em">By region</h2>
-    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-px bg-outline-variant">
-      <div class="bg-black p-5">
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="liquid-glass rounded-3xl p-5">
         <p class="text-[10px] uppercase tracking-widest text-on-surface-variant font-semibold mb-2">North America</p>
         <div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-white"></span><span class="text-sm font-bold text-white">Operational</span></div>
         <p class="text-xs text-on-surface-variant mt-2">12ms p50 latency</p>
       </div>
-      <div class="bg-black p-5">
+      <div class="liquid-glass rounded-3xl p-5">
         <p class="text-[10px] uppercase tracking-widest text-on-surface-variant font-semibold mb-2">Europe</p>
         <div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-white"></span><span class="text-sm font-bold text-white">Operational</span></div>
         <p class="text-xs text-on-surface-variant mt-2">14ms p50 latency</p>
       </div>
-      <div class="bg-black p-5">
+      <div class="liquid-glass rounded-3xl p-5">
         <p class="text-[10px] uppercase tracking-widest text-on-surface-variant font-semibold mb-2">Middle East &amp; Africa</p>
         <div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-white"></span><span class="text-sm font-bold text-white">Operational</span></div>
         <p class="text-xs text-on-surface-variant mt-2">22ms p50 latency</p>
       </div>
-      <div class="bg-black p-5">
+      <div class="liquid-glass rounded-3xl p-5">
         <p class="text-[10px] uppercase tracking-widest text-on-surface-variant font-semibold mb-2">Asia &amp; Pacific</p>
         <div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-white"></span><span class="text-sm font-bold text-white">Operational</span></div>
         <p class="text-xs text-on-surface-variant mt-2">28ms p50 latency</p>
@@ -180,15 +180,15 @@
   <section>
     <h2 class="text-xl md:text-2xl font-extrabold text-white mb-6 tracking-tight" style="letter-spacing: -0.02em">Recent incidents</h2>
     <div class="space-y-px bg-outline-variant border border-outline-variant">
-      <div class="bg-black p-5 md:p-6">
+      <div class="liquid-glass rounded-3xl p-5 md:p-6">
         <div class="flex flex-wrap items-baseline gap-3 mb-2">
-          <span class="text-[10px] uppercase tracking-widest font-bold text-white border border-white px-2 py-0.5">Resolved</span>
+          <span class="text-[10px] uppercase tracking-widest font-bold text-white liquid-glass rounded-full border border-white px-2 py-0.5">Resolved</span>
           <span class="text-xs text-on-surface-variant uppercase tracking-widest">June 14, 2026 · 11:42 UTC · 23 min</span>
         </div>
         <h3 class="text-base font-bold text-white mb-2 tracking-tight">Elevated 5xx on the Library API</h3>
         <p class="text-sm text-on-surface-variant leading-relaxed">A misconfigured cache invalidation rule caused intermittent 5xx responses on the /v1/me/likes endpoint for Premium users. The rule was reverted and a safety check was added to prevent recurrence. Postmortem published on the blog.</p>
       </div>
-      <div class="bg-black p-5 md:p-6">
+      <div class="liquid-glass rounded-3xl p-5 md:p-6">
         <div class="flex flex-wrap items-baseline gap-3 mb-2">
           <span class="text-[10px] uppercase tracking-widest font-bold text-white/80 border border-white/60 px-2 py-0.5">Resolved</span>
           <span class="text-xs text-on-surface-variant uppercase tracking-widest">May 30, 2026 · 18:10 UTC · 8 min</span>
@@ -196,7 +196,7 @@
         <h3 class="text-base font-bold text-white mb-2 tracking-tight">Android auth failures</h3>
         <p class="text-sm text-on-surface-variant leading-relaxed">Tokens were not being refreshed correctly on Android 11.0+. A hotfix was rolled out via the Play Store track within 8 minutes. No data was affected.</p>
       </div>
-      <div class="bg-black p-5 md:p-6">
+      <div class="liquid-glass rounded-3xl p-5 md:p-6">
         <div class="flex flex-wrap items-baseline gap-3 mb-2">
           <span class="text-[10px] uppercase tracking-widest font-bold text-white/80 border border-white/60 px-2 py-0.5">Resolved</span>
           <span class="text-xs text-on-surface-variant uppercase tracking-widest">April 22, 2026 · 02:00 UTC · 41 min</span>
@@ -207,16 +207,16 @@
     </div>
   </section>
 
-  <section class="grid sm:grid-cols-3 gap-px bg-outline-variant">
-    <div class="bg-black p-5 text-center">
+  <section class="grid sm:grid-cols-3 gap-4">
+    <div class="liquid-glass rounded-3xl p-5 text-center">
       <p class="text-3xl md:text-4xl font-extrabold text-white tracking-tight mb-1">99.98%</p>
       <p class="text-xs text-on-surface-variant uppercase tracking-widest font-semibold">30-day uptime</p>
     </div>
-    <div class="bg-black p-5 text-center">
+    <div class="liquid-glass rounded-3xl p-5 text-center">
       <p class="text-3xl md:text-4xl font-extrabold text-white tracking-tight mb-1">2</p>
       <p class="text-xs text-on-surface-variant uppercase tracking-widest font-semibold">Incidents in 30 days</p>
     </div>
-    <div class="bg-black p-5 text-center">
+    <div class="liquid-glass rounded-3xl p-5 text-center">
       <p class="text-3xl md:text-4xl font-extrabold text-white tracking-tight mb-1">19 min</p>
       <p class="text-xs text-on-surface-variant uppercase tracking-widest font-semibold">Mean time to resolve</p>
     </div>

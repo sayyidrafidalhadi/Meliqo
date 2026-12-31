@@ -4,7 +4,7 @@ const steps = [
   {
     n: '01',
     title: 'Download the APK',
-    body: 'Get the v1.0.0-rc APK on your phone — Android 8.0 or newer. On a TV, type code 8986606 into the Downloader app. (Official release: Jan 1, 2027 on Android.)',
+    body: 'Get the v1.0.0 APK on your phone — Android 8.0 or newer. On a TV, type code 8986606 into the Downloader app.',
     width: 'md:w-[30%]',
     offset: 'md:mt-8',
   },
@@ -50,7 +50,7 @@ export default function HowItWorks() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-60px' }}
               transition={{ duration: 0.4, delay: i * 0.08, ease: [0.16, 1, 0.3, 1] }}
-              className={`${s.width} ${s.offset} md:px-4`}
+              className={`${s.width} ${s.offset} liquid-glass rounded-3xl p-6 md:p-7`}
             >
               <span className="block text-6xl md:text-7xl font-black text-outline tracking-tighter mb-4" style={{ fontVariantNumeric: 'tabular-nums' }}>
                 {s.n}

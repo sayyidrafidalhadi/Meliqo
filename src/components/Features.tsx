@@ -28,7 +28,7 @@ const cards: Card[] = [
             whileInView={{ height: `${15 + Math.abs(Math.sin(i * 0.7)) * 85}%` }}
             viewport={{ once: false }}
             transition={{ duration: 0.6, delay: i * 0.008, repeat: Infinity, repeatType: 'reverse', ease: 'easeInOut' }}
-            className="flex-1 bg-white/30"
+            className="flex-1 bg-white/30 rounded-full"
           />
         ))}
       </div>
@@ -50,7 +50,7 @@ const cards: Card[] = [
     detail: (
       <div className="mt-5 grid grid-cols-3 gap-2">
         {['history', 'queue_music', 'library_music', 'album', 'download', 'cast'].map((ic) => (
-          <div key={ic} className="aspect-square border border-outline-variant flex items-center justify-center bg-black/20">
+          <div key={ic} className="liquid-glass aspect-square rounded-2xl flex items-center justify-center">
             <span className="material-symbols-outlined text-white/50 text-xl">{ic}</span>
           </div>
         ))}
@@ -108,6 +108,7 @@ export default function Features() {
 
         <div className="grid grid-cols-1 md:grid-cols-4 gap-4 md:gap-5">
           {cards.map((c, i) => {
+            const glow = c.title === 'Canvas, your music, moving' || c.title === 'No account needed';
             const card = (
               <motion.div
                 key={c.title}
@@ -115,10 +116,12 @@ export default function Features() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-40px' }}
                 transition={{ duration: 0.35, delay: i * 0.04, ease: [0.16, 1, 0.3, 1] }}
-                className={`${c.width} ${c.height} relative p-6 md:p-8 flex flex-col border transition-all duration-300 ${
-                  c.accent
-                    ? 'bg-white text-black border-white'
-                    : 'bg-black/30 border-outline-variant hover:border-white/30'
+                className={`${glow ? 'flex-1' : `${c.width} ${c.height} rounded-3xl`} relative p-6 md:p-8 flex flex-col transition-all duration-300 ${
+                  glow
+                    ? 'bg-transparent'
+                    : c.accent
+                      ? 'bg-white text-black border border-white'
+                      : 'liquid-glass hover:border-white/30'
                 }`}
               >
                 <span
@@ -143,18 +146,18 @@ export default function Features() {
               </motion.div>
             );
 
-            if (c.title === 'Canvas, your music, moving' || c.title === 'No account needed') {
+            if (glow) {
               return (
                 <BorderGlow
                   key={c.title}
                   backgroundColor="#0a0a0a"
-                  glowColor="160 60 50"
+                  glowColor="0 0% 90%"
                   glowIntensity={0.7}
-                  borderRadius={0}
+                  borderRadius={24}
                   glowRadius={24}
                   edgeSensitivity={28}
                   coneSpread={22}
-                  colors={['#059669', '#10b981', '#34d399']}
+                  colors={['#ffffff', '#a3a3a3', '#525252']}
                   fillOpacity={0.1}
                   className={`${c.width} ${c.height}`}
                 >

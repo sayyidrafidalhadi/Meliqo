@@ -71,7 +71,7 @@ export default function ContentCategories() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-40px' }}
               transition={{ duration: 0.3, delay: i * 0.03 }}
-              className={`bg-black/30 border border-outline-variant p-6 md:p-8 hover:border-white/20 transition-all ${
+              className={`liquid-glass rounded-3xl p-6 md:p-8 hover:border-white/30 transition-all ${
                 i === 0 || i === 5 ? 'md:col-span-1' : ''
               }`}
             >

@@ -79,7 +79,7 @@ export default function Footer() {
             </p>
             <p className="text-[11px] text-on-surface-variant/70 leading-relaxed max-w-xs mb-6">
               Independent and unofficial. Not affiliated with Google, YouTube or YouTube Music.
-              v1.0.0-rc out now — official Jan 1, 2027 (Android), Feb 1, 2027 (Mac, Windows &amp; Linux).
+              v1.0.0 out now on Android — Mac, Windows &amp; Linux Feb 1, 2027.
             </p>
             <form
               onSubmit={(e) => {
@@ -98,11 +98,11 @@ export default function Footer() {
                 ref={emailRef}
                 type="email"
                 placeholder="you@example.com"
-                className="flex-1 bg-transparent border border-outline-variant px-3 py-2.5 text-sm text-white placeholder:text-on-surface-variant focus:border-white focus:outline-none transition-colors"
+                className="liquid-glass flex-1 rounded-full px-4 py-2.5 text-sm text-white placeholder:text-on-surface-variant focus:border-white focus:outline-none transition-colors"
               />
               <button
                 type="submit"
-                className="bg-white text-black text-xs font-bold uppercase tracking-widest px-5 py-2.5 whitespace-nowrap hover:opacity-90 transition-opacity"
+                className="btn-liquid-glass rounded-full text-xs font-bold uppercase tracking-widest px-5 py-2.5 whitespace-nowrap"
               >
                 Subscribe
               </button>
@@ -155,7 +155,7 @@ export default function Footer() {
                 key={s.label}
                 href={s.href}
                 aria-label={s.label}
-                className="w-9 h-9 border border-outline-variant flex items-center justify-center text-on-surface-variant hover:text-white hover:border-white transition-all"
+                className="liquid-glass w-9 h-9 rounded-full flex items-center justify-center text-on-surface-variant hover:text-white transition-all"
               >
                 <span className="material-symbols-outlined text-lg">{s.icon}</span>
               </a>

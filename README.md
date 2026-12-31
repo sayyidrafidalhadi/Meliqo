@@ -9,15 +9,13 @@ A free YouTube Music app for Android phones and TVs.<br>
 Lyrics that light up word by word, mixes made on your phone, and no ads or tracking.<br>
 <sub>Initial release: v1.0.0</sub>
 
-[![Latest release](https://img.shields.io/github/v/release/sayyidrafidalhadi/meliqo-app?label=download&color=7c4dff)](https://github.com/sayyidrafidalhadi/Meliqo/releases/download/v1.0.0-beta/meliqo-1.0.0-beta-universal.apk)
+[![Latest release](https://img.shields.io/github/v/release/sayyidrafidalhadi/Meliqo?label=download&color=7c4dff)](https://github.com/sayyidrafidalhadi/Meliqo/releases/download/v1.0.0/meliqo-1.0.0-universal.apk)
 ![Android 8.0+](https://img.shields.io/badge/Android-8.0%2B-3ddc84?logo=android&logoColor=white)
 [![License: GPL-3.0-or-later](https://img.shields.io/badge/license-GPL--3.0--or--later-blue)](LICENSE)
 [![Support with UPI](https://img.shields.io/badge/UPI-9526755210--1%40nyes-orange?logo=googlepay&logoColor=white)](upi://pay?pa=9526755210-1@nyes&pn=Meliqo&cu=INR)
 
-### [⬇ Download Meliqo.apk](https://github.com/sayyidrafidalhadi/Meliqo/releases/download/v1.0.0-beta/meliqo-1.0.0-beta-universal.apk)
+### [⬇ Download Meliqo.apk](https://github.com/sayyidrafidalhadi/Meliqo/releases/download/v1.0.0/meliqo-1.0.0-universal.apk)
 
-
-<img src="docs/screenshots/canvas-loop.webp" width="100%" alt="Canvas — your music, moving: a looping video fills the player">
 
 </div>
 
@@ -26,7 +24,7 @@ Lyrics that light up word by word, mixes made on your phone, and no ads or track
 
 ## Install
 
-1. Download **[Meliqo-v1.0.0-beta-universal.apk](https://github.com/sayyidrafidalhadi/Meliqo/releases/download/v1.0.0-beta/meliqo-1.0.0-beta-universal.apk)** on your phone (Android 8.0 or newer).
+1. Download **[Meliqo-v1.0.0-universal.apk](https://github.com/sayyidrafidalhadi/Meliqo/releases/download/v1.0.0/meliqo-1.0.0-universal.apk)** on your phone (Android 8.0 or newer).
 2. Open it. Android will ask you to allow installs from your browser or file manager.
 3. That's it. You can sign in with your YouTube Music account to sync your library, or skip that.
 
@@ -57,8 +55,8 @@ This is the first beta release of **Meliqo** (formerly an internal Prism build),
 
 <table>
 <tr>
-<td width="25%"><img src="docs/screenshots/canvas-full.jpg" alt="Full-screen Canvas player"></td>
-<td width="25%"><img src="docs/screenshots/canvas-quiet.jpg" alt="Quiet Canvas loop with just the title"></td>
+<td width="25%"><img src="docs/screenshots/screenshot-31.jpg" width="180" alt="Meliqo screenshot: Now Playing"></td>
+<td width="25%"><img src="docs/screenshots/screenshot-34.jpg" width="180" alt="Meliqo screenshot: Full Screen Canvas"></td>
 <td width="50%">
 
 ### Canvas — your music, moving
@@ -67,9 +65,9 @@ Turn a song into a full-screen loop from its music video or animated cover. Keep
 </td>
 </tr>
 <tr>
-<td><img src="docs/screenshots/canvas-keep-lyrics.jpg" alt="Canvas settings: loops, full screen, keep lyrics showing"></td>
-<td><img src="docs/screenshots/canvas-menu.jpg" alt="The playing menu"></td>
-<td>
+<td width="25%"><img src="docs/screenshots/screenshot-32.jpg" width="180" alt="Meliqo screenshot: Lyrics Minimized"></td>
+<td width="25%"><img src="docs/screenshots/screenshot-36.jpg" width="180" alt="Meliqo screenshot: Options"></td>
+<td width="50%">
 
 ### Canvas your way, from the playing menu
 Choose loops from music videos, show Canvas full screen or on the cover, keep lyrics and controls showing, and use lighter loops when data matters. The playing menu also puts Speed & pitch, casting to a speaker or TV, Immersive mode, Download video and Listen together one tap away.
@@ -77,9 +75,9 @@ Choose loops from music videos, show Canvas full screen or on the cover, keep ly
 </td>
 </tr>
 <tr>
-<td><img src="docs/screenshots/dj.jpg" alt="DJ mode in the queue"></td>
-<td><img src="docs/screenshots/equalizer.jpg" alt="10-band equalizer"></td>
-<td>
+<td width="25%"><img src="docs/screenshots/screenshot-37.jpg" width="180" alt="Meliqo screenshot: Queue"></td>
+<td width="25%"><img src="docs/screenshots/screenshot-20.jpg" width="180" alt="Meliqo screenshot: Sound & Quality"></td>
+<td width="50%">
 
 ### DJ mode and sound
 **DJ mode** reads the key and tempo of every song in your queue and puts them in an order that blends — Steady, Build up, or Wind down. Shape the sound with a 10-band equalizer and presets, plus headphone correction for your headphones.
@@ -87,9 +85,9 @@ Choose loops from music videos, show Canvas full screen or on the cover, keep ly
 </td>
 </tr>
 <tr>
-<td><img src="docs/screenshots/account.jpg" alt="Meliqo Account in Settings"></td>
-<td><img src="docs/screenshots/bring-history.jpg" alt="Accounts and sharing, including Bring your history"></td>
-<td>
+<td width="25%"><img src="docs/screenshots/screenshot-26.jpg" width="180" alt="Meliqo screenshot: Accounts & Sharing"></td>
+<td width="25%"><img src="docs/screenshots/screenshot-23.jpg" width="180" alt="Meliqo screenshot: Recommendations & History"></td>
+<td width="50%">
 
 ### No account needed — bring your history if you want
 Make playlists and save albums without signing in, or sign in with YouTube Music to sync your library. Bring your plays and playlists from Spotify, YouTube Music or Last.fm — they stay on your phone. Last.fm, Spotify and Discord are optional extras you turn on yourself.
@@ -98,6 +96,45 @@ Make playlists and save albums without signing in, or sign in with YouTube Music
 </tr>
 </table>
 
+## Screenshots
+
+<div style="overflow-x:auto; white-space:nowrap;">
+
+<table>
+<tr>
+<td><img src="docs/screenshots/screenshot-01.jpg" width="180" alt="Meliqo screenshot: Home"></td>
+<td><img src="docs/screenshots/screenshot-02.jpg" width="180" alt="Meliqo screenshot: Library"></td>
+<td><img src="docs/screenshots/screenshot-03.jpg" width="180" alt="Meliqo screenshot: Liked Songs"></td>
+<td><img src="docs/screenshots/screenshot-04.jpg" width="180" alt="Meliqo screenshot: Downloads"></td>
+<td><img src="docs/screenshots/screenshot-05.jpg" width="180" alt="Meliqo screenshot: Listen Together"></td>
+<td><img src="docs/screenshots/screenshot-06.jpg" width="180" alt="Meliqo screenshot: Import Playlist"></td>
+<td><img src="docs/screenshots/screenshot-07.jpg" width="180" alt="Meliqo screenshot: Podcasts"></td>
+<td><img src="docs/screenshots/screenshot-08.jpg" width="180" alt="Meliqo screenshot: Customize Home"></td>
+<td><img src="docs/screenshots/screenshot-09.jpg" width="180" alt="Meliqo screenshot: Replay"></td>
+<td><img src="docs/screenshots/screenshot-10.jpg" width="180" alt="Meliqo screenshot: Settings"></td>
+<td><img src="docs/screenshots/screenshot-11.jpg" width="180" alt="Meliqo screenshot: Settings"></td>
+<td><img src="docs/screenshots/screenshot-12.jpg" width="180" alt="Meliqo screenshot: Settings"></td>
+<td><img src="docs/screenshots/screenshot-13.jpg" width="180" alt="Meliqo screenshot: Backup & About"></td>
+<td><img src="docs/screenshots/screenshot-14.jpg" width="180" alt="Meliqo screenshot: Theme & Colors"></td>
+<td><img src="docs/screenshots/screenshot-15.jpg" width="180" alt="Meliqo screenshot: Text & Icons"></td>
+<td><img src="docs/screenshots/screenshot-16.jpg" width="180" alt="Meliqo screenshot: Player Settings"></td>
+<td><img src="docs/screenshots/screenshot-17.jpg" width="180" alt="Meliqo screenshot: Lyrics & Sing"></td>
+<td><img src="docs/screenshots/screenshot-18.jpg" width="180" alt="Meliqo screenshot: Tabs & Mini Player"></td>
+<td><img src="docs/screenshots/screenshot-19.jpg" width="180" alt="Meliqo screenshot: Playback Settings"></td>
+<td><img src="docs/screenshots/screenshot-21.jpg" width="180" alt="Meliqo screenshot: Gestures & Buttons"></td>
+<td><img src="docs/screenshots/screenshot-22.jpg" width="180" alt="Meliqo screenshot: Downloads & Data"></td>
+<td><img src="docs/screenshots/screenshot-24.jpg" width="180" alt="Meliqo screenshot: Car"></td>
+<td><img src="docs/screenshots/screenshot-25.jpg" width="180" alt="Meliqo screenshot: Speakers, TVs & Browser"></td>
+<td><img src="docs/screenshots/screenshot-27.jpg" width="180" alt="Meliqo screenshot: Language & Region"></td>
+<td><img src="docs/screenshots/screenshot-28.jpg" width="180" alt="Meliqo screenshot: Meliqo Rewind"></td>
+<td><img src="docs/screenshots/screenshot-29.jpg" width="180" alt="Meliqo screenshot: Search"></td>
+<td><img src="docs/screenshots/screenshot-30.jpg" width="180" alt="Meliqo screenshot: Audio Search"></td>
+<td><img src="docs/screenshots/screenshot-33.jpg" width="180" alt="Meliqo screenshot: Lyrics Maximized"></td>
+<td><img src="docs/screenshots/screenshot-35.jpg" width="180" alt="Meliqo screenshot: Canvas"></td>
+</tr>
+</table>
+
+</div>
 ### Meliqo on your TV
 
 Big lyrics, music videos and Sing, with screens made for a remote. Your phone can act as the remote too, and sign the TV in for you.

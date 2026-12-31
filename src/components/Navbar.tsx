@@ -1,5 +1,6 @@
 ﻿import { useState, useEffect } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
+import { APK_URL, useDownloadCautionClick } from './DownloadCaution';
 
 const links = [
   { name: 'Features', href: '#features' },
@@ -8,10 +9,8 @@ const links = [
   { name: 'FAQ', href: '#faq' },
 ];
 
-const APK_URL =
-  'https://github.com/sayyidrafidalhadi/Meliqo/releases/download/v1.0.0-rc/meliqo-1.0.0-rc-universal.apk';
-
 export default function Navbar() {
+  const onDownloadClick = useDownloadCautionClick();
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState('#hero');
 
@@ -65,9 +64,10 @@ export default function Navbar() {
             ))}
             <a
               href={APK_URL}
-              className="ml-2 bg-white text-black font-semibold px-4 py-2 text-xs uppercase tracking-widest hover:opacity-90 transition-opacity"
+              onClick={onDownloadClick}
+              className="btn-liquid-glass ml-2 rounded-full font-semibold px-4 py-2 text-xs uppercase tracking-widest"
             >
-              Download RC
+              Download APK
             </a>
           </div>
 
@@ -124,13 +124,13 @@ export default function Navbar() {
               ))}
               <motion.a
                 href={APK_URL}
-                onClick={() => setOpen(false)}
+                onClick={(e) => { onDownloadClick(e); setOpen(false); }}
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.3, duration: 0.4 }}
-                className="bg-white text-black font-semibold px-6 py-3 text-xs uppercase tracking-widest hover:opacity-90 transition-opacity"
+                className="btn-liquid-glass rounded-full font-semibold px-7 py-3.5 text-xs uppercase tracking-widest"
               >
-                Download RC APK — v1.0.0-rc
+                Download APK — v1.0.0
               </motion.a>
             </div>
 

@@ -4,7 +4,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 const faqs = [
   {
     q: 'Is Meliqo really free?',
-    a: 'Yes — ₹0, forever. There is no premium tier, no paywall and no ads. Playback, word-by-word lyrics, downloads, widgets, TV support and personalization are all included from day one. Meliqo is built in spare time; optional UPI tips (9526755210-1@nyes) help, and none is expected. Today\u2019s release is the v1.0.0-rc; the official release is Jan 1, 2027 on Android and Feb 1, 2027 on Mac, Windows & Linux — still free.',
+    a: 'Yes — ₹0, forever. There is no premium tier, no paywall and no ads. Playback, word-by-word lyrics, downloads, widgets, TV support and personalization are all included from day one. Meliqo is built in spare time; optional UPI tips (9526755210-1@nyes) help, and none is expected. Today’s release is v1.0.0 on Android, with Mac, Windows & Linux following Feb 1, 2027 — still free.',
   },
   {
     q: 'Do I need an account?',
@@ -12,7 +12,7 @@ const faqs = [
   },
   {
     q: 'Which devices does Meliqo run on?',
-    a: 'The RC runs today on Android 8.0 or newer phones and tablets, plus Android TV and Google TV — type code 8986606 into the Downloader app on the TV, or share Meliqo from your phone (Settings → Speakers, TVs & browser). It also casts to Chromecast and works with Android Auto. Official release: Jan 1, 2027 for Android, and Feb 1, 2027 for Mac, Windows and Linux.',
+    a: 'v1.0.0 runs today on Android 8.0 or newer phones and tablets, plus Android TV and Google TV — type code 8986606 into the Downloader app on the TV, or share Meliqo from your phone (Settings → Speakers, TVs & browser). It also casts to Chromecast and works with Android Auto. Mac, Windows and Linux arrive Feb 1, 2027.',
   },
   {
     q: 'Is Meliqo affiliated with Google or YouTube?',
@@ -111,7 +111,7 @@ export default function FAQ() {
             </p>
             <a
               href="https://github.com/sayyidrafidalhadi/Meliqo/issues"
-              className="inline-flex items-center gap-2 text-sm font-semibold text-white border-b border-white pb-1 hover:opacity-70 transition-opacity"
+              className="btn-liquid-glass inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold text-white"
             >
               github.com/sayyidrafidalhadi/Meliqo/issues
               <span className="material-symbols-outlined text-base">arrow_forward</span>
