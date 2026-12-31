@@ -851,10 +851,9 @@ private fun ContextLine() {
 internal fun UpdateBanner(inSettings: Boolean = false) {
     val c = LocalContainer.current
     val update by c.updates.available.collectAsState()
-    val beta by c.updates.betaAvailable.collectAsState()
     val progress by c.updates.progress.collectAsState()
     LaunchedEffect(Unit) { c.updates.check() }
-    val u = update ?: beta ?: return
+    val u = update ?: return
     val uri = androidx.compose.ui.platform.LocalUriHandler.current
     // Back from "Install unknown apps": carry on straight away if it was allowed.
     val allow = androidx.activity.compose.rememberLauncherForActivityResult(androidx.activity.result.contract.ActivityResultContracts.StartActivityForResult()) {
@@ -902,7 +901,7 @@ internal fun UpdateBanner(inSettings: Boolean = false) {
                 Text(title, style = MaterialTheme.typography.titleSmall, color = ink)
                 Text(detail, style = MaterialTheme.typography.bodySmall, color = ink.copy(alpha = 0.8f))
             }
-            if (!busy && !inSettings) IconButton(onClick = { if (update != null) c.updates.dismiss() else c.updates.dismissBeta() }) { Icon(MeliqoIcons.Close, tr(R.string.dismiss), tint = ink) }
+            if (!busy && !inSettings) IconButton(onClick = { c.updates.dismiss() }) { Icon(MeliqoIcons.Close, tr(R.string.dismiss), tint = ink) }
         }
         (progress as? com.qorvode.meliqo.data.UpdateProgress.Downloading)?.let { p ->
             com.qorvode.meliqo.ui.components.MeliqoProgressBar(p.fraction?.let { f -> { f } }, Modifier.padding(start = 16.dp, end = 16.dp, bottom = 12.dp))

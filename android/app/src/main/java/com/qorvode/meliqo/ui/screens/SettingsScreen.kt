@@ -48,6 +48,7 @@ import coil3.compose.AsyncImage
 import com.qorvode.meliqo.data.prefs.AppSettings
 import com.qorvode.meliqo.data.prefs.ColorSource
 import com.qorvode.meliqo.data.prefs.NavTab
+import com.qorvode.meliqo.data.spotify.Spotify
 import com.qorvode.meliqo.download.formatGb
 import com.qorvode.meliqo.ui.LocalNavigator
 import com.qorvode.meliqo.ui.Routes
@@ -80,6 +81,7 @@ import com.qorvode.meliqo.ui.screens.settings.SettingsPageId
 import com.qorvode.meliqo.ui.screens.settings.SettingsRoot
 import com.qorvode.meliqo.ui.screens.settings.SettingsSearchOverlay
 import com.qorvode.meliqo.ui.screens.settings.SettingsTarget
+import com.qorvode.meliqo.ui.screens.settings.spotifyValue
 import com.qorvode.meliqo.ui.screens.settings.TabsMiniPlayerBarRows
 import com.qorvode.meliqo.ui.screens.settings.TabsMiniPlayerMiniRows
 import com.qorvode.meliqo.ui.screens.settings.TabsMiniPlayerPagesRows
@@ -258,7 +260,7 @@ internal fun Chevron() = Icon(MeliqoIcons.ChevronRight, null, tint = MaterialThe
 
 // ---------------------------------------------------------------------------- Account
 
-/** The root's account card: YouTube Music (sign in, sign out, switch). */
+/** The root's account card: YouTube Music (sign in, sign out, switch) and Spotify (sign in, or its account). */
 @Composable
 internal fun AccountCard() {
     val c = LocalContainer.current
@@ -272,6 +274,7 @@ internal fun AccountCard() {
     var switching by remember { mutableStateOf(false) }
     if (switching) AccountSwitcher { switching = false }
     val profile by c.account.profile.collectAsState()
+    val spotifyConnection by c.spotify.connection.collectAsState()
     val context = androidx.compose.ui.platform.LocalContext.current
     var confirmSignOut by remember { mutableStateOf(false) }
     fun signOut() {
@@ -335,6 +338,36 @@ internal fun AccountCard() {
         MeliqoTextButton(onClick = { nav.go(Routes.LOGIN_ADD) }) {
             Icon(MeliqoIcons.Add, null, Modifier.size(18.dp), tint = ink); Spacer(Modifier.width(6.dp)); Text(tr(R.string.add_a_google_account), color = ink)
         }
+    }
+    // Spotify too: its sign-in (or the account it is connected as), so either sign-in is one tap at the top of
+    // Settings. Not connected opens the sign-in; connected, waiting or revoked through one's own developer app
+    // opens it on Accounts & sharing, where connecting, features and disconnecting are.
+    Row(
+        Modifier.fillMaxWidth().clickable {
+            val conn = spotifyConnection
+            when {
+                conn is Spotify.Connection.Connected || conn == Spotify.Connection.Waiting -> nav.go(Routes.settings(SettingsPageId.ACCOUNTS_SHARING.key, tr(R.string.spotify)))
+                conn == Spotify.Connection.Revoked && !c.spotify.bySession -> nav.go(Routes.settings(SettingsPageId.ACCOUNTS_SHARING.key, tr(R.string.spotify)))
+                else -> nav.go(Routes.SPOTIFY_BEFORE)
+            }
+        }.padding(start = 18.dp, end = 18.dp, top = 6.dp, bottom = 14.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Box(Modifier.size(32.dp).clip(CircleShape).background(if (frosted) com.qorvode.meliqo.ui.components.frostFill(1.6f) else scheme.surface.copy(alpha = 0.5f)), contentAlignment = Alignment.Center) {
+            Icon(MeliqoIcons.Login, null, Modifier.size(18.dp), tint = if (frosted) scheme.primary else ink)
+        }
+        Spacer(Modifier.width(12.dp))
+        Column(Modifier.weight(1f)) {
+            Text(
+                if (spotifyConnection is Spotify.Connection.Connected || spotifyConnection == Spotify.Connection.Waiting) tr(R.string.spotify) else tr(R.string.spot_session_sign_in),
+                style = MaterialTheme.typography.bodyMedium, color = ink, maxLines = 1, overflow = TextOverflow.Ellipsis,
+            )
+            Text(
+                spotifyValue(spotifyConnection),
+                style = MaterialTheme.typography.bodySmall, color = ink.copy(alpha = 0.75f), maxLines = 2, overflow = TextOverflow.Ellipsis,
+            )
+        }
+        Icon(MeliqoIcons.ChevronRight, null, tint = ink)
     }
     // #372, #373, #377: YouTube's own answers say it isn't taking Meliqo's requests as this account.
     val accountSeen by c.innerTube.seen.collectAsState()
